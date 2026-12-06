@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040d0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>GÙI MAP LẠC DƯƠNG — Kỳ Quan Đại Ngàn | COHO CONNECT 4.0</title>
+  <meta name="description" content="Bản đồ du lịch cộng đồng & thuyết minh 26 tọa độ di sản Lạc Dương dọc Quốc lộ 27C (Đà Lạt – Nha Trang): VQG Bidoup – Núi Bà, văn hóa K'Ho, cà phê OCOP 3 sao." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GÙI MAP LẠC DƯƠNG — Chạm Vào Kỳ Quan Đại Ngàn" />
+  <meta property="og:description" content="Khám phá 26 tọa độ GPS chuẩn xác, thuyết minh tự động & dẫn đường dọc cung đường di sản QL27C (Đà Lạt – Nha Trang)." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040d0a'/%3E%3Cpath d='M16 27s8-6.5 8-14a8 8 0 1 0-16 0c0 7.5 8 14 8 14Z' fill='none' stroke='%23e5b869' stroke-width='2.4'/%3E%3Cpath d='M12 14l4-4 4 4' fill='none' stroke='%2334d399' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Preconnect & Preload Hero Image for Instant QR Load -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80" />
+
+  <!-- 100% Native Vietnamese Luxury Typography: Playfair Display + Be Vietnam Pro + JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #040d0a;
+      --bg-elevated: #081813;
+      --gold-champagne: #e5b869;
+      --emerald-luxe: #34d399;
+      --dasar: #eb7340;
+      --danhim: #10b981;
+      --dachais: #f43f5e;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior: none;
+    }
+
+    .font-serif-luxe {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Ultra-clean Scrollbars */
+    .custom-scroll {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(229, 184, 105, 0.45); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Spatial VisionOS Glassmorphism with Specular Top Inner Edge */
+    .spatial-glass {
+      background: rgba(8, 24, 18, 0.74);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+        0 16px 36px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .spatial-card {
+      background: linear-gradient(160deg, rgba(16, 40, 31, 0.68) 0%, rgba(6, 17, 13, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        0 14px 32px -12px rgba(0, 0, 0, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cursor Spotlight Effect on Desktop Cards */
+    @media (hover: hover) and (pointer: fine) {
+      .spotlight-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(229, 184, 105, 0.16),
+          transparent 45%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .spotlight-card:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* Gold Foil Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(125deg, #fff6d6 0%, #e5b869 48%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* K'Ho Traditional Brocade Subtle Pattern */
+    .kho-pattern-bar {
+      height: 8px;
+      width: 100%;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='8' viewBox='0 0 48 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4 L6 0 L12 4 L6 8 Z M12 4 L18 0 L24 4 L18 8 Z M24 4 L30 0 L36 4 L30 8 Z M36 4 L42 0 L48 4 L42 8 Z' fill='none' stroke='%23e5b869' stroke-width='1'/%3E%3Ccircle cx='6' cy='4' r='1' fill='%2334d399'/%3E%3Ccircle cx='30' cy='4' r='1' fill='%23eb7340'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* GPU-Composited Animations (60fps) */
+    @keyframes kenBurnsHero {
+      0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+      50%  { transform: scale(1.11) translate3d(-1.2%, -0.8%, 0); }
+      100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    }
+    @keyframes storyFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    @keyframes pinHalo {
+      0%   { transform: scale(0.9); opacity: 0.85; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    @keyframes curtainFadeOut {
+      0%   { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    .ken-burns-gpu {
+      will-change: transform, opacity;
+      animation: kenBurnsHero 22s ease-in-out infinite;
+    }
+
+    .story-bar-active {
+      transform-origin: left center;
+      animation: storyFill 6s linear forwards;
+    }
+
+    /* Smooth View Entrance */
+    .view-panel {
+      animation: viewEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Photo Zoom on Card Hover / Press */
+    .card-img-zoom {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    @media (hover: hover) {
+      .group:hover .card-img-zoom {
+        transform: scale(1.08);
+      }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .ken-burns-gpu, .story-bar-active, .view-panel { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .card-img-zoom { transition: none !important; }
+    }
+
+    /* Leaflet Luxury Custom Pins */
+    .gui-pin-wrap { background: transparent; border: none; }
+    .gui-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .gui-pin:hover,
+    .gui-pin.is-hovered {
+      transform: scale(1.26);
+      z-index: 900 !important;
+    }
+    .gui-pin.is-selected {
+      transform: scale(1.36);
+      border-color: #e5b869;
+      box-shadow: 0 0 0 4px rgba(229, 184, 105, 0.38), 0 10px 24px rgba(0, 0, 0, 0.7);
+      z-index: 1000 !important;
+    }
+    .gui-pin.is-selected::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 2px solid #e5b869;
+      animation: pinHalo 1.6s infinite;
+      pointer-events: none;
+    }
+    .gui-pin-stamp {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #e5b869;
+      color: #040d0a;
+      border: 1.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 900;
+    }
+
+    /* User GPS Pulsing Dot */
+    .user-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.32);
+      position: relative;
+    }
+    .user-dot::after {
+      content: '';
+      position: absolute;
+      inset: -9px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.35);
+      animation: pinHalo 2s infinite;
+    }
+
+    /* Leaflet Luxury Tooltip */
+    .leaflet-tooltip.gui-tooltip {
+      background: rgba(4, 13, 10, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(229, 184, 105, 0.35);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .leaflet-tooltip-top.gui-tooltip::before {
+      border-top-color: rgba(4, 13, 10, 0.92);
+    }
+
+    /* Position Leaflet Zoom Control cleanly above Mobile Carousel */
+    @media (max-width: 767px) {
+      .leaflet-bottom.leaflet-right {
+        bottom: calc(195px + var(--safe-bottom)) !important;
+        right: 8px !important;
+      }
+    }
+
+    .highway-dashes {
+      background-image: repeating-linear-gradient(to right, #e5b869 0, #e5b869 16px, transparent 16px, transparent 30px);
+      height: 2px;
+    }
+
+    /* Prevent iOS Safari Input Auto-Zoom (MUST be >= 16px on mobile) */
+    input[type="text"], input[type="search"] {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      input[type="text"], input[type="search"] {
+        font-size: 13px;
+      }
+    }
+
+    /* Safe Area Spacing for Floating Mobile Pill Dock */
+    .mobile-dock-pos {
+      bottom: calc(10px + var(--safe-bottom));
+    }
+    .mobile-carousel-pos {
+      bottom: calc(76px + var(--safe-bottom));
+    }
+    .pb-dock-clearance {
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full overflow-hidden bg-[#040d0a] text-slate-50 select-none sm:select-auto">
+
+  <!-- ==================== 0. FAST CINEMATIC INTRO CURTAIN (0.85s, NON-BLOCKING) ==================== -->
+  <div id="introCurtain" class="fixed inset-0 z-[2000] bg-[#040d0a] flex flex-col items-center justify-center gap-3 pointer-events-none transition-opacity duration-500">
+    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#e5b869] via-emerald-400 to-teal-700 p-[1.5px] shadow-[0_0_40px_rgba(52,211,153,0.35)]">
+      <div class="w-full h-full rounded-[14.5px] bg-[#040d0a] flex items-center justify-center text-[#e5b869]">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
+          <path d="M8.5 11.5L12 8l3.5 3.5"/>
+          <circle cx="12" cy="12.5" r="1" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+    <div class="text-center">
+      <div class="font-serif-luxe text-lg tracking-wide text-white font-bold">GÙI MAP LẠC DƯƠNG</div>
+      <div class="font-mono-tech text-[10px] tracking-[0.25em] text-[#e5b869] uppercase mt-0.5">COHO CONNECT 4.0 • QL27C</div>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL DYNAMIC AMBIENT COLOR STAGE ==================== -->
+  <div id="ambientAura" class="fixed inset-0 pointer-events-none z-0 opacity-35 transition-all duration-1000" style="background: radial-gradient(circle at 75% 15%, rgba(16,185,129,0.28), transparent 55%), radial-gradient(circle at 20% 80%, rgba(229,184,105,0.18), transparent 50%);"></div>
+
+  <!-- ==================== ADAPTIVE 60FPS ATMOSPHERE CANVAS ==================== -->
+  <canvas id="atmosphereCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-20 opacity-75"></canvas>
+
+  <!-- ==================== TOP COMMAND HEADER ==================== -->
+  <header class="h-[58px] sm:h-[64px] shrink-0 spatial-glass border-x-0 border-t-0 px-3 sm:px-6 flex items-center justify-between gap-2 z-40" style="padding-top: var(--safe-top);">
+    <!-- Left: Luxury Brand Crest -->
+    <button id="btnBrandHome" type="button" class="flex items-center gap-2.5 min-w-0 text-left group cursor-pointer focus:outline-none">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#e5b869] via-emerald-400 to-teal-700 p-[1px] shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+        <div class="w-full h-full rounded-[11px] bg-[#061510] flex items-center justify-center text-[#e5b869]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
+            <path d="M8.8 11.2L12 8l3.2 3.2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="text-[13px] sm:text-[15px] font-extrabold tracking-tight text-white truncate" data-i18n="brandTitle">GÙI MAP LẠC DƯƠNG</span>
+          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full font-mono-tech text-[10px] font-bold bg-[#e5b869]/15 text-[#e5b869] border border-[#e5b869]/35 whitespace-nowrap">26/26 GPS VERIFIED</span>
+        </div>
+        <p class="text-[10px] sm:text-[11px] text-slate-400 truncate" data-i18n="brandSub">Lạc Dương, Lâm Đồng • Cung đường di sản QL27C</p>
+      </div>
+    </button>
+
+    <!-- Center: Desktop Spatial Navigation -->
+    <nav class="hidden md:flex items-center bg-black/35 p-1 rounded-2xl border border-white/10 shrink-0" aria-label="Main navigation">
+      <button type="button" data-nav="discover" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] shadow-md">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span data-i18n="navDiscover">Khám phá</span>
+      </button>
+      <button type="button" data-nav="map" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        <span data-i18n="navMap">Bản đồ GPS</span>
+      </button>
+      <button type="button" data-nav="schematic" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        <span data-i18n="navSchematic">Tuyến đèo QL27C</span>
+      </button>
+      <button type="button" data-nav="passport" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>
+        <span data-i18n="navPassport">Hộ chiếu</span>
+        <span id="passportBadgeDesktop" class="font-mono-tech px-1.5 py-0.5 rounded-full bg-[#e5b869]/20 text-[#e5b869] text-[10px] font-bold">0/26</span>
+      </button>
+    </nav>
+
+    <!-- Right: Quick Search + Route + Language -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <!-- Quick Search Trigger -->
+      <button id="btnOpenQuickSearch" type="button" aria-label="Search" class="cursor-pointer w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-200 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+
+      <!-- Route Drawer Trigger -->
+      <button id="btnOpenRoute" type="button" class="cursor-pointer flex items-center gap-1.5 px-2.5 sm:px-3.5 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold transition-all">
+        <svg class="w-3.5 h-3.5 text-[#e5b869] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <span class="hidden sm:inline" data-i18n="routeBtn">Lộ trình</span>
+        <span id="routeCountBadge" class="font-mono-tech inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#e5b869] text-[#040d0a] text-[10px] font-extrabold">0</span>
+      </button>
+
+      <!-- VI | EN Switch -->
+      <div class="flex items-center bg-black/40 p-0.5 rounded-xl border border-white/10" role="group" aria-label="Language">
+        <button id="btnLangVi" type="button" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all bg-white text-[#040d0a] min-h-[28px]">VI</button>
+        <button id="btnLangEn" type="button" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold transition-all text-slate-400 hover:text-white min-h-[28px]">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN VIEWPORT STAGE ==================== -->
+  <main class="flex-1 relative overflow-hidden flex flex-col z-10">
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 1: DISCOVER — LUXURY IMMERSIVE STORY & EDITORIAL BENTO             -->
+    <!-- ======================================================================= -->
+    <div id="viewDiscover" class="view-panel flex-1 w-full h-full overflow-y-auto custom-scroll relative">
+
+      <!-- 1. INTERACTIVE STORY REELS HERO STAGE -->
+      <section id="heroStage" class="relative min-h-[85dvh] sm:min-h-[86dvh] flex flex-col justify-between px-4 sm:px-8 pt-4 pb-10 sm:pb-14 overflow-hidden">
+        <!-- Dual-Buffer Crossfading Ken Burns Photos -->
+        <div class="absolute inset-0 z-0 overflow-hidden bg-[#040d0a]">
+          <img id="heroImgA" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=80" alt="Lạc Dương" decoding="async" onerror="this.style.opacity='0'" class="ken-burns-gpu absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000" />
+          <img id="heroImgB" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=80" alt="Bidoup" decoding="async" onerror="this.style.opacity='0'" class="ken-burns-gpu absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+          <!-- Multi-Stop Luxury Vignette Scrims -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/50 to-[#040d0a]/45"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#040d0a]/85 via-[#040d0a]/30 to-transparent"></div>
+        </div>
+
+        <!-- Top Story Progress Bars + Live Telemetry HUD -->
+        <div class="max-w-6xl w-full mx-auto relative z-10 space-y-3">
+          <!-- 5 Interactive Story Progress Segments -->
+          <div id="heroStoryBars" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
+
+          <!-- Telemetry Status Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full spatial-glass text-[11px] font-semibold text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="heroTelemetryCoords" class="font-mono-tech text-[10px] sm:text-[11px] tracking-tight">12.0602274°N • 108.5014651°E • 1,680M</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full spatial-glass text-[11px] font-semibold text-[#e5b869]">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>15°C – 22°C</span>
+              <span class="opacity-40">|</span>
+              <span data-i18n="heroClimate">Khí hậu cao nguyên sương mù</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Editorial Headline, Active Wonder Spotlight & CTAs -->
+        <div class="max-w-6xl w-full mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-12">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e5b869]/15 border border-[#e5b869]/35 text-[#e5b869] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em]">
+              <span data-i18n="heroEyebrow">CUNG ĐƯỜNG DI SẢN ĐÀ LẠT – NHA TRANG</span>
+            </div>
+
+            <h1 class="font-serif-luxe text-[34px] sm:text-5xl lg:text-[62px] font-bold leading-[1.06] tracking-tight text-white">
+              <span data-i18n="heroTitleLine1">Chạm Vào Kỳ Quan</span><br />
+              <span class="italic font-semibold text-gold-gradient" data-i18n="heroTitleLine2">Đại Ngàn Lạc Dương</span>
+            </h1>
+
+            <p class="text-xs sm:text-base text-slate-200/90 leading-relaxed max-w-xl font-normal" data-i18n="heroDesc">
+              Khám phá 26 tọa độ GPS chuẩn xác xuyên rừng nguyên sinh Bidoup – Núi Bà, bản làng văn hóa K'Ho và những đồi cà phê đặc sản OCOP 3 sao giữa tầng mây.
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button id="btnHeroExploreMap" type="button" class="cursor-pointer flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#e5b869] via-amber-300 to-emerald-300 text-[#040d0a] font-extrabold text-xs sm:text-sm shadow-[0_10px_30px_rgba(229,184,105,0.32)] hover:brightness-105 active:scale-[0.98] transition-all min-h-[48px]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                <span data-i18n="heroBtnMap">Mở Bản Đồ Dẫn Đường</span>
+              </button>
+              <button id="btnHeroNearest" type="button" class="cursor-pointer flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl spatial-glass hover:bg-white/15 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[48px]">
+                <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                <span data-i18n="heroBtnNearest">Điểm gần tôi nhất</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Story Card Selector -->
+          <div class="lg:col-span-5 space-y-2.5">
+            <div id="heroActiveCard" class="spatial-glass rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-[#e5b869]/50 transition-all"></div>
+            <!-- 5 Story Thumbnails -->
+            <div id="heroThumbs" class="grid grid-cols-5 gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- K'Ho Geometric Cultural Divider -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-4">
+        <div class="kho-pattern-bar"></div>
+      </div>
+
+      <!-- 2. EDITORIAL DISCOVER BODY -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-dock-clearance space-y-14 relative z-10">
+
+        <!-- ARCHITECTURAL TELEMETRY METRICS -->
+        <section class="reveal grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="spatial-card spotlight-card rounded-3xl p-4 sm:p-5">
+            <div class="font-mono-tech text-2xl sm:text-3xl font-bold text-gold-gradient">26/26</div>
+            <div class="text-xs font-bold text-white mt-1" data-i18n="stat1Title">Tọa độ GPS 7 số lẻ</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="stat1Sub">Định vị chính xác tới từng điểm</div>
+          </div>
+          <div class="spatial-card spotlight-card rounded-3xl p-4 sm:p-5">
+            <div class="font-mono-tech text-2xl sm:text-3xl font-bold text-emerald-400">2.287m</div>
+            <div class="text-xs font-bold text-white mt-1" data-i18n="stat2Title">Đỉnh Bidoup – Núi Bà</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="stat2Sub">Khu dự trữ sinh quyển thế giới</div>
+          </div>
+          <div class="spatial-card spotlight-card rounded-3xl p-4 sm:p-5">
+            <div class="font-mono-tech text-2xl sm:text-3xl font-bold text-[#e5b869]">1.300+</div>
+            <div class="text-xs font-bold text-white mt-1" data-i18n="stat3Title">Năm tuổi Cây Di Sản</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="stat3Sub">Pơ mu & Thông hai lá dẹt cổ thụ</div>
+          </div>
+          <div class="spatial-card spotlight-card rounded-3xl p-4 sm:p-5">
+            <div class="font-mono-tech text-2xl sm:text-3xl font-bold text-rose-400">03</div>
+            <div class="text-xs font-bold text-white mt-1" data-i18n="stat4Title">Không gian văn hóa K'Ho</div>
+            <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="stat4Sub">Đạ Sar • Đạ Nhim • Đạ Chais</div>
+          </div>
+        </section>
+
+        <!-- 4 PHOTO-BACKED EXPERIENCE PILLARS -->
+        <section class="reveal space-y-4">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5b869]" data-i18n="catEyebrow">TRẢI NGHIỆM ĐẶC QUYỀN</div>
+              <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="catTitle">Bốn Sắc Thái Của Đại Ngàn</h2>
+            </div>
+          </div>
+          <div id="discoverCatGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        </section>
+
+        <!-- CURATED LUXURY ITINERARIES (1-TAP APPLY) -->
+        <section id="sectionItineraries" class="reveal space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400" data-i18n="itinEyebrow">HÀNH TRÌNH ĐƯỢC TUYỂN CHỌN</div>
+              <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="itinTitle">Lịch Trình Mẫu Một Chạm</h2>
+            </div>
+            <p class="text-xs text-slate-400 max-w-sm" data-i18n="itinSub">Chọn lịch trình yêu thích để tự động kết nối các điểm dừng trên bản đồ và mở dẫn đường Google Maps.</p>
+          </div>
+          <div id="itineraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ASYMMETRIC BENTO GALLERY OF ALL 26 LOCATIONS -->
+        <section class="reveal space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5b869]" data-i18n="galleryEyebrow">TRIỂN LÃM 26 TỌA ĐỘ SỐNG</div>
+              <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="galleryTitle">Mỗi Tọa Độ Một Tuyệt Tác</h2>
+            </div>
+            <!-- Zone Filter Pills -->
+            <div id="galleryZoneTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <!-- Asymmetric Editorial Bento Grid -->
+          <div id="discoverPhotoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
+        </section>
+
+        <!-- 3 HERITAGE REGIONS TRIPTYCH -->
+        <section class="reveal space-y-4">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-rose-400" data-i18n="zonesEyebrow">BA MIỀN DI SẢN DỌC QL27C</div>
+            <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="zonesTitle">Bản Giao Hưởng Từ Đồi Cao Xuống Đèo Sương</h2>
+          </div>
+          <div id="discoverZonesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- EXPEDITION HANDBOOK FOR QR SCANNERS -->
+        <section class="reveal spatial-card rounded-3xl p-5 sm:p-8 space-y-5">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#e5b869]/15 border border-[#e5b869]/35 text-[#e5b869] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </div>
+            <div>
+              <h3 class="font-serif-luxe text-xl sm:text-2xl font-bold text-white" data-i18n="tipsTitle">Cẩm Nang Lữ Hành Tuyến QL27C</h3>
+              <p class="text-xs text-slate-400 mt-0.5" data-i18n="tipsSub">Lưu ý quan trọng dành cho du khách quét mã QR tại bảng chỉ dẫn</p>
+            </div>
+          </div>
+          <div id="travelTipsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 2: INTERACTIVE GPS NAVIGATION MAP                                  -->
+    <!-- ======================================================================= -->
+    <div id="viewMap" class="hidden view-panel flex-1 flex flex-col md:flex-row w-full h-full overflow-hidden relative">
+
+      <!-- DESKTOP SIDEBAR / MOBILE FULL-SHEET LIST -->
+      <aside id="sidebarPanel" class="hidden md:flex w-full md:w-[390px] lg:w-[425px] shrink-0 bg-[#06140f] border-r border-white/10 flex-col h-full z-30 absolute md:relative inset-0">
+        <!-- Mobile Sheet Top Bar -->
+        <div class="md:hidden px-4 py-3 border-b border-white/10 flex items-center justify-between bg-[#06140f]">
+          <span class="text-sm font-extrabold text-white" data-i18n="mobileListHeader">Danh sách 26 tọa độ</span>
+          <button id="btnCloseMobileList" type="button" class="cursor-pointer px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] text-xs font-extrabold" data-i18n="backToMap">Bản đồ</button>
+        </div>
+
+        <!-- LIST VIEW -->
+        <div id="sidebarListView" class="flex flex-col h-full overflow-hidden">
+          <div class="p-3.5 border-b border-white/10 space-y-2.5 shrink-0">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="searchInput" type="text" placeholder="Tìm mã 01–26 hoặc tên địa điểm..." class="w-full pl-10 pr-8 py-2.5 bg-white/5 text-white placeholder-slate-400 border border-white/15 rounded-xl focus:outline-none focus:border-[#e5b869] transition-colors" />
+              <button id="btnClearSearch" type="button" class="hidden cursor-pointer absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="zoneFilters"></div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="catFilters"></div>
+          </div>
+
+          <div class="px-3.5 py-2 bg-black/30 border-b border-white/10 flex items-center justify-between text-[11px] font-semibold text-slate-400 shrink-0 gap-2">
+            <span id="resultsCount">Hiển thị 26 / 26 địa điểm</span>
+            <div class="flex items-center gap-3">
+              <button id="btnSortNearest" type="button" class="cursor-pointer text-sky-400 hover:text-sky-300 font-bold inline-flex items-center gap-1">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                <span data-i18n="sortNearest">Gần tôi</span>
+              </button>
+              <button id="btnResetFilters" type="button" class="hidden cursor-pointer text-[#e5b869] hover:underline font-bold" data-i18n="resetFilters">Đặt lại</button>
+            </div>
+          </div>
+
+          <div id="locationList" class="flex-1 overflow-y-auto custom-scroll p-2.5 pb-dock-clearance md:pb-3 space-y-2.5"></div>
+        </div>
+
+        <!-- DESKTOP DETAIL PANEL -->
+        <div id="sidebarDetailView" class="hidden flex-col h-full overflow-hidden bg-[#06140f]">
+          <div class="p-3 border-b border-white/10 flex items-center justify-between shrink-0">
+            <button id="btnBackToList" type="button" class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-white px-2.5 py-1.5 rounded-xl hover:bg-white/10 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+              <span data-i18n="backToList">Quay lại danh sách</span>
+            </button>
+            <span id="detailCodePill" class="font-mono-tech px-2.5 py-0.5 rounded-full text-xs font-bold text-white"></span>
+          </div>
+          <div id="detailContent" class="flex-1 overflow-y-auto custom-scroll"></div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANE: LEAFLET MAP -->
+      <section id="mapPane" class="flex-1 relative h-full w-full bg-[#081813]">
+        <div id="leafletMap" class="w-full h-full z-10"></div>
+
+        <!-- Mobile Floating Search & Zone Bar -->
+        <div class="md:hidden absolute top-2.5 left-2.5 right-2.5 z-[500] space-y-2 pointer-events-none">
+          <div class="flex items-center gap-2 pointer-events-auto">
+            <div class="flex-1 relative">
+              <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="mobileSearchInput" type="text" placeholder="Tìm điểm 01–26..." class="w-full pl-10 pr-3 py-2 font-medium spatial-glass text-white placeholder-slate-300 rounded-2xl focus:outline-none focus:border-[#e5b869]" />
+            </div>
+            <button id="btnOpenMobileList" type="button" class="cursor-pointer shrink-0 flex items-center gap-1.5 px-3.5 h-[42px] rounded-2xl bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] text-xs font-extrabold shadow-xl">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/></svg>
+              <span id="mobileListCount" class="font-mono-tech">26</span>
+            </button>
+          </div>
+          <div id="mobileZoneChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto pb-0.5"></div>
+        </div>
+
+        <!-- Floating Map Controls (Layers + GPS + Fit) -->
+        <div class="absolute top-[102px] md:top-3.5 right-2.5 md:right-3.5 z-[490] flex flex-col items-end gap-2">
+          <div class="flex items-center spatial-glass p-1 rounded-xl">
+            <button id="btnLayerRoad" type="button" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-[#e5b869] text-[#040d0a]" data-i18n="layerRoad">Đường</button>
+            <button id="btnLayerTopo" type="button" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-slate-200 hover:text-white" data-i18n="layerTopo">Địa hình</button>
+            <button id="btnLayerSat" type="button" class="cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-slate-200 hover:text-white" data-i18n="layerSat">Vệ tinh</button>
+          </div>
+          <div class="flex flex-col md:flex-row items-end gap-1.5">
+            <button id="btnLocateMe" type="button" title="GPS" class="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-xl spatial-glass hover:bg-white/15 text-white text-[11px] font-bold transition-all min-h-[38px]">
+              <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+              <span class="hidden sm:inline" data-i18n="locateMe">Vị trí của tôi</span>
+            </button>
+            <button id="btnFitAll" type="button" title="Fit All" class="cursor-pointer flex items-center gap-1.5 px-3 py-2 rounded-xl spatial-glass hover:bg-white/15 text-white text-[11px] font-bold transition-all min-h-[38px]">
+              <svg class="w-4 h-4 text-[#e5b869]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              <span class="hidden sm:inline" data-i18n="fitAll">Toàn tuyến</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Auto-Syncing Swipeable Photo Carousel (Above Floating Pill Dock) -->
+        <div id="mobileMapCarousel" class="md:hidden absolute left-0 right-0 mobile-carousel-pos z-[500] flex gap-2.5 overflow-x-auto no-scrollbar px-4 snap-x snap-mandatory scroll-px-4"></div>
+      </section>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 3: QL27C SCENIC PASS EXPLORER & ELEVATION CORRIDOR                 -->
+    <!-- ======================================================================= -->
+    <div id="viewSchematic" class="hidden view-panel flex-1 w-full h-full overflow-y-auto custom-scroll bg-[#040d0a] p-4 sm:p-6 pb-dock-clearance">
+      <div class="max-w-[1440px] mx-auto space-y-5">
+        <!-- Header + Elevation Profile SVG -->
+        <div class="spatial-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#e5b869]" data-i18n="schEyebrow">MẶT CẮT HÀNH LANG ĐÈO CAO NGUYÊN</div>
+              <h2 class="font-serif-luxe text-2xl sm:text-3xl font-bold text-white mt-1" data-i18n="schTitle">Sơ Đồ Tuyến Quốc Lộ 27C (Đà Lạt → Nha Trang)</h2>
+              <p class="text-xs text-slate-400 mt-1" data-i18n="schSub">Phân bố trực quan 26 điểm đến theo Phía Trên và Phía Dưới trục QL27C. Chạm vào từng trạm để xem ảnh nền, thuyết minh & dẫn đường.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10"><span class="w-2.5 h-2.5 rounded-full bg-[#eb7340]"></span><span data-i18n="zoneDasar">Đạ Sar cũ (4)</span></span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span><span data-i18n="zoneDanhim">Đạ Nhim cũ (15)</span></span>
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10"><span class="w-2.5 h-2.5 rounded-full bg-[#f43f5e]"></span><span data-i18n="zoneDachais">Đạ Chais cũ (7)</span></span>
+            </div>
+          </div>
+
+          <!-- Interactive Elevation Profile Curve -->
+          <div class="rounded-2xl bg-black/35 border border-white/10 p-3 sm:p-4">
+            <svg class="w-full h-16 sm:h-20 overflow-visible" viewBox="0 0 1000 90" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="elevGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#eb7340" stop-opacity="0.45"/>
+                  <stop offset="50%" stop-color="#10b981" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.45"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,62 C150,48 260,52 380,35 C470,12 540,10 640,38 C780,55 900,68 1000,78 L1000,90 L0,90 Z" fill="url(#elevGrad)"/>
+              <path d="M0,62 C150,48 260,52 380,35 C470,12 540,10 640,38 C780,55 900,68 1000,78" fill="none" stroke="#e5b869" stroke-width="2.2"/>
+            </svg>
+            <div class="flex items-center justify-between font-mono-tech text-[10px] text-slate-400 pt-1">
+              <span>ĐÀ LẠT (1.500m)</span>
+              <span class="text-[#eb7340]">ĐẠ SAR (1.680m)</span>
+              <span class="text-emerald-400">BIDOUP PEAK (2.287m)</span>
+              <span class="text-rose-400">LONG LANH (1.450m)</span>
+              <span>HƯỚNG NHA TRANG →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Vertical Pass Timeline -->
+        <div id="schematicMobileTimeline" class="md:hidden space-y-3.5"></div>
+
+        <!-- Desktop/Tablet Horizontal Schematic Board -->
+        <div class="hidden md:block spatial-card rounded-3xl p-5 overflow-x-auto custom-scroll">
+          <div id="schematicBoard" class="min-w-[1140px] flex flex-col gap-4"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- VIEW 4: GOLD-FOILED HIGHLAND EXPEDITION PASSPORT                        -->
+    <!-- ======================================================================= -->
+    <div id="viewPassport" class="hidden view-panel flex-1 w-full h-full overflow-y-auto custom-scroll bg-[#040d0a] p-4 sm:p-8 pb-dock-clearance">
+      <div class="max-w-5xl mx-auto space-y-7">
+        <!-- Gold-Embossed Passport Crest Card -->
+        <div class="relative rounded-3xl p-6 sm:p-8 text-white shadow-2xl overflow-hidden border border-[#e5b869]/35">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80" alt="Bidoup" decoding="async" onerror="this.style.opacity='0'" class="ken-burns-gpu absolute inset-0 w-full h-full object-cover opacity-45" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#040d0a]/95 via-[#040d0a]/80 to-[#040d0a]/50"></div>
+
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e5b869]/20 border border-[#e5b869]/45 text-[#e5b869] text-[11px] font-bold tracking-wide" id="passportRankLabel">NGƯỜI LỮ HÀNH ĐẠI NGÀN</div>
+              <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-gold-gradient" data-i18n="passportTitle">Hộ Chiếu Khám Phá Gùi Map</h2>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-lg" data-i18n="passportSub">Đóng dấu Check-in tại mỗi tọa độ dọc Quốc lộ 27C để mở khóa danh hiệu Đại Sứ Đại Ngàn Lạc Dương.</p>
+            </div>
+
+            <!-- Circular Progress Gauge -->
+            <div class="flex items-center gap-4 spatial-glass rounded-2xl px-5 py-4 shrink-0 self-start sm:self-center">
+              <div class="relative w-14 h-14 flex items-center justify-center">
+                <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4.5"/>
+                  <circle id="passportRingCircle" cx="28" cy="28" r="23" fill="none" stroke="#e5b869" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" class="transition-all duration-700"/>
+                </svg>
+                <span id="passportPctText" class="font-mono-tech text-xs font-bold text-[#e5b869] absolute">0%</span>
+              </div>
+              <div>
+                <div class="font-mono-tech text-2xl font-bold text-white"><span id="passportCountBig">0</span><span class="text-sm text-slate-400"> / 26</span></div>
+                <div class="text-[11px] text-slate-300" data-i18n="passportCheckedLabel">Con dấu đã thu thập</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Favorites -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold text-[#e5b869] uppercase tracking-[0.18em]" data-i18n="favSectionTitle">Bộ sưu tập địa điểm yêu thích</h3>
+          <div id="passportFavList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- 26 Coordinate Embossed Stamps -->
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-[0.18em]" data-i18n="stampSectionTitle">26 Con Dấu Tọa Độ Di Sản</h3>
+          <div id="passportStampGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FLOATING SPATIAL PILL DOCK (MOBILE) ==================== -->
+  <nav class="md:hidden fixed left-1/2 -translate-x-1/2 mobile-dock-pos z-[650] w-[calc(100%-24px)] max-w-[400px] spatial-glass rounded-full p-1.5 flex items-center justify-between" aria-label="Mobile navigation">
+    <button type="button" data-nav="discover" class="nav-tab-mobile cursor-pointer flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] font-extrabold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span class="text-[10px] leading-none mt-0.5" data-i18n="navDiscoverShort">Khám phá</span>
+    </button>
+    <button type="button" data-nav="map" class="nav-tab-mobile cursor-pointer flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      <span class="text-[10px] leading-none mt-0.5" data-i18n="navMapShort">Bản đồ</span>
+    </button>
+    <button type="button" data-nav="schematic" class="nav-tab-mobile cursor-pointer flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      <span class="text-[10px] leading-none mt-0.5" data-i18n="navSchematicShort">Tuyến đèo</span>
+    </button>
+    <button type="button" data-nav="passport" class="nav-tab-mobile cursor-pointer relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/></svg>
+      <span class="text-[10px] leading-none mt-0.5" data-i18n="navPassportShort">Hộ chiếu</span>
+      <span id="passportBadgeMobile" class="font-mono-tech absolute top-0.5 right-3 px-1 rounded-full bg-[#e5b869] text-[#040d0a] text-[9px] font-extrabold">0</span>
+    </button>
+  </nav>
+
+  <!-- ==================== QUICK SEARCH COMMAND OVERLAY ==================== -->
+  <div id="quickSearchOverlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-md z-[1150] flex items-start justify-center p-3 sm:p-6 pt-14 sm:pt-20">
+    <div class="spatial-glass rounded-3xl w-full max-w-xl overflow-hidden flex flex-col max-h-[78dvh]">
+      <div class="p-3.5 border-b border-white/10 flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-[#e5b869] shrink-0 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="quickSearchModalInput" type="text" placeholder="Nhập mã 01–26 hoặc tên địa điểm..." class="flex-1 bg-transparent text-white placeholder-slate-400 focus:outline-none" />
+        <button id="btnCloseQuickSearch" type="button" class="cursor-pointer px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold text-slate-300 hover:text-white">ESC</button>
+      </div>
+      <div id="quickSearchResults" class="flex-1 overflow-y-auto custom-scroll p-2.5 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MY ROUTE SLIDE-OVER DRAWER ==================== -->
+  <div id="routeOverlay" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-[1000]"></div>
+  <aside id="routeDrawer" class="fixed top-0 right-0 h-full w-full max-w-[400px] bg-[#06140f] border-l border-white/15 shadow-2xl z-[1010] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-extrabold text-white" data-i18n="drawerTitle">Lộ trình của tôi</h3>
+        <p class="text-[11px] text-slate-400" data-i18n="drawerSub">Tự động tối ưu chiều Đà Lạt → Nha Trang</p>
+      </div>
+      <button id="btnCloseRoute" type="button" class="cursor-pointer p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div id="routeSummaryBar" class="hidden px-4 py-2.5 bg-[#e5b869]/15 border-b border-[#e5b869]/25 flex items-center justify-between text-xs">
+      <span class="font-bold text-[#e5b869]" id="routeTotalStopsText"></span>
+      <span class="font-mono-tech font-bold text-white" id="routeTotalDistText"></span>
+    </div>
+
+    <div id="routeListContainer" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-2.5"></div>
+
+    <div class="p-4 border-t border-white/10 bg-black/40 space-y-2" style="padding-bottom: calc(1rem + var(--safe-bottom));">
+      <a id="btnOpenGoogleRoute" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] text-xs font-extrabold flex items-center justify-center gap-2 transition-all shadow-lg pointer-events-none opacity-40">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <span data-i18n="openMultiGmaps">Mở lộ trình trên Google Maps</span>
+      </a>
+      <div class="flex gap-2">
+        <button id="btnShareRoute" type="button" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl border border-white/15 hover:bg-white/10 text-slate-200 text-xs font-bold transition-colors" data-i18n="shareRoute">Sao chép link</button>
+        <button id="btnClearRoute" type="button" class="cursor-pointer flex-1 py-2.5 px-3 rounded-xl border border-white/15 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 text-xs font-bold transition-colors" data-i18n="clearRoute">Xóa tất cả</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== IMMERSIVE LOCATION MODAL / SHEET ==================== -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-black/75 backdrop-blur-md z-[1100] flex items-end md:items-center justify-center md:p-4">
+    <div id="modalSheet" class="bg-[#06140f] rounded-t-3xl md:rounded-3xl max-w-lg w-full max-h-[90dvh] shadow-2xl border border-white/15 overflow-hidden flex flex-col relative">
+      <button id="btnCloseModal" type="button" aria-label="Close" class="cursor-pointer absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full spatial-glass flex items-center justify-center text-white hover:bg-white/20">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="modalBody" class="overflow-y-auto custom-scroll" style="padding-bottom: calc(1rem + var(--safe-bottom));"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-6 z-[1300] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastMsg" class="px-4 py-2.5 rounded-2xl spatial-glass border-[#e5b869]/40 text-white text-xs font-bold shadow-2xl flex items-center gap-2 whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. VECTOR SVG ICON REGISTRY (ZERO RAW EMOJIS FOR TRUE LUXURY AESTHETIC)
+      // =========================================================================
+      const SVG = {
+        nature:  '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14l3 6H4l3-6"/><path d="M16 8l3 6H5l3-6"/><path d="M12 2l4 6H8l4-6z"/><line x1="12" y1="20" x2="12" y2="22"/></svg>',
+        food:    '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+        culture: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+        stay:    '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/></svg>',
+        audio:   '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+        stop:    '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+        stamp:   '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+        heartOn: '<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+        heartOff:'<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        nav:     '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>',
+        plus:    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        check:   '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>'
+      };
+
+      // =========================================================================
+      // 2. EXACT 26 LOCATIONS + VERIFIED FAST-LOADING LANDSCAPE PHOTOS
+      // =========================================================================
+      const ZONES = {
+        dasar: {
+          color: '#eb7340', bgLight: 'rgba(235,115,64,0.13)', borderLight: 'rgba(235,115,64,0.38)',
+          vi: 'Đạ Sar cũ', en: 'Old Da Sar', elev: '1.520m – 1.680m',
+          img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=78',
+          descVi: 'Cửa ngõ cao nguyên từ Đà Lạt: đỉnh đồi săn mây bình minh, cà phê nông trại OCOP 3 sao và ẩm thực bản địa.',
+          descEn: 'Highland gateway from Da Lat: sunrise cloud-hunting peaks, OCOP 3-star farm coffee, and local dining.'
+        },
+        danhim: {
+          color: '#10b981', bgLight: 'rgba(16,185,129,0.13)', borderLight: 'rgba(16,185,129,0.38)',
+          vi: 'Đạ Nhim cũ', en: 'Old Da Nhim', elev: '1.550m – 2.287m',
+          img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=78',
+          descVi: 'Trái tim đại ngàn với VQG Bidoup – Núi Bà, thác Thiên Thai, làng nghề đan gùi – dệt thổ cẩm Liêng Bông & nông trại xanh.',
+          descEn: 'Heart of the forest: Bidoup – Nui Ba National Park, Thien Thai Waterfall, K\'Ho craft villages & eco-farms.'
+        },
+        dachais: {
+          color: '#f43f5e', bgLight: 'rgba(244,63,94,0.13)', borderLight: 'rgba(244,63,94,0.38)',
+          vi: 'Đạ Chais cũ', en: 'Old Da Chais', elev: '1.420m – 1.950m',
+          img: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=900&q=78',
+          descVi: 'Cung đường Long Lanh huyền ảo: đồi mai anh đào, làng văn hóa Đưng K Si và quần thể cây di sản 800–1.300 năm tuổi.',
+          descEn: 'Misty Long Lanh pass: cherry blossom hills, Dung K Si ethnic village, and millennium-old heritage trees.'
+        }
+      };
+
+      const CATEGORIES = {
+        nature:  { vi: 'Thiên nhiên & Di sản', en: 'Nature & Heritage', img: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=75' },
+        food:    { vi: 'Cà phê & Ẩm thực',   en: 'Cafe & Dining',     img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=75' },
+        culture: { vi: 'Văn hóa & Nông trại', en: 'Culture & Farms',   img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=800&q=75' },
+        stay:    { vi: 'Lưu trú bản địa',     en: 'Highland Stays',    img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=75' }
+      };
+
+      const LOCATIONS = [
+        { code: '01', featured: true, elev: '1.560m', nameVi: 'Yu Mơ Nang Coffee', nameEn: 'Yu Mo Nang Coffee', zone: 'dasar', cat: 'food', lat: 12.0546849, lng: 108.5034261, ocop: true, side: 'top', distVi: 'Nông trại • ~0,56 km* đường chim bay', distEn: 'Farm • ~0.56 km* straight-line', noteVi: 'Sản phẩm OCOP 3 sao. Cà phê nông trại đặc sản tại khu vực Đạ Sar cũ.', noteEn: 'OCOP 3-star certified. Specialty farm coffee in Old Da Sar.', bestVi: '07:00 – 16:30', bestEn: '07:00 – 16:30', durVi: '45 – 90 phút', durEn: '45 – 90 mins', tagsVi: ['OCOP 3 Sao', 'Specialty Arabica'], tagsEn: ['OCOP 3-Star', 'Specialty Arabica'], img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=850&q=78' },
+        { code: '02', featured: false, elev: '1.680m', nameVi: 'Mây Trên Đỉnh Đồi', nameEn: 'May Tren Dinh Doi (Clouds on the Hilltop)', zone: 'dasar', cat: 'stay', lat: 12.0602274, lng: 108.5014651, ocop: false, side: 'top', distVi: 'Trên đồi cao • Đạ Sar cũ', distEn: 'On high hill • Old Da Sar', noteVi: 'Điểm săn mây và lưu trú trên đồi cao tại Đạ Sar cũ.', noteEn: 'Cloud-hunting and hilltop stay in Old Da Sar.', bestVi: '05:15 – 07:30', bestEn: '05:15 – 07:30', durVi: 'Buổi sáng / Lưu trú', durEn: 'Morning / Overnight', tagsVi: ['Săn mây bình minh', 'Đồi thông'], tagsEn: ['Sunrise Clouds', 'Pine Hill'], img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=850&q=78' },
+        { code: '03', featured: false, elev: '1.550m', nameVi: 'Homestay Đạ Blah', nameEn: 'Da Blah Homestay', zone: 'danhim', cat: 'stay', lat: 12.1006567, lng: 108.5539626, ocop: false, side: 'bottom', distVi: 'Lối vào thôn Liêng Bông • Đường thôn 200 m', distEn: 'Lieng Bong village entrance • 200 m village road', noteVi: 'Homestay cộng đồng thôn Liêng Bông, có Vườn hồng ăn trái rộng 1 ha (thuộc điểm 03).', noteEn: 'Community homestay in Lieng Bong village, includes a 1-hectare persimmon orchard (part of Point 03).', bestVi: 'Quanh năm (Hồng T10–T12)', bestEn: 'All year (Oct–Dec)', durVi: '1 – 2 ngày', durEn: '1 – 2 days', tagsVi: ['Du lịch cộng đồng', 'Vườn hồng 1 ha'], tagsEn: ['Community Stay', 'Persimmon 1ha'], img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=850&q=78' },
+        { code: '04', featured: false, elev: '1.540m', nameVi: 'Homestay Vườn Hồng', nameEn: 'Vuon Hong Homestay', zone: 'danhim', cat: 'stay', lat: 12.0985744, lng: 108.5429930, ocop: false, side: 'top', distVi: '1 km từ QL27C', distEn: '1 km from QL27C', noteVi: 'Homestay yên bình nằm cách Quốc lộ 27C khoảng 1 km.', noteEn: 'Peaceful homestay located about 1 km off National Highway 27C.', bestVi: 'Quanh năm', bestEn: 'Year-round', durVi: '1 – 2 ngày', durEn: '1 – 2 days', tagsVi: ['Không gian tĩnh lặng', 'Vườn cây'], tagsEn: ['Tranquil', 'Orchard'], img: 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=850&q=78' },
+        { code: '05', featured: false, elev: '1.545m', nameVi: 'Homestay Ly Ly', nameEn: 'Ly Ly Homestay', zone: 'danhim', cat: 'stay', lat: 12.0976935, lng: 108.5497153, ocop: false, side: 'bottom', distVi: 'Thôn Đạ Nhim', distEn: 'Da Nhim Village', noteVi: 'Homestay địa phương ấm cúng tại thôn Đạ Nhim.', noteEn: 'Cozy local homestay in Da Nhim village.', bestVi: 'Quanh năm', bestEn: 'Year-round', durVi: '1 – 2 ngày', durEn: '1 – 2 days', tagsVi: ['Bản địa ấm cúng', 'Đạ Nhim'], tagsEn: ['Local Host', 'Cozy'], img: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=850&q=78' },
+        { code: '06', featured: true, elev: '2.287m', nameVi: 'Vườn quốc gia Bidoup – Núi Bà', nameEn: 'Bidoup – Nui Ba National Park', zone: 'danhim', cat: 'nature', lat: 12.1354854, lng: 108.5347278, ocop: false, side: 'top', distVi: '5 km từ QL27C (Cổng vào VQG)', distEn: '5 km from QL27C (Park Gate)', noteVi: 'Khu dự trữ sinh quyển thế giới, trung tâm du lịch sinh thái và trekking. Đi vào 5 km từ Cổng VQG trên QL27C.', noteEn: 'World Biosphere Reserve and ecotourism hub. 5 km inward from the National Park gate on QL27C.', bestVi: '07:00 – 16:00', bestEn: '07:00 – 16:00', durVi: 'Nửa ngày – 1 ngày', durEn: 'Half – Full day', tagsVi: ['Sinh quyển Thế giới', 'Trekking rừng già'], tagsEn: ['Biosphere Reserve', 'Trekking'], img: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=950&q=80' },
+        { code: '07', featured: false, elev: '1.620m', nameVi: 'Thác Thiên Thai', nameEn: 'Thien Thai Waterfall', zone: 'danhim', cat: 'nature', lat: 12.1449293, lng: 108.5296765, ocop: false, side: 'top', distVi: '2 km từ VQG Bidoup – Núi Bà', distEn: '2 km from Bidoup – Nui Ba NP', noteVi: 'Thác nước hoang sơ giữa rừng nguyên sinh, cách trung tâm VQG khoảng 2 km.', noteEn: 'Pristine waterfall deep in the forest, about 2 km from Bidoup – Nui Ba National Park.', bestVi: '08:00 – 15:00', bestEn: '08:00 – 15:00', durVi: '1.5 – 2.5 giờ', durEn: '1.5 – 2.5 hrs', tagsVi: ['Thác nguyên sinh', 'Sinh thái'], tagsEn: ['Primeval Falls', 'Nature'], img: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=850&q=78' },
+        { code: '08', featured: false, elev: '1.580m', nameVi: 'Cung đường mai anh đào', nameEn: 'Cherry Blossom Road', zone: 'danhim', cat: 'nature', lat: 12.1235843, lng: 108.5482186, ocop: false, side: 'top', distVi: 'Dài ~1 km • Rẽ phải 10 m từ cổng VQG', distEn: '~1 km long • Turn right 10 m at Park Gate', noteVi: 'Cung đường hoa mai anh đào rực rỡ dài khoảng 1 km, rẽ phải 10 m tại khu vực Cổng vào VQG.', noteEn: 'Scenic 1 km cherry blossom road; turn right 10 m near the National Park gate.', bestVi: 'Tháng 1 – Tháng 2', bestEn: 'Jan – Feb', durVi: '30 – 60 phút', durEn: '30 – 60 mins', tagsVi: ['Mùa hoa xuân', 'Dài 1 km'], tagsEn: ['Spring Blossoms', '1km Avenue'], img: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=850&q=78' },
+        { code: '09', featured: false, elev: '1.550m', nameVi: 'Nhà nghệ nhân đan lát', nameEn: 'Traditional Bamboo Weaving House', zone: 'danhim', cat: 'culture', lat: 12.1004682, lng: 108.5536260, ocop: false, side: 'bottom', distVi: 'Thôn Liêng Bông', distEn: 'Lieng Bong Village', noteVi: 'Trải nghiệm nghề đan gùi và thủ công mây tre truyền thống của người K\'Ho tại thôn Liêng Bông.', noteEn: 'Experience traditional K\'Ho basket weaving and bamboo crafts in Lieng Bong village.', bestVi: '08:30 – 16:30', bestEn: '08:30 – 16:30', durVi: '45 – 60 phút', durEn: '45 – 60 mins', tagsVi: ['Đan Gùi truyền thống', 'Nghệ nhân K\'Ho'], tagsEn: ['Gui Basketry', 'K\'Ho Artisan'], img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=850&q=78' },
+        { code: '10', featured: false, elev: '1.552m', nameVi: 'Nhà nghệ nhân dệt thổ cẩm', nameEn: 'Traditional Brocade Weaving House', zone: 'danhim', cat: 'culture', lat: 12.1015651, lng: 108.5526282, ocop: false, side: 'bottom', distVi: 'Thôn Liêng Bông', distEn: 'Lieng Bong Village', noteVi: 'Không gian dệt thổ cẩm thủ công truyền thống của nghệ nhân bản địa tại thôn Liêng Bông.', noteEn: 'Traditional handloom brocade weaving by local K\'Ho artisans in Lieng Bong village.', bestVi: '08:30 – 16:30', bestEn: '08:30 – 16:30', durVi: '45 – 60 phút', durEn: '45 – 60 mins', tagsVi: ['Thổ cẩm K\'Ho', 'Khung cửi gỗ'], tagsEn: ['Handloom Brocade', 'Heritage'], img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=850&q=78' },
+        { code: '11', featured: false, elev: '1.570m', nameVi: 'Vườn thú ZooDoo', nameEn: 'ZooDoo Zoo & Cafe', zone: 'danhim', cat: 'culture', lat: 12.1120612, lng: 108.5859878, ocop: false, side: 'bottom', distVi: 'Cách Liêng Bông ~4 km', distEn: '~4 km from Lieng Bong', noteVi: 'Vườn thú thân thiện theo mô hình Úc kết hợp quán cà phê giữa rừng thông.', noteEn: 'Australian-style friendly zoo and pine forest cafe.', bestVi: '08:30 – 16:00', bestEn: '08:30 – 16:00', durVi: '1.5 – 2 giờ', durEn: '1.5 – 2 hrs', tagsVi: ['Vườn thú rừng thông', 'Gia đình'], tagsEn: ['Pine Forest Zoo', 'Family'], img: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=850&q=78' },
+        { code: '12', featured: true, elev: '1.480m', nameVi: 'Đồi mai anh đào Đạ Chais (Long Lanh)', nameEn: 'Da Chais Cherry Blossom Hill (Long Lanh)', zone: 'dachais', cat: 'nature', lat: 12.1391090, lng: 108.6448130, ocop: false, side: 'top', distVi: 'Đạ Chais cũ • Dọc QL27C', distEn: 'Old Da Chais • Along QL27C', noteVi: 'Điểm ngắm hoa mai anh đào nổi tiếng tại khu vực Long Lanh – Đạ Chais cũ.', noteEn: 'Famous cherry blossom hill viewpoint in Long Lanh, Old Da Chais.', bestVi: '06:30 – 10:00 (T1–T2)', bestEn: '06:30 – 10:00 (Jan–Feb)', durVi: '45 – 60 phút', durEn: '45 – 60 mins', tagsVi: ['Thung lũng sương Long Lanh', 'Mai anh đào'], tagsEn: ['Long Lanh Mist', 'Blossom Hill'], img: 'https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?auto=format&fit=crop&w=950&q=80' },
+        { code: '13', featured: false, elev: '1.450m', nameVi: 'Làng văn hóa dân tộc Đưng K Si', nameEn: 'Dung K Si Ethnic Cultural Village', zone: 'dachais', cat: 'culture', lat: 12.1543998, lng: 108.6603776, ocop: false, side: 'bottom', distVi: '100 m từ QL27C', distEn: '100 m from QL27C', noteVi: 'Làng văn hóa truyền thống dân tộc K\'Ho, cách Quốc lộ 27C chỉ 100 m.', noteEn: 'Traditional K\'Ho ethnic cultural village, just 100 m off QL27C.', bestVi: '08:00 – 17:00', bestEn: '08:00 – 17:00', durVi: '1 – 1.5 giờ', durEn: '1 – 1.5 hrs', tagsVi: ['Bản làng K\'Ho', 'Không gian cồng chiêng'], tagsEn: ['K\'Ho Village', 'Gong Culture'], img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=850&q=78' },
+        { code: '14', featured: false, elev: '1.490m', nameVi: 'Chappy Mountains Coffee Factory', nameEn: 'Chappy Mountains Coffee Factory', zone: 'dachais', cat: 'food', lat: 12.1410960, lng: 108.6329382, ocop: false, side: 'top', distVi: 'Đạ Chais cũ • Dọc QL27C', distEn: 'Old Da Chais • Along QL27C', noteVi: 'Xưởng rang xay và không gian thưởng thức cà phê đặc sản vùng cao nguyên.', noteEn: 'Highland specialty coffee roastery and tasting space.', bestVi: '07:30 – 17:00', bestEn: '07:30 – 17:00', durVi: '45 – 60 phút', durEn: '45 – 60 mins', tagsVi: ['Xưởng rang xay', 'Specialty Coffee'], tagsEn: ['Roastery', 'Specialty Coffee'], img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=850&q=78' },
+        { code: '15', featured: false, elev: '1.535m', nameVi: 'Trại nấm hương Ông Năm', nameEn: 'Ong Nam Shiitake Mushroom Farm', zone: 'danhim', cat: 'culture', lat: 12.0920256, lng: 108.5428378, ocop: false, side: 'bottom', distVi: '300 m từ QL27C', distEn: '300 m from QL27C', noteVi: 'Tham quan mô hình trồng nấm hương sạch, cách Quốc lộ 27C 300 m.', noteEn: 'Visit a local clean shiitake mushroom farm, 300 m off QL27C.', bestVi: '08:00 – 16:30', bestEn: '08:00 – 16:30', durVi: '30 – 45 phút', durEn: '30 – 45 mins', tagsVi: ['Nông nghiệp sạch', 'Nấm hương cao nguyên'], tagsEn: ['Organic Farm', 'Shiitake'], img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=850&q=78' },
+        { code: '16', featured: false, elev: '1.590m', nameVi: 'Đà Lạt Thiên Vương', nameEn: 'Da Lat Thien Vuong', zone: 'dasar', cat: 'culture', lat: 12.0732382, lng: 108.5176800, ocop: false, side: 'top', distVi: 'Đạ Sar cũ • ~0,56 km* đường chim bay', distEn: 'Old Da Sar • ~0.56 km* straight-line', noteVi: 'Điểm tham quan dừng chân tại khu vực Đạ Sar cũ dọc tuyến QL27C.', noteEn: 'Sightseeing stop in Old Da Sar along QL27C.', bestVi: '07:30 – 17:00', bestEn: '07:30 – 17:00', durVi: '30 – 60 phút', durEn: '30 – 60 mins', tagsVi: ['Trạm dừng cảnh quan', 'Đạ Sar'], tagsEn: ['Scenic Stop', 'Da Sar'], img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=850&q=78' },
+        { code: '17', featured: false, elev: '1.585m', nameVi: 'Quán ăn Vườn Hoa Sim', nameEn: 'Vuon Hoa Sim Restaurant', zone: 'dasar', cat: 'food', lat: 12.0754126, lng: 108.5222984, ocop: false, side: 'top', distVi: 'Đạ Sar cũ • ~0,56 km* đường chim bay', distEn: 'Old Da Sar • ~0.56 km* straight-line', noteVi: 'Quán ăn ẩm thực địa phương tại khu vực Đạ Sar cũ.', noteEn: 'Local dining spot in Old Da Sar.', bestVi: '10:30 – 20:00', bestEn: '10:30 – 20:00', durVi: '45 – 75 phút', durEn: '45 – 75 mins', tagsVi: ['Ẩm thực núi rừng', 'Vườn hoa sim'], tagsEn: ['Highland Dining', 'Garden'], img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=850&q=78' },
+        { code: '18', featured: false, elev: '1.565m', nameVi: 'Quán cá tầm Ánh Dương CS2', nameEn: 'Anh Duong Sturgeon Restaurant (Branch 2)', zone: 'danhim', cat: 'food', lat: 12.1161700, lng: 108.5841944, ocop: false, side: 'top', distVi: 'Đạ Nhim cũ • Dọc QL27C', distEn: 'Old Da Nhim • Along QL27C', noteVi: 'Đặc sản cá tầm nước lạnh tươi sống dọc Quốc lộ 27C, sát cạnh Điểm 23.', noteEn: 'Fresh cold-water sturgeon specialty along QL27C, right next to Point 23.', bestVi: '10:00 – 20:30', bestEn: '10:00 – 20:30', durVi: '60 – 90 phút', durEn: '60 – 90 mins', tagsVi: ['Cá tầm suối lạnh', 'Đặc sản Lạc Dương'], tagsEn: ['Cold-water Sturgeon', 'Specialty'], img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=850&q=78' },
+        { code: '19', featured: false, elev: '1.440m', nameVi: 'Quán K Lan', nameEn: 'K Lan Restaurant', zone: 'dachais', cat: 'food', lat: 12.1579491, lng: 108.6623188, ocop: false, side: 'top', distVi: 'Đạ Chais cũ • Dọc QL27C', distEn: 'Old Da Chais • Along QL27C', noteVi: 'Quán ăn địa phương trên trục QL27C khu vực Đạ Chais cũ.', noteEn: 'Local eatery along QL27C in Old Da Chais.', bestVi: '09:00 – 19:30', bestEn: '09:00 – 19:30', durVi: '45 – 60 phút', durEn: '45 – 60 mins', tagsVi: ['Ẩm thực địa phương', 'Trục QL27C'], tagsEn: ['Local Eatery', 'QL27C'], img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=850&q=78' },
+        { code: '20', featured: false, elev: '1.435m', nameVi: 'Quán Bên Suối Long Lanh', nameEn: 'Ben Suoi Long Lanh Restaurant', zone: 'dachais', cat: 'food', lat: 12.1591690, lng: 108.6633595, ocop: false, side: 'bottom', distVi: 'Đạ Chais cũ • Dọc QL27C', distEn: 'Old Da Chais • Along QL27C', noteVi: 'Quán ăn ven suối mát mẻ tại khu vực Long Lanh, Đạ Chais cũ.', noteEn: 'Stream-side dining spot in Long Lanh, Old Da Chais.', bestVi: '09:30 – 19:00', bestEn: '09:30 – 19:00', durVi: '60 phút', durEn: '60 mins', tagsVi: ['Không gian ven suối', 'Long Lanh'], tagsEn: ['Stream-side', 'Long Lanh'], img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=850&q=78' },
+        { code: '21', featured: false, elev: '1.555m', nameVi: 'Vườn cà phê Arabica (2 ha)', nameEn: 'Arabica Coffee Garden (2 ha)', zone: 'danhim', cat: 'culture', lat: 12.1021998, lng: 108.5547901, ocop: false, side: 'bottom', distVi: 'Thôn Liêng Bông • Diện tích 2 ha', distEn: 'Lieng Bong Village • 2 hectares', noteVi: 'Vườn cà phê Arabica rộng 2 ha phục vụ tham quan và trải nghiệm canh tác tại Liêng Bông.', noteEn: '2-hectare Arabica coffee plantation for farm tours in Lieng Bong.', bestVi: '08:00 – 16:00', bestEn: '08:00 – 16:00', durVi: '45 – 60 phút', durEn: '45 – 60 mins', tagsVi: ['Đồi Arabica 2 ha', 'Trải nghiệm thu hái'], tagsEn: ['2ha Arabica', 'Farm Tour'], img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=850&q=78' },
+        { code: '22', featured: false, elev: '1.560m', nameVi: 'Dalat Newfarm – Đông trùng hạ thảo', nameEn: 'Dalat Newfarm – Cordyceps', zone: 'danhim', cat: 'culture', lat: 12.1132469, lng: 108.5808058, ocop: false, side: 'top', distVi: 'Đạ Nhim cũ • Dọc QL27C', distEn: 'Old Da Nhim • Along QL27C', noteVi: 'Cơ sở nuôi cấy và trưng bày sản phẩm Đông trùng hạ thảo công nghệ cao.', noteEn: 'High-tech Cordyceps cultivation and showroom.', bestVi: '08:00 – 17:00', bestEn: '08:00 – 17:00', durVi: '30 – 45 phút', durEn: '30 – 45 mins', tagsVi: ['Nông nghiệp công nghệ cao', 'Dược liệu quý'], tagsEn: ['Bio-Tech Farm', 'Cordyceps'], img: 'https://images.unsplash.com/photo-1540206395-68808572332f?auto=format&fit=crop&w=850&q=78' },
+        { code: '23', featured: false, elev: '1.565m', nameVi: 'Vườn dâu Chốn dâu nhỏ', nameEn: 'Chon Dau Nho Strawberry Farm', zone: 'danhim', cat: 'culture', lat: 12.1173501, lng: 108.5839245, ocop: false, side: 'top', distVi: 'Cạnh Ánh Dương CS2 (Điểm 18) • QL27C', distEn: 'Next to Anh Duong CS2 (Point 18) • QL27C', noteVi: 'Vườn dâu tây Chốn dâu nhỏ nằm ngay cạnh Quán cá tầm Ánh Dương CS2 dọc QL27C.', noteEn: 'Chon Dau Nho strawberry farm located right next to Anh Duong CS2 along QL27C.', bestVi: '08:00 – 16:30', bestEn: '08:00 – 16:30', durVi: '30 – 60 phút', durEn: '30 – 60 mins', tagsVi: ['Hái dâu tươi tại vườn', 'Nông trại xanh'], tagsEn: ['Berry Picking', 'Eco Farm'], img: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=850&q=78' },
+        { code: '24', featured: false, elev: '1.545m', nameVi: 'Bon Ram R’hang Ja Coffee', nameEn: 'Bon Ram R’hang Ja Coffee', zone: 'danhim', cat: 'food', lat: 12.0983406, lng: 108.5449826, ocop: true, side: 'top', distVi: 'Đạ Nhim cũ • Dọc QL27C', distEn: 'Old Da Nhim • Along QL27C', noteVi: 'Sản phẩm OCOP 3 sao. Cà phê rang xay đặc sản bản địa của người K\'Ho.', noteEn: 'OCOP 3-star certified. Indigenous K\'Ho specialty roasted coffee.', bestVi: '07:00 – 17:30', bestEn: '07:00 – 17:30', durVi: '45 phút', durEn: '45 mins', tagsVi: ['OCOP 3 Sao', 'Cà phê rang mộc K\'Ho'], tagsEn: ['OCOP 3-Star', 'K\'Ho Roast'], img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=850&q=78' },
+        { code: '25', featured: false, elev: '1.520m', nameVi: 'Cây thông hai lá dẹt di sản (khoảng 800 năm)', nameEn: 'Heritage Flat-Needle Pine (~800 years old)', zone: 'dachais', cat: 'nature', lat: 12.1823789, lng: 108.6919767, ocop: false, side: 'top', distVi: 'Đạ Chais cũ • Cây di sản ~800 năm tuổi', distEn: 'Old Da Chais • ~800-year-old Heritage Tree', noteVi: 'Cây thông hai lá dẹt quý hiếm có tuổi đời khoảng 800 năm thuộc khu vực Đạ Chais cũ.', noteEn: 'Rare ~800-year-old flat-needle pine heritage tree in Old Da Chais.', bestVi: '07:30 – 15:30', bestEn: '07:30 – 15:30', durVi: '1 – 2 giờ', durEn: '1 – 2 hrs', tagsVi: ['Loài cổ thực vật quý hiếm', '800 năm tuổi'], tagsEn: ['Living Fossil Pine', '800 Years'], img: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=850&q=78' },
+        { code: '26', featured: true, elev: '1.950m', nameVi: 'Cây pơ mu (khoảng 1.300 năm) – tuyến đỉnh Bidoup', nameEn: 'Ancient Po Mu Tree (~1,300 years) – Bidoup Peak Trail', zone: 'dachais', cat: 'nature', lat: 12.0912935, lng: 108.6614699, ocop: false, side: 'bottom', distVi: 'Đạ Chais cũ • Cây di sản ~1.300 năm tuổi', distEn: 'Old Da Chais • ~1,300-year-old Heritage Tree', noteVi: 'Cây pơ mu cổ thụ khoảng 1.300 năm tuổi trên tuyến trekking đỉnh Bidoup, thuộc Đạ Chais cũ.', noteEn: 'Ancient ~1,300-year-old Fokienia (Po Mu) tree along the Bidoup peak trail in Old Da Chais.', bestVi: '06:30 – 14:00', bestEn: '06:30 – 14:00', durVi: 'Nửa ngày – 1 ngày', durEn: 'Half – Full day', tagsVi: ['Cây di sản 1.300 năm', 'Tuyến đỉnh Bidoup'], tagsEn: ['1,300-Yr Heritage Tree', 'Bidoup Trail'], img: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=950&q=80' }
+      ];
+
+      // 5 Interactive Hero Story Reels
+      const HERO_STORIES = ['02', '06', '07', '08', '26'];
+
+      const ITINERARIES = [
+        {
+          id: 'cloud-coffee', accent: '#eb7340',
+          img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Bình Minh Săn Mây & Cà Phê OCOP', titleEn: 'Sunrise Cloud Hunting & OCOP Coffee',
+          durVi: 'Nửa ngày • Khởi hành sớm', durEn: 'Half Day • Dawn Departure',
+          descVi: 'Đón biển mây bồng bềnh trên đỉnh đồi Đạ Sar, thưởng thức hai dòng cà phê OCOP 3 sao bản địa và ghé xưởng rang vùng cao.',
+          descEn: 'Witness sea of clouds in Da Sar, savor two OCOP 3-star specialty coffees, and tour a mountain roastery.',
+          stops: ['02', '01', '24', '14']
+        },
+        {
+          id: 'wonder-heritage', accent: '#10b981',
+          img: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Chinh Phục Rừng Già & Cây Di Sản Nghìn Năm', titleEn: 'Primeval Forest & Millennium Heritage Trees',
+          durVi: '1 ngày trọn vẹn • Sinh thái', durEn: 'Full Day • Eco Expedition',
+          descVi: 'Đi xuyên Khu dự trữ sinh quyển thế giới Bidoup – Núi Bà, thác Thiên Thai và chiêm ngưỡng cây cổ thụ 800 – 1.300 năm tuổi.',
+          descEn: 'Journey into Bidoup – Nui Ba Biosphere Reserve, Thien Thai Falls, and 800 to 1,300-year-old ancient trees.',
+          stops: ['08', '06', '07', '25', '26']
+        },
+        {
+          id: 'kho-culture', accent: '#e5b869',
+          img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Di Sản Văn Hóa K\'Ho & Làng Nghề Liêng Bông', titleEn: 'Indigenous K\'Ho Craft & Cultural Trail',
+          durVi: '3 – 4 giờ • Trải nghiệm bản địa', durEn: '3 – 4 Hours • Cultural Immersion',
+          descVi: 'Trò chuyện cùng nghệ nhân đan gùi, dệt thổ cẩm khung cửi gỗ, dạo đồi Arabica 2 ha và thăm làng văn hóa Đưng K Si.',
+          descEn: 'Meet K\'Ho basket & handloom brocade artisans, walk a 2-ha Arabica estate, and visit Dung K Si village.',
+          stops: ['03', '09', '10', '21', '13']
+        },
+        {
+          id: 'family-food', accent: '#38bdf8',
+          img: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Ẩm Thực Cá Tầm Suối Lạnh & Nông Trại Xanh', titleEn: 'Cold-Water Sturgeon & Eco-Farm Retreat',
+          durVi: '1 ngày thư giãn • Gia đình', durEn: 'Full Day • Family & Leisure',
+          descVi: 'Hái dâu tây tại vườn, ghé trại nấm sạch, dạo vườn thú ZooDoo giữa rừng thông và thưởng thức cá tầm tươi sống.',
+          descEn: 'Pick fresh strawberries, visit organic mushroom farms, explore ZooDoo pine zoo, and dine on cold-water sturgeon.',
+          stops: ['15', '11', '22', '18', '23', '20']
+        }
+      ];
+
+      // =========================================================================
+      // 3. BILINGUAL I18N DICTIONARY
+      // =========================================================================
+      const I18N = {
+        vi: {
+          brandTitle: 'GÙI MAP LẠC DƯƠNG',
+          brandSub: 'Lạc Dương, Lâm Đồng • Cung đường di sản QL27C',
+          navDiscover: 'Khám phá', navDiscoverShort: 'Khám phá',
+          navMap: 'Bản đồ GPS', navMapShort: 'Bản đồ',
+          navSchematic: 'Tuyến đèo QL27C', navSchematicShort: 'Tuyến đèo',
+          navPassport: 'Hộ chiếu', navPassportShort: 'Hộ chiếu',
+          routeBtn: 'Lộ trình',
+          heroClimate: 'Khí hậu cao nguyên sương mù',
+          heroEyebrow: 'CUNG ĐƯỜNG DI SẢN ĐÀ LẠT – NHA TRANG',
+          heroTitleLine1: 'Chạm Vào Kỳ Quan',
+          heroTitleLine2: 'Đại Ngàn Lạc Dương',
+          heroDesc: 'Khám phá 26 tọa độ GPS chuẩn xác xuyên rừng nguyên sinh Bidoup – Núi Bà, bản làng văn hóa K\'Ho và những đồi cà phê đặc sản OCOP 3 sao giữa tầng mây.',
+          heroBtnMap: 'Mở Bản Đồ Dẫn Đường',
+          heroBtnNearest: 'Điểm gần tôi nhất',
+          stat1Title: 'Tọa độ GPS 7 số lẻ', stat1Sub: 'Định vị chính xác tới từng điểm',
+          stat2Title: 'Đỉnh Bidoup – Núi Bà', stat2Sub: 'Khu dự trữ sinh quyển thế giới',
+          stat3Title: 'Năm tuổi Cây Di Sản', stat3Sub: 'Pơ mu & Thông hai lá dẹt cổ thụ',
+          stat4Title: 'Không gian văn hóa K\'Ho', stat4Sub: 'Đạ Sar • Đạ Nhim • Đạ Chais',
+          catEyebrow: 'TRẢI NGHIỆM ĐẶC QUYỀN', catTitle: 'Bốn Sắc Thái Của Đại Ngàn',
+          itinEyebrow: 'HÀNH TRÌNH ĐƯỢC TUYỂN CHỌN', itinTitle: 'Lịch Trình Mẫu Một Chạm',
+          itinSub: 'Chọn lịch trình yêu thích để tự động kết nối các điểm dừng trên bản đồ và mở dẫn đường Google Maps.',
+          applyItin: 'Áp dụng lịch trình',
+          galleryEyebrow: 'TRIỂN LÃM 26 TỌA ĐỘ SỐNG', galleryTitle: 'Mỗi Tọa Độ Một Tuyệt Tác',
+          zonesEyebrow: 'BA MIỀN DI SẢN DỌC QL27C', zonesTitle: 'Bản Giao Hưởng Từ Đồi Cao Xuống Đèo Sương',
+          exploreZone: 'Khám phá vùng đất này →',
+          tipsTitle: 'Cẩm Nang Lữ Hành Tuyến QL27C',
+          tipsSub: 'Lưu ý quan trọng dành cho du khách quét mã QR tại bảng chỉ dẫn',
+          mobileListHeader: 'Danh sách 26 tọa độ', backToMap: 'Bản đồ',
+          searchPlaceholder: 'Tìm mã 01–26 hoặc tên địa điểm...',
+          zoneAll: 'Tất cả (26)', zoneDasar: 'Đạ Sar cũ (4)', zoneDanhim: 'Đạ Nhim cũ (15)', zoneDachais: 'Đạ Chais cũ (7)',
+          catAll: 'Tất cả', sortNearest: 'Gần tôi', resetFilters: 'Đặt lại', backToList: 'Quay lại danh sách',
+          layerRoad: 'Đường', layerTopo: 'Địa hình', layerSat: 'Vệ tinh',
+          locateMe: 'Vị trí của tôi', fitAll: 'Toàn tuyến',
+          schEyebrow: 'MẶT CẮT HÀNH LANG ĐÈO CAO NGUYÊN',
+          schTitle: 'Sơ Đồ Tuyến Quốc Lộ 27C (Đà Lạt → Nha Trang)',
+          schSub: 'Phân bố trực quan 26 điểm đến theo Phía Trên và Phía Dưới trục QL27C. Chạm vào từng trạm để xem ảnh nền, thuyết minh & dẫn đường.',
+          drawerTitle: 'Lộ trình của tôi', drawerSub: 'Tự động tối ưu chiều Đà Lạt → Nha Trang',
+          openMultiGmaps: 'Mở lộ trình trên Google Maps', shareRoute: 'Sao chép link', clearRoute: 'Xóa tất cả',
+          showingPrefix: 'Hiển thị', showingSuffix: 'địa điểm', noResults: 'Không tìm thấy địa điểm phù hợp.',
+          gpsLabel: 'Tọa độ GPS chuẩn 7 chữ số', copyGps: 'Sao chép', copiedGps: 'Đã sao chép tọa độ GPS!', copiedLink: 'Đã sao chép liên kết lộ trình!',
+          distFromYou: 'Khoảng cách từ vị trí của bạn', navGmaps: 'Chỉ đường Google Maps',
+          addToRoute: 'Thêm vào lộ trình', inRoute: 'Đã có trong lộ trình',
+          routeEmpty: 'Chưa có điểm dừng. Nhấn dấu "+" trên địa điểm hoặc chọn một Lịch trình mẫu tại trang Khám phá.',
+          addedToast: 'Đã thêm vào lộ trình của bạn', removedToast: 'Đã xóa khỏi lộ trình',
+          appliedItinToast: 'Đã nạp lịch trình! Mở "Lộ trình" để dẫn đường nhiều điểm.',
+          locatingToast: 'Đang xác định tọa độ GPS của bạn...', locatedToast: 'Đã định vị thành công! Sắp xếp từ gần nhất.',
+          locateErrToast: 'Thiết bị chưa cấp quyền truy cập vị trí GPS.',
+          topSide: 'PHÍA TRÊN QL27C', bottomSide: 'PHÍA DƯỚI QL27C', highwayLabel: 'QUỐC LỘ 27C',
+          calloutGate: 'Cổng vào VQG (5 km) • Rẽ phải 10 m: Đường mai anh đào 1 km',
+          calloutLiengBong: 'Lối vào thôn Liêng Bông (200 m) • Liêng Bông – ZooDoo ~4 km',
+          bestTimeLabel: 'Khung giờ lý tưởng', durationLabel: 'Thời lượng gợi ý',
+          audioPlay: 'Thuyết minh', audioStop: 'Dừng đọc',
+          checkinBtn: 'Đóng dấu Check-in', checkedInBtn: 'Đã đóng dấu ✓',
+          checkinToast: 'Đã đóng dấu tọa độ vào Hộ chiếu Gùi Map!',
+          passportTitle: 'Hộ Chiếu Khám Phá Gùi Map',
+          passportSub: 'Đóng dấu Check-in tại mỗi tọa độ dọc Quốc lộ 27C để mở khóa danh hiệu Đại Sứ Đại Ngàn Lạc Dương.',
+          passportCheckedLabel: 'Con dấu đã thu thập',
+          favSectionTitle: 'Bộ sưu tập địa điểm yêu thích',
+          stampSectionTitle: '26 Con Dấu Tọa Độ Di Sản',
+          noFavYet: 'Chưa có địa điểm lưu trữ. Chạm biểu tượng trái tim trên thẻ điểm đến để lưu lại.',
+          viewStoryBtn: 'Xem chi tiết'
+        },
+        en: {
+          brandTitle: 'GUI MAP LAC DUONG',
+          brandSub: 'Lac Duong, Lam Dong • QL27C Heritage Corridor',
+          navDiscover: 'Discover', navDiscoverShort: 'Discover',
+          navMap: 'GPS Map', navMapShort: 'Map',
+          navSchematic: 'QL27C Pass', navSchematicShort: 'Pass',
+          navPassport: 'Passport', navPassportShort: 'Passport',
+          routeBtn: 'My Route',
+          heroClimate: 'Misty Highland Microclimate',
+          heroEyebrow: 'DA LAT – NHA TRANG HERITAGE PASS',
+          heroTitleLine1: 'Touch the Living Wonders',
+          heroTitleLine2: 'of Lac Duong Highlands',
+          heroDesc: 'Navigate 26 precision GPS coordinates across Bidoup – Nui Ba Biosphere Reserve, indigenous K\'Ho craft villages, and OCOP 3-star cloud-kissed coffee estates.',
+          heroBtnMap: 'Open Navigation Map',
+          heroBtnNearest: 'Nearest to Me',
+          stat1Title: '7-Decimal GPS Precision', stat1Sub: 'Verified field coordinates',
+          stat2Title: 'Bidoup – Nui Ba Peak', stat2Sub: 'UNESCO World Biosphere Reserve',
+          stat3Title: 'Years of Heritage Trees', stat3Sub: 'Ancient Po Mu & Flat-Needle Pine',
+          stat4Title: 'K\'Ho Cultural Zones', stat4Sub: 'Da Sar • Da Nhim • Da Chais',
+          catEyebrow: 'SIGNATURE EXPERIENCES', catTitle: 'Four Expressions of the Highlands',
+          itinEyebrow: 'CURATED EXPEDITIONS', itinTitle: 'One-Tap Signature Itineraries',
+          itinSub: 'Select a curated route to automatically plot waypoints on the map and launch multi-stop Google Maps navigation.',
+          applyItin: 'Load this itinerary',
+          galleryEyebrow: '26 LIVING COORDINATES', galleryTitle: 'Every Stop A Highland Masterpiece',
+          zonesEyebrow: 'THREE HERITAGE CORRIDORS', zonesTitle: 'From Cloud Peaks to Misty Mountain Passes',
+          exploreZone: 'Explore this corridor →',
+          tipsTitle: 'QL27C Field Expedition Handbook',
+          tipsSub: 'Essential guidance for visitors arriving via trailside QR guideposts',
+          mobileListHeader: 'All 26 Coordinates', backToMap: 'Map',
+          searchPlaceholder: 'Search code 01–26 or place name...',
+          zoneAll: 'All (26)', zoneDasar: 'Old Da Sar (4)', zoneDanhim: 'Old Da Nhim (15)', zoneDachais: 'Old Da Chais (7)',
+          catAll: 'All', sortNearest: 'Nearest', resetFilters: 'Reset', backToList: 'Back to list',
+          layerRoad: 'Streets', layerTopo: 'Topo', layerSat: 'Satellite',
+          locateMe: 'My Location', fitAll: 'Fit All',
+          schEyebrow: 'HIGHLAND PASS CROSS-SECTION',
+          schTitle: 'National Highway 27C Schematic (Da Lat → Nha Trang)',
+          schSub: 'Visual distribution of all 26 stops along the NORTH (Top) and SOUTH (Bottom) sides of QL27C. Tap any station for imagery, audio & directions.',
+          drawerTitle: 'My Route', drawerSub: 'Auto-ordered West → East (Da Lat → Nha Trang)',
+          openMultiGmaps: 'Launch Multi-Stop Google Maps', shareRoute: 'Copy Link', clearRoute: 'Clear All',
+          showingPrefix: 'Showing', showingSuffix: 'stops', noResults: 'No matching coordinates found.',
+          gpsLabel: 'Exact 7-Decimal GPS', copyGps: 'Copy', copiedGps: 'GPS coordinates copied!', copiedLink: 'Shareable route link copied!',
+          distFromYou: 'Straight-line distance from you', navGmaps: 'Google Maps Directions',
+          addToRoute: 'Add to My Route', inRoute: 'In My Route',
+          routeEmpty: 'No waypoints yet. Tap "+" on any destination or load a Signature Itinerary from Discover.',
+          addedToast: 'Added to My Route', removedToast: 'Removed from My Route',
+          appliedItinToast: 'Itinerary loaded! Open "My Route" to launch navigation.',
+          locatingToast: 'Acquiring high-accuracy GPS...', locatedToast: 'GPS locked! Sorted by nearest.',
+          locateErrToast: 'Location permission unavailable on this device.',
+          topSide: 'TOP SIDE OF QL27C', bottomSide: 'BOTTOM SIDE OF QL27C', highwayLabel: 'NATIONAL HIGHWAY 27C',
+          calloutGate: 'National Park Gate (5 km) • Turn right 10 m: 1 km Cherry Blossom Rd',
+          calloutLiengBong: 'Lieng Bong Village Entrance (200 m) • Lieng Bong – ZooDoo ~4 km',
+          bestTimeLabel: 'Ideal Window', durationLabel: 'Suggested Stay',
+          audioPlay: 'Audio Guide', audioStop: 'Stop Audio',
+          checkinBtn: 'Stamp Check-in', checkedInBtn: 'Stamped ✓',
+          checkinToast: 'Coordinate stamped in your Gui Map Passport!',
+          passportTitle: 'Gui Map Expedition Passport',
+          passportSub: 'Collect coordinate stamps along QL27C to unlock Highland Ambassador status.',
+          passportCheckedLabel: 'Stamps collected',
+          favSectionTitle: 'Saved Favorites Collection',
+          stampSectionTitle: '26 Heritage Coordinate Stamps',
+          noFavYet: 'No saved places yet. Tap the heart icon on any destination card to bookmark it.',
+          viewStoryBtn: 'Explore Stop'
+        }
+      };
+
+      // =========================================================================
+      // 4. STATE & STORAGE
+      // =========================================================================
+      function loadStorage(key, fallback) {
+        try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+      }
+      function saveStorage(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      const state = {
+        lang: loadStorage('guimap_lang', 'vi'),
+        activeView: 'discover',
+        heroStoryIdx: 0,
+        galleryZone: 'all',
+        zone: 'all',
+        cat: 'all',
+        search: '',
+        sortByNearest: false,
+        selectedCode: null,
+        routeCodes: loadStorage('guimap_route', []),
+        checkedInCodes: loadStorage('guimap_checkins', []),
+        favoriteCodes: loadStorage('guimap_favs', []),
+        activeLayer: 'road',
+        userPos: null,
+        speakingCode: null
+      };
+
+      let map = null, tileLayers = {}, markersMap = {}, routePolyline = null, userMarker = null;
+      let toastTimer = null, heroTimer = null, heroUseA = true, carouselObserver = null, isProgrammaticScroll = false;
+
+      // =========================================================================
+      // 5. ADAPTIVE 60FPS ATMOSPHERE CANVAS (PAUSES ON MAP VIEW FOR ZERO JANK!)
+      // =========================================================================
+      function initAtmosphereCanvas() {
+        const canvas = document.getElementById('atmosphereCanvas');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          canvas.style.display = 'none';
+          return;
+        }
+        const ctx = canvas.getContext('2d');
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let w = window.innerWidth, h = window.innerHeight;
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth; h = window.innerHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        const count = w < 640 ? 20 : 36;
+        const particles = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: (i % 4 === 0) ? (Math.random() * 2.2 + 1.4) : (Math.random() * 1.6 + 0.6),
+          vx: (Math.random() - 0.4) * 0.32,
+          vy: -(Math.random() * 0.28 + 0.08),
+          alpha: Math.random() * 0.45 + 0.15,
+          gold: i % 3 === 0
+        }));
+
+        function renderFrame() {
+          // Strict performance guard: pause canvas drawing while panning Leaflet map or tab hidden
+          if (!document.hidden && state.activeView !== 'map') {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+              const p = particles[i];
+              p.x += p.vx; p.y += p.vy;
+              if (p.x > w + 8) p.x = -8;
+              if (p.x < -8) p.x = w + 8;
+              if (p.y < -8) p.y = h + 8;
+              ctx.fillStyle = p.gold
+                ? 'rgba(229, 184, 105, ' + p.alpha + ')'
+                : 'rgba(110, 231, 183, ' + p.alpha + ')';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(renderFrame);
+        }
+        requestAnimationFrame(renderFrame);
+      }
+
+      // Desktop Specular Spotlight Mouse Tracker (RAF-throttled)
+      function initCardSpotlight() {
+        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        let rafPending = false;
+        document.addEventListener('pointermove', (e) => {
+          if (rafPending) return;
+          const card = e.target.closest('.spotlight-card');
+          if (!card) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+            rafPending = false;
+          });
+        }, { passive: true });
+      }
+
+      // =========================================================================
+      // 6. INTERACTIVE HERO STORY REELS (TOUCH SWIPE + AUTO PROGRESS)
+      // =========================================================================
+      function renderHeroStoryUI() {
+        const code = HERO_STORIES[state.heroStoryIdx];
+        const loc = LOCATIONS.find((l) => l.code === code);
+        if (!loc) return;
+
+        // Progress Bars
+        const barsEl = document.getElementById('heroStoryBars');
+        barsEl.innerHTML = HERO_STORIES.map((c, idx) => {
+          let innerCls = 'w-full h-full bg-white/0';
+          if (idx < state.heroStoryIdx) innerCls = 'w-full h-full bg-[#e5b869]';
+          else if (idx === state.heroStoryIdx) innerCls = 'w-full h-full bg-gradient-to-r from-[#e5b869] to-emerald-400 story-bar-active';
+          return (
+            '<button type="button" data-story-idx="' + idx + '" aria-label="Story ' + (idx + 1) + '" class="cursor-pointer py-2 group focus:outline-none">' +
+              '<div class="h-1 w-full rounded-full bg-white/20 overflow-hidden"><div class="' + innerCls + '"></div></div>' +
+            '</button>'
+          );
+        }).join('');
+
+        barsEl.querySelectorAll('[data-story-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => setHeroStory(Number(btn.getAttribute('data-story-idx'))));
+        });
+
+        // Telemetry Coords
+        document.getElementById('heroTelemetryCoords').textContent =
+          loc.lat.toFixed(5) + '°N • ' + loc.lng.toFixed(5) + '°E • ' + loc.elev;
+
+        // Active Wonder Card
+        const z = ZONES[loc.zone];
+        const activeCard = document.getElementById('heroActiveCard');
+        activeCard.innerHTML =
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<span class="font-mono-tech w-9 h-9 rounded-xl text-xs font-extrabold text-white flex items-center justify-center shrink-0 shadow" style="background-color:' + z.color + ';">#' + loc.code + '</span>' +
+            '<div class="min-w-0">' +
+              '<div class="text-[10px] font-bold uppercase tracking-wider text-[#e5b869]">' + getZoneLabel(loc.zone) + ' • ' + loc.elev + '</div>' +
+              '<div class="text-sm font-extrabold text-white truncate">' + getName(loc) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="shrink-0 px-3 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-emerald-300">' + t('viewStoryBtn') + ' →</span>';
+        activeCard.onclick = () => openLocationModal(loc.code);
+
+        // 5 Thumbnails
+        const thumbsEl = document.getElementById('heroThumbs');
+        thumbsEl.innerHTML = HERO_STORIES.map((c, idx) => {
+          const item = LOCATIONS.find((l) => l.code === c);
+          const act = idx === state.heroStoryIdx;
+          return (
+            '<button type="button" data-story-idx="' + idx + '" class="cursor-pointer relative h-12 sm:h-14 rounded-xl overflow-hidden border transition-all ' + (act ? 'border-[#e5b869] scale-[1.04] shadow-lg' : 'border-white/15 opacity-55 hover:opacity-90') + '">' +
+              '<img src="' + item.img + '" alt="" decoding="async" onerror="this.style.opacity=\'0\'" class="w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-black/35 flex items-end p-1"><span class="font-mono-tech text-[9px] font-bold text-white">#' + item.code + '</span></div>' +
+            '</button>'
+          );
+        }).join('');
+        thumbsEl.querySelectorAll('[data-story-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => setHeroStory(Number(btn.getAttribute('data-story-idx'))));
+        });
+      }
+
+      function setHeroStory(idx) {
+        state.heroStoryIdx = (idx + HERO_STORIES.length) % HERO_STORIES.length;
+        const loc = LOCATIONS.find((l) => l.code === HERO_STORIES[state.heroStoryIdx]);
+        if (loc) {
+          const imgA = document.getElementById('heroImgA');
+          const imgB = document.getElementById('heroImgB');
+          if (heroUseA) {
+            imgB.src = loc.img.replace('w=850', 'w=1400').replace('w=950', 'w=1400');
+            imgB.classList.replace('opacity-0', 'opacity-100');
+            imgA.classList.replace('opacity-100', 'opacity-0');
+          } else {
+            imgA.src = loc.img.replace('w=850', 'w=1400').replace('w=950', 'w=1400');
+            imgA.classList.replace('opacity-0', 'opacity-100');
+            imgB.classList.replace('opacity-100', 'opacity-0');
+          }
+          heroUseA = !heroUseA;
+        }
+        renderHeroStoryUI();
+        resetHeroTimer();
+      }
+
+      function resetHeroTimer() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          if (state.activeView === 'discover' && !document.hidden) {
+            setHeroStory(state.heroStoryIdx + 1);
+          }
+        }, 6000);
+      }
+
+      function bindHeroTouchSwipe() {
+        const hero = document.getElementById('heroStage');
+        let startX = 0, startY = 0;
+        hero.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+        hero.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            setHeroStory(dx < 0 ? state.heroStoryIdx + 1 : state.heroStoryIdx - 1);
+          }
+        }, { passive: true });
+      }
+
+      // =========================================================================
+      // 7. HELPERS & AUDIO GUIDE
+      // =========================================================================
+      function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || key; }
+      function getName(loc) { return state.lang === 'vi' ? loc.nameVi : loc.nameEn; }
+      function getDistHint(loc) { return state.lang === 'vi' ? loc.distVi : loc.distEn; }
+      function getNote(loc) { return state.lang === 'vi' ? loc.noteVi : loc.noteEn; }
+      function getZoneLabel(zk) { return state.lang === 'vi' ? ZONES[zk].vi : ZONES[zk].en; }
+      function getCatLabel(ck) { return state.lang === 'vi' ? CATEGORIES[ck].vi : CATEGORIES[ck].en; }
+      function getGoogleDirUrl(lat, lng) { return 'https://www.google.com/maps/dir/?api=1&destination=' + lat.toFixed(7) + ',' + lng.toFixed(7); }
+
+      function haversineKm(lat1, lng1, lat2, lng2) {
+        const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        document.getElementById('toastMsg').innerHTML = '<span class="w-2 h-2 rounded-full bg-[#e5b869]"></span><span>' + msg + '</span>';
+        box.classList.remove('translate-y-24', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 2600);
+      }
+
+      function copyTextToClipboard(text, toastMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(toastMsg || t('copiedGps'))).catch(() => fallbackCopy(text, toastMsg));
+        } else { fallbackCopy(text, toastMsg); }
+      }
+      function fallbackCopy(text, toastMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          showToast(toastMsg || t('copiedGps'));
+        } catch (err) { showToast(text); }
+      }
+
+      function getFilteredLocations() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = LOCATIONS.filter((loc) => {
+          if (state.zone !== 'all' && loc.zone !== state.zone) return false;
+          if (state.cat !== 'all' && loc.cat !== state.cat) return false;
+          if (q) {
+            const hay = (loc.code + ' ' + loc.nameVi + ' ' + loc.nameEn + ' ' + loc.distVi + ' ' + loc.distEn + ' ' + loc.noteVi).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (state.sortByNearest && state.userPos) {
+          filtered.sort((a, b) => haversineKm(state.userPos.lat, state.userPos.lng, a.lat, a.lng) - haversineKm(state.userPos.lat, state.userPos.lng, b.lat, b.lng));
+        }
+        return filtered;
+      }
+
+      function toggleAudioGuide(code) {
+        if (!('speechSynthesis' in window)) { showToast('Thiết bị không hỗ trợ đọc giọng nói.'); return; }
+        if (state.speakingCode === code) {
+          window.speechSynthesis.cancel();
+          state.speakingCode = null;
+          refreshCurrentDetailIfOpen(code);
+          return;
+        }
+        const loc = LOCATIONS.find((l) => l.code === code);
+        if (!loc) return;
+        window.speechSynthesis.cancel();
+        const text = state.lang === 'vi'
+          ? 'Tọa độ số ' + parseInt(loc.code, 10) + ': ' + loc.nameVi + '. Độ cao khoảng ' + loc.elev + ', thuộc vùng ' + ZONES[loc.zone].vi + '. ' + loc.noteVi
+          : 'Coordinate ' + parseInt(loc.code, 10) + ': ' + loc.nameEn + '. Elevation ' + loc.elev + ', in ' + ZONES[loc.zone].en + '. ' + loc.noteEn;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.lang === 'vi' ? 'vi-VN' : 'en-US';
+        utter.rate = 0.98;
+        utter.onend = () => { state.speakingCode = null; refreshCurrentDetailIfOpen(code); };
+        utter.onerror = () => { state.speakingCode = null; refreshCurrentDetailIfOpen(code); };
+        state.speakingCode = code;
+        window.speechSynthesis.speak(utter);
+        refreshCurrentDetailIfOpen(code);
+      }
+
+      function refreshCurrentDetailIfOpen(code) {
+        if (state.selectedCode === code && !document.getElementById('sidebarDetailView').classList.contains('hidden')) renderSidebarDetail(code);
+        if (!document.getElementById('modalOverlay').classList.contains('hidden')) openLocationModal(code);
+      }
+
+      // =========================================================================
+      // 8. DISCOVER EDITORIAL SECTIONS & ASYMMETRIC BENTO GRID
+      // =========================================================================
+      let revealObserver = null;
+      function setupScrollReveals() {
+        if (revealObserver) revealObserver.disconnect();
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06, root: document.getElementById('viewDiscover') });
+        document.querySelectorAll('#viewDiscover .reveal').forEach((el) => revealObserver.observe(el));
+      }
+
+      function renderDiscoverView() {
+        renderHeroStoryUI();
+
+        // 4 Experience Pillars
+        const catOrder = ['nature', 'food', 'culture', 'stay'];
+        document.getElementById('discoverCatGrid').innerHTML = catOrder.map((ck) => {
+          const c = CATEGORIES[ck];
+          const cnt = LOCATIONS.filter((l) => l.cat === ck).length;
+          return (
+            '<button type="button" data-jump-cat="' + ck + '" class="cursor-pointer group spotlight-card relative h-36 sm:h-44 rounded-3xl overflow-hidden border border-white/15 shadow-xl text-left active:scale-[0.98] transition-transform">' +
+              '<img src="' + c.img + '" alt="' + getCatLabel(ck) + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/45 to-transparent"></div>' +
+              '<div class="relative z-10 h-full p-4 flex flex-col justify-between">' +
+                '<div class="w-9 h-9 rounded-xl spatial-glass flex items-center justify-center text-[#e5b869]">' + SVG[ck] + '</div>' +
+                '<div>' +
+                  '<div class="text-sm sm:text-base font-extrabold text-white leading-snug">' + getCatLabel(ck) + '</div>' +
+                  '<div class="font-mono-tech text-[10px] font-bold text-emerald-300 mt-1">' + cnt + ' ' + t('showingSuffix').toUpperCase() + ' →</div>' +
+                '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-jump-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.zone = 'all'; state.cat = btn.getAttribute('data-jump-cat');
+            switchView('map'); updateAllMapViews(true);
+          });
+        });
+
+        // Curated Luxury Itineraries
+        document.getElementById('itineraryGrid').innerHTML = ITINERARIES.map((it) => {
+          const title = state.lang === 'vi' ? it.titleVi : it.titleEn;
+          const dur = state.lang === 'vi' ? it.durVi : it.durEn;
+          const desc = state.lang === 'vi' ? it.descVi : it.descEn;
+          const stopPills = it.stops.map((c) => {
+            const loc = LOCATIONS.find((l) => l.code === c);
+            return '<span class="font-mono-tech px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background-color:' + ZONES[loc.zone].color + ';">#' + c + '</span>';
+          }).join('<span class="text-white/40 text-[10px]">—</span>');
+
+          return (
+            '<div class="group spotlight-card relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[250px] flex flex-col justify-end">' +
+              '<img src="' + it.img + '" alt="' + title + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/80 to-[#040d0a]/25"></div>' +
+              '<div class="relative z-10 p-5 sm:p-6 space-y-3">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<span class="px-2.5 py-1 rounded-full spatial-glass text-[10px] font-bold uppercase tracking-wider text-[#e5b869]">' + dur + '</span>' +
+                  '<div class="flex items-center gap-1 flex-wrap">' + stopPills + '</div>' +
+                '</div>' +
+                '<h3 class="font-serif-luxe text-xl sm:text-2xl font-bold text-white leading-snug">' + title + '</h3>' +
+                '<p class="text-xs text-slate-300 leading-relaxed">' + desc + '</p>' +
+                '<div class="pt-1">' +
+                  '<button type="button" data-apply-itin="' + it.id + '" class="cursor-pointer w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-[#e5b869] text-white hover:text-[#040d0a] border border-white/20 hover:border-[#e5b869] text-xs font-extrabold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">' +
+                    '<span>' + t('applyItin') + ' (' + it.stops.length + ')</span>' +
+                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-apply-itin]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const it = ITINERARIES.find((x) => x.id === btn.getAttribute('data-apply-itin'));
+            if (!it) return;
+            state.routeCodes = [...it.stops];
+            saveStorage('guimap_route', state.routeCodes);
+            renderRouteDrawer();
+            showToast(t('appliedItinToast'));
+            switchView('map');
+            drawRoutePolyline();
+            if (map && it.stops.length) {
+              const pts = it.stops.map((c) => LOCATIONS.find((l) => l.code === c)).filter(Boolean).map((l) => [l.lat, l.lng]);
+              if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [55, 55], maxZoom: 14 });
+            }
+          });
+        });
+
+        // Gallery Filter Tabs + Asymmetric Bento Grid
+        renderGalleryTabs();
+        renderDiscoverPhotoGrid();
+
+        // 3 Heritage Zones Triptych
+        document.getElementById('discoverZonesGrid').innerHTML = ['dasar', 'danhim', 'dachais'].map((zk) => {
+          const z = ZONES[zk];
+          const count = LOCATIONS.filter((l) => l.zone === zk).length;
+          return (
+            '<button type="button" data-jump-zone="' + zk + '" class="cursor-pointer group spotlight-card relative h-64 rounded-3xl overflow-hidden border border-white/15 shadow-2xl text-left active:scale-[0.985] transition-transform flex flex-col justify-between p-5">' +
+              '<img src="' + z.img + '" alt="' + getZoneLabel(zk) + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/65 to-black/25"></div>' +
+              '<div class="relative z-10 flex items-center justify-between w-full">' +
+                '<span class="font-mono-tech px-2.5 py-1 rounded-full text-[10px] font-bold text-white" style="background-color:' + z.color + ';">' + count + ' STOPS</span>' +
+                '<span class="font-mono-tech text-[10px] font-bold text-[#e5b869] spatial-glass px-2.5 py-1 rounded-full">' + z.elev + '</span>' +
+              '</div>' +
+              '<div class="relative z-10 space-y-1.5">' +
+                '<h3 class="font-serif-luxe text-2xl font-bold text-white">' + getZoneLabel(zk) + '</h3>' +
+                '<p class="text-xs text-slate-300 leading-relaxed line-clamp-2">' + (state.lang === 'vi' ? z.descVi : z.descEn) + '</p>' +
+                '<span class="text-xs font-extrabold text-[#e5b869] inline-block pt-1">' + t('exploreZone') + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-jump-zone]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.zone = btn.getAttribute('data-jump-zone'); state.cat = 'all';
+            switchView('map'); updateAllMapViews(true);
+          });
+        });
+
+        // Expedition Tips (Vector Icons)
+        const tipIcons = [
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>',
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 22v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M6 12V7a6 6 0 0 1 12 0v5"/></svg>',
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+        ];
+        const tips = state.lang === 'vi' ? [
+          { title: 'Nhiệt độ & Trang phục', desc: 'Biên độ nhiệt 14–22°C, bình minh săn mây có thể xuống 11°C. Ưu tiên áo khoác chắn gió và giày đế bám.' },
+          { title: 'Nhiên liệu & Lộ trình đèo', desc: 'Kiểm tra phanh và đổ đầy nhiên liệu từ Đà Lạt trước khi đổ đèo QL27C. Mở sẵn lộ trình nhiều điểm trên máy.' },
+          { title: 'Ứng xử văn hóa K\'Ho', desc: 'Khi thăm nhà nghệ nhân Liêng Bông hoặc làng Đưng K Si, hãy mỉm cười chào hỏi trước khi ghi hình.' },
+          { title: 'Bảo tồn Sinh quyển', desc: 'Tuyệt đối không để lại rác nhựa và không bẻ cành hoa mai anh đào trong khu vực rừng Bidoup – Núi Bà.' }
+        ] : [
+          { title: 'Microclimate & Layers', desc: 'Highland air stays 14–22°C and dips to 11°C at dawn. Pack a windproof jacket and grippy footwear.' },
+          { title: 'Fuel & Mountain Pass', desc: 'Top up fuel in Da Lat before descending QL27C. Pre-load your multi-stop Google Maps route.' },
+          { title: 'K\'Ho Cultural Respect', desc: 'Greet local weavers warmly in Lieng Bong and Dung K Si before taking close-up photographs.' },
+          { title: 'Biosphere Stewardship', desc: 'Leave zero plastic waste and never pick wild blossoms inside Bidoup – Nui Ba Biosphere Reserve.' }
+        ];
+        document.getElementById('travelTipsGrid').innerHTML = tips.map((tp, i) =>
+          '<div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">' +
+            '<div class="text-[#e5b869]">' + tipIcons[i] + '</div>' +
+            '<div class="text-xs font-extrabold text-white">' + tp.title + '</div>' +
+            '<p class="text-[11px] text-slate-400 leading-relaxed">' + tp.desc + '</p>' +
+          '</div>'
+        ).join('');
+      }
+
+      function renderGalleryTabs() {
+        const gTabs = [
+          { key: 'all', label: t('zoneAll') },
+          { key: 'dasar', label: t('zoneDasar') },
+          { key: 'danhim', label: t('zoneDanhim') },
+          { key: 'dachais', label: t('zoneDachais') }
+        ];
+        const wrap = document.getElementById('galleryZoneTabs');
+        wrap.innerHTML = gTabs.map((tb) => {
+          const act = state.galleryZone === tb.key;
+          return '<button type="button" data-gzone="' + tb.key + '" class="cursor-pointer shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ' + (act ? 'bg-[#e5b869] text-[#040d0a] border-[#e5b869]' : 'bg-white/5 text-slate-300 border-white/15 hover:text-white') + '">' + tb.label + '</button>';
+        }).join('');
+        wrap.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.galleryZone = b.getAttribute('data-gzone');
+            renderGalleryTabs();
+            renderDiscoverPhotoGrid();
+          });
+        });
+      }
+
+      function renderDiscoverPhotoGrid() {
+        const items = state.galleryZone === 'all' ? LOCATIONS : LOCATIONS.filter((l) => l.zone === state.galleryZone);
+        const grid = document.getElementById('discoverPhotoGrid');
+        grid.innerHTML = items.map((loc) => {
+          const z = ZONES[loc.zone];
+          const inRoute = state.routeCodes.includes(loc.code);
+          const isChk = state.checkedInCodes.includes(loc.code);
+          // Asymmetric Bento Span on Desktop when showing All
+          const spanCls = (state.galleryZone === 'all' && loc.featured) ? 'sm:col-span-2' : '';
+
+          return (
+            '<article data-card-modal="' + loc.code + '" class="' + spanCls + ' group spotlight-card cursor-pointer relative h-[245px] sm:h-[265px] rounded-3xl overflow-hidden border border-white/15 shadow-xl flex flex-col justify-between active:scale-[0.985] transition-transform">' +
+              '<img src="' + loc.img + '" alt="' + getName(loc) + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/40 to-black/25"></div>' +
+
+              '<div class="relative z-10 p-3.5 flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<span class="font-mono-tech px-2.5 py-1 rounded-full text-[10px] font-bold text-white shadow" style="background-color:' + z.color + ';">#' + loc.code + '</span>' +
+                  '<span class="px-2.5 py-1 rounded-full spatial-glass text-[10px] font-bold text-slate-200">' + getZoneLabel(loc.zone) + '</span>' +
+                  (loc.ocop ? '<span class="px-2 py-0.5 rounded-full bg-[#e5b869] text-[#040d0a] text-[10px] font-extrabold">OCOP 3★</span>' : '') +
+                '</div>' +
+                '<div class="flex items-center gap-1.5">' +
+                  (isChk ? '<span class="w-7 h-7 rounded-full bg-[#e5b869] text-[#040d0a] flex items-center justify-center text-xs font-extrabold">✓</span>' : '') +
+                  '<button type="button" data-quick-route="' + loc.code + '" title="' + t('addToRoute') + '" class="cursor-pointer w-8 h-8 rounded-full flex items-center justify-center transition-all ' + (inRoute ? 'bg-emerald-400 text-[#040d0a]' : 'spatial-glass text-white hover:bg-[#e5b869] hover:text-[#040d0a]') + '">' +
+                    (inRoute ? SVG.check : SVG.plus) +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="relative z-10 p-4 space-y-1">' +
+                '<div class="font-mono-tech text-[10px] text-[#e5b869] uppercase tracking-wider">' + loc.elev + ' • ' + getCatLabel(loc.cat) + '</div>' +
+                '<h3 class="font-serif-luxe text-lg sm:text-xl font-bold text-white leading-snug line-clamp-1">' + getName(loc) + '</h3>' +
+                '<p class="text-[11px] text-slate-300 line-clamp-2 leading-relaxed">' + getNote(loc) + '</p>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-card-modal]').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            const rBtn = e.target.closest('[data-quick-route]');
+            if (rBtn) {
+              e.stopPropagation();
+              toggleRouteStop(rBtn.getAttribute('data-quick-route'));
+              renderDiscoverPhotoGrid();
+              return;
+            }
+            openLocationModal(card.getAttribute('data-card-modal'));
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. LEAFLET MAP + AUTO-SYNCING MOBILE SWIPE CAROUSEL
+      // =========================================================================
+      function initMap() {
+        try {
+          map = L.map('leafletMap', { center: [12.115, 108.58], zoom: 12, zoomControl: false });
+          L.control.zoom({ position: 'bottomright' }).addTo(map);
+          tileLayers.road = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '&copy; Google Maps' });
+          tileLayers.topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: '&copy; Esri Topo' });
+          tileLayers.sat  = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '&copy; Google Satellite' });
+          tileLayers.road.addTo(map);
+          renderMarkers();
+          fitMapToVisible();
+        } catch (e) { console.error('Map init error:', e); }
+      }
+
+      function switchMapLayer(layerKey) {
+        if (!map || !tileLayers[layerKey]) return;
+        Object.keys(tileLayers).forEach((k) => { if (map.hasLayer(tileLayers[k])) map.removeLayer(tileLayers[k]); });
+        tileLayers[layerKey].addTo(map);
+        state.activeLayer = layerKey;
+        ['road', 'topo', 'sat'].forEach((k) => {
+          const btn = document.getElementById('btnLayer' + k.charAt(0).toUpperCase() + k.slice(1));
+          if (!btn) return;
+          btn.className = k === layerKey
+            ? 'cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-[#e5b869] text-[#040d0a]'
+            : 'cursor-pointer px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-slate-200 hover:text-white';
+        });
+      }
+
+      function renderMarkers() {
+        if (!map) return;
+        Object.values(markersMap).forEach((m) => map.removeLayer(m));
+        markersMap = {};
+        getFilteredLocations().forEach((loc) => {
+          const zc = ZONES[loc.zone].color, isSel = state.selectedCode === loc.code, isChk = state.checkedInCodes.includes(loc.code);
+          const icon = L.divIcon({
+            className: 'gui-pin-wrap',
+            html: '<div class="gui-pin' + (isSel ? ' is-selected' : '') + '" id="pin-' + loc.code + '" style="background-color:' + zc + ';"><span style="color:#fff;">' + loc.code + '</span>' + (isChk ? '<span class="gui-pin-stamp">✓</span>' : '') + '</div>',
+            iconSize: [34, 34], iconAnchor: [17, 17]
+          });
+          const marker = L.marker([loc.lat, loc.lng], { icon: icon, zIndexOffset: isSel ? 500 : 0 });
+          marker.bindTooltip('#' + loc.code + ' • ' + getName(loc), { direction: 'top', offset: [0, -14], className: 'gui-tooltip' });
+          marker.on('click', () => selectLocation(loc.code, true, true));
+          marker.addTo(map);
+          markersMap[loc.code] = marker;
+        });
+        drawRoutePolyline();
+      }
+
+      function fitMapToVisible() {
+        if (!map) return;
+        const v = getFilteredLocations();
+        if (v.length) map.fitBounds(L.latLngBounds(v.map((l) => [l.lat, l.lng])), { padding: [55, 55], maxZoom: 15 });
+      }
+
+      function highlightMarker(code, isHovered) {
+        const el = document.getElementById('pin-' + code);
+        if (el) el.classList.toggle('is-hovered', isHovered);
+      }
+
+      function drawRoutePolyline() {
+        if (!map) return;
+        if (routePolyline) { map.removeLayer(routePolyline); routePolyline = null; }
+        const ordered = getOrderedRouteLocations();
+        if (ordered.length < 2) return;
+        routePolyline = L.polyline(ordered.map((l) => [l.lat, l.lng]), { color: '#e5b869', weight: 4, opacity: 0.92, dashArray: '8, 8' }).addTo(map);
+      }
+
+      function locateUser(autoSort) {
+        if (!navigator.geolocation) { showToast(t('locateErrToast')); return; }
+        showToast(t('locatingToast'));
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            state.userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            if (autoSort) state.sortByNearest = true;
+            if (userMarker && map) map.removeLayer(userMarker);
+            if (map) {
+              const uIcon = L.divIcon({ className: 'gui-pin-wrap', html: '<div class="user-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+              userMarker = L.marker([state.userPos.lat, state.userPos.lng], { icon: uIcon, zIndexOffset: 1000 }).addTo(map);
+              map.flyTo([state.userPos.lat, state.userPos.lng], 13, { duration: 0.8 });
+            }
+            showToast(t('locatedToast'));
+            updateAllMapViews(false);
+            if (state.selectedCode && window.innerWidth >= 768) renderSidebarDetail(state.selectedCode);
+          },
+          () => showToast(t('locateErrToast')),
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      }
+
+      function renderFilters() {
+        const zoneDefs = [
+          { key: 'all', label: t('zoneAll'), color: '#e5b869', textDark: true },
+          { key: 'dasar', label: t('zoneDasar'), color: ZONES.dasar.color, textDark: false },
+          { key: 'danhim', label: t('zoneDanhim'), color: ZONES.danhim.color, textDark: false },
+          { key: 'dachais', label: t('zoneDachais'), color: ZONES.dachais.color, textDark: false }
+        ];
+        const buildZoneChips = (id) => {
+          const wrap = document.getElementById(id);
+          wrap.innerHTML = zoneDefs.map((z) => {
+            const act = state.zone === z.key;
+            const style = act
+              ? 'background-color:' + z.color + '; color:' + (z.textDark ? '#040d0a' : '#fff') + '; border-color:' + z.color + ';'
+              : 'background-color:rgba(6,20,15,0.88); color:#e2e8f0; border-color:rgba(255,255,255,0.16);';
+            return '<button type="button" data-zone="' + z.key + '" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full text-[11px] font-bold border shadow-md backdrop-blur-md transition-all" style="' + style + '">' + z.label + '</button>';
+          }).join('');
+          wrap.querySelectorAll('button').forEach((btn) => {
+            btn.addEventListener('click', () => { state.zone = btn.getAttribute('data-zone'); updateAllMapViews(true); });
+          });
+        };
+        buildZoneChips('zoneFilters');
+        buildZoneChips('mobileZoneChips');
+
+        const catDefs = [
+          { key: 'all', label: t('catAll') },
+          { key: 'nature', label: getCatLabel('nature') },
+          { key: 'food', label: getCatLabel('food') },
+          { key: 'culture', label: getCatLabel('culture') },
+          { key: 'stay', label: getCatLabel('stay') }
+        ];
+        const cWrap = document.getElementById('catFilters');
+        cWrap.innerHTML = catDefs.map((c) => {
+          const act = state.cat === c.key;
+          return '<button type="button" data-cat="' + c.key + '" class="cursor-pointer shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ' + (act ? 'bg-[#e5b869] text-[#040d0a] border-[#e5b869] font-extrabold' : 'bg-white/5 text-slate-300 border-white/15 hover:text-white') + '">' + c.label + '</button>';
+        }).join('');
+        cWrap.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => { state.cat = btn.getAttribute('data-cat'); updateAllMapViews(true); });
+        });
+      }
+
+      function renderLocationList() {
+        const listEl = document.getElementById('locationList');
+        const visible = getFilteredLocations();
+        document.getElementById('resultsCount').textContent = t('showingPrefix') + ' ' + visible.length + ' / ' + LOCATIONS.length + ' ' + t('showingSuffix');
+        document.getElementById('mobileListCount').textContent = String(visible.length);
+        document.getElementById('btnResetFilters').classList.toggle('hidden', state.zone === 'all' && state.cat === 'all' && !state.search.trim() && !state.sortByNearest);
+
+        if (!visible.length) {
+          listEl.innerHTML = '<div class="text-center py-12 text-xs text-slate-400 font-semibold">' + t('noResults') + '</div>';
+          renderMobileCarousel([]);
+          return;
+        }
+
+        listEl.innerHTML = visible.map((loc) => {
+          const z = ZONES[loc.zone], inRoute = state.routeCodes.includes(loc.code), isChk = state.checkedInCodes.includes(loc.code);
+          const distUser = state.userPos ? '<span class="font-mono-tech text-[10px] font-bold text-sky-300">• ~' + haversineKm(state.userPos.lat, state.userPos.lng, loc.lat, loc.lng).toFixed(1) + 'km</span>' : '';
+          return (
+            '<div class="loc-card group relative rounded-2xl overflow-hidden border border-white/15 hover:border-[#e5b869]/50 transition-all cursor-pointer shadow-lg" data-code="' + loc.code + '">' +
+              '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-r from-[#040d0a]/95 via-[#040d0a]/85 to-[#040d0a]/55"></div>' +
+              '<div class="relative z-10 p-3 flex items-center gap-3">' +
+                '<div class="font-mono-tech relative w-9 h-9 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 border border-white/30" style="background-color:' + z.color + ';">' +
+                  loc.code + (isChk ? '<span class="gui-pin-stamp">✓</span>' : '') +
+                '</div>' +
+                '<div class="flex-1 min-w-0">' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' +
+                    '<h3 class="text-[13px] font-extrabold text-white leading-snug truncate">' + getName(loc) + '</h3>' +
+                    (loc.ocop ? '<span class="px-1.5 py-0.5 rounded bg-[#e5b869] text-[#040d0a] text-[9px] font-extrabold">OCOP 3★</span>' : '') +
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5 mt-0.5 flex-wrap">' +
+                    '<span class="text-[10px] font-bold" style="color:' + z.color + ';">' + getZoneLabel(loc.zone) + '</span>' +
+                    distUser +
+                    '<span class="text-[10px] text-slate-400 truncate">' + getDistHint(loc) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 shrink-0">' +
+                  '<a href="' + getGoogleDirUrl(loc.lat, loc.lng) + '" target="_blank" rel="noopener noreferrer" title="' + t('navGmaps') + '" class="card-nav-btn w-8 h-8 rounded-xl spatial-glass hover:bg-[#e5b869] hover:text-[#040d0a] text-white flex items-center justify-center transition-colors">' + SVG.nav + '</a>' +
+                  '<button type="button" data-route-toggle="' + loc.code + '" title="' + t('addToRoute') + '" class="cursor-pointer card-route-btn w-8 h-8 rounded-xl flex items-center justify-center transition-colors ' + (inRoute ? 'bg-emerald-400 text-[#040d0a]' : 'spatial-glass hover:bg-white text-white hover:text-[#040d0a]') + '">' +
+                    (inRoute ? SVG.check : SVG.plus) +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('.loc-card').forEach((card) => {
+          const code = card.getAttribute('data-code');
+          card.addEventListener('mouseenter', () => highlightMarker(code, true));
+          card.addEventListener('mouseleave', () => highlightMarker(code, false));
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.card-nav-btn') || e.target.closest('.card-route-btn')) return;
+            selectLocation(code, true, false);
+            if (window.innerWidth < 768) { closeMobileListSheet(); openLocationModal(code); }
+          });
+        });
+        listEl.querySelectorAll('.card-route-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => { e.stopPropagation(); toggleRouteStop(btn.getAttribute('data-route-toggle')); });
+        });
+
+        renderMobileCarousel(visible);
+      }
+
+      function renderMobileCarousel(visible) {
+        const wrap = document.getElementById('mobileMapCarousel');
+        if (carouselObserver) carouselObserver.disconnect();
+        if (!visible.length) { wrap.innerHTML = ''; return; }
+
+        wrap.innerHTML = visible.map((loc) => {
+          const z = ZONES[loc.zone], isSel = state.selectedCode === loc.code;
+          const distUser = state.userPos ? '<span class="font-mono-tech text-[10px] font-bold text-sky-300">~' + haversineKm(state.userPos.lat, state.userPos.lng, loc.lat, loc.lng).toFixed(1) + 'km</span>' : '<span class="font-mono-tech text-[10px] text-[#e5b869]">' + loc.elev + '</span>';
+          return (
+            '<div data-mcard="' + loc.code + '" class="snap-center shrink-0 w-[82vw] max-w-[320px] relative rounded-2xl overflow-hidden shadow-2xl border transition-all ' + (isSel ? 'border-[#e5b869]' : 'border-white/20') + '">' +
+              '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/85 to-[#040d0a]/45"></div>' +
+              '<div class="relative z-10 p-3 space-y-2.5">' +
+                '<div class="flex items-start gap-2.5">' +
+                  '<div class="font-mono-tech w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0 border border-white/30" style="background-color:' + z.color + ';">' + loc.code + '</div>' +
+                  '<div class="flex-1 min-w-0">' +
+                    '<div class="flex items-center justify-between gap-1"><span class="text-[10px] font-bold" style="color:' + z.color + ';">' + getZoneLabel(loc.zone) + '</span>' + distUser + '</div>' +
+                    '<h4 class="text-xs font-extrabold text-white truncate mt-0.5">' + getName(loc) + '</h4>' +
+                    '<p class="text-[10px] text-slate-300 truncate">' + getDistHint(loc) + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<button type="button" data-mcard-detail="' + loc.code + '" class="cursor-pointer flex-1 py-2 rounded-xl spatial-glass text-white text-[11px] font-bold">' + t('viewStoryBtn') + ' & Audio</button>' +
+                  '<a href="' + getGoogleDirUrl(loc.lat, loc.lng) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] text-[11px] font-extrabold inline-flex items-center gap-1">' + SVG.nav + '<span>GPS</span></a>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        wrap.querySelectorAll('[data-mcard]').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a')) return;
+            const code = card.getAttribute('data-mcard');
+            if (e.target.closest('[data-mcard-detail]')) openLocationModal(code);
+            else selectLocation(code, true, false);
+          });
+        });
+
+        // Native App Feel: Swiping cards automatically glides map to centered card!
+        carouselObserver = new IntersectionObserver((entries) => {
+          if (isProgrammaticScroll || state.activeView !== 'map') return;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
+              const code = entry.target.getAttribute('data-mcard');
+              if (code && state.selectedCode !== code) {
+                state.selectedCode = code;
+                const loc = LOCATIONS.find((l) => l.code === code);
+                if (loc && map) {
+                  document.querySelectorAll('.gui-pin').forEach((p) => p.classList.remove('is-selected'));
+                  const pinEl = document.getElementById('pin-' + code);
+                  if (pinEl) pinEl.classList.add('is-selected');
+                  map.panTo([loc.lat, loc.lng], { animate: true, duration: 0.45 });
+                }
+              }
+            }
+          });
+        }, { root: wrap, threshold: 0.75 });
+        wrap.querySelectorAll('[data-mcard]').forEach((c) => carouselObserver.observe(c));
+      }
+
+      // =========================================================================
+      // 10. IMMERSIVE PHOTO DETAIL VIEW BUILDER
+      // =========================================================================
+      function buildDetailHTML(loc) {
+        const z = ZONES[loc.zone];
+        const inRoute = state.routeCodes.includes(loc.code), isChk = state.checkedInCodes.includes(loc.code);
+        const isFav = state.favoriteCodes.includes(loc.code), isSpk = state.speakingCode === loc.code;
+        const gpsStr = loc.lat.toFixed(7) + ', ' + loc.lng.toFixed(7);
+
+        let distUserHtml = '';
+        if (state.userPos) {
+          const km = haversineKm(state.userPos.lat, state.userPos.lng, loc.lat, loc.lng);
+          distUserHtml =
+            '<div class="flex items-center justify-between p-3 rounded-xl bg-sky-500/12 border border-sky-400/30 text-xs">' +
+              '<span class="text-sky-300 font-semibold">' + t('distFromYou') + '</span>' +
+              '<span class="font-mono-tech font-bold text-white">~' + km.toFixed(1) + ' km</span>' +
+            '</div>';
+        }
+
+        const tagsHtml = (state.lang === 'vi' ? loc.tagsVi : loc.tagsEn).map((tg) =>
+          '<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/10 text-slate-200 border border-white/10">' + tg + '</span>'
+        ).join('');
+
+        return (
+          '<div class="relative h-60 sm:h-64 overflow-hidden">' +
+            '<img src="' + loc.img + '" alt="' + getName(loc) + '" decoding="async" onerror="this.style.opacity=\'0\'" class="ken-burns-gpu absolute inset-0 w-full h-full object-cover" />' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-[#06140f] via-[#06140f]/40 to-black/30"></div>' +
+            '<div class="relative z-10 h-full p-5 flex flex-col justify-between">' +
+              '<div class="flex items-center gap-1.5 flex-wrap pr-10">' +
+                '<span class="font-mono-tech px-2.5 py-1 rounded-full text-[10px] font-bold text-white shadow" style="background-color:' + z.color + ';">#' + loc.code + ' • ' + getZoneLabel(loc.zone) + '</span>' +
+                '<span class="font-mono-tech px-2.5 py-1 rounded-full spatial-glass text-[10px] font-bold text-[#e5b869]">' + loc.elev + '</span>' +
+                (loc.ocop ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#e5b869] text-[#040d0a]">OCOP 3★</span>' : '') +
+              '</div>' +
+              '<div>' +
+                '<div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 mb-1">' + SVG[loc.cat] + '<span>' + getCatLabel(loc.cat) + '</span></div>' +
+                '<h2 class="font-serif-luxe text-2xl sm:text-[26px] font-bold text-white leading-tight">' + getName(loc) + '</h2>' +
+                '<p class="text-xs text-slate-300 mt-1">' + getDistHint(loc) + '</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="p-4 sm:p-5 space-y-4">' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" class="cursor-pointer btn-audio-guide flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ' + (isSpk ? 'bg-rose-500/20 text-rose-300 border border-rose-400/40' : 'bg-emerald-400/12 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-400/20') + '" data-code="' + loc.code + '">' +
+                (isSpk ? SVG.stop : SVG.audio) + '<span>' + (isSpk ? t('audioStop') : t('audioPlay')) + '</span>' +
+              '</button>' +
+              '<button type="button" class="cursor-pointer btn-checkin flex-1 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ' + (isChk ? 'bg-[#e5b869] text-[#040d0a]' : 'bg-white/10 text-white border border-white/15 hover:border-[#e5b869]/50') + '" data-code="' + loc.code + '">' +
+                SVG.stamp + '<span>' + (isChk ? t('checkedInBtn') : t('checkinBtn')) + '</span>' +
+              '</button>' +
+              '<button type="button" aria-label="Favorite" class="cursor-pointer btn-fav w-10 h-10 rounded-xl border flex items-center justify-center transition-all shrink-0 ' + (isFav ? 'bg-rose-500/20 border-rose-400/40 text-rose-400' : 'bg-white/5 border-white/15 text-slate-300 hover:text-rose-400') + '" data-code="' + loc.code + '">' +
+                (isFav ? SVG.heartOn : SVG.heartOff) +
+              '</button>' +
+            '</div>' +
+
+            '<div class="grid grid-cols-2 gap-2.5 text-xs">' +
+              '<div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + t('bestTimeLabel') + '</div><div class="font-bold text-white mt-1">' + (state.lang === 'vi' ? loc.bestVi : loc.bestEn) + '</div></div>' +
+              '<div class="p-3 rounded-xl bg-white/[0.04] border border-white/10"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + t('durationLabel') + '</div><div class="font-bold text-white mt-1">' + (state.lang === 'vi' ? loc.durVi : loc.durEn) + '</div></div>' +
+            '</div>' +
+
+            '<div class="flex flex-wrap gap-1.5">' + tagsHtml + '</div>' +
+            '<div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 text-xs text-slate-200 leading-relaxed">' + getNote(loc) + '</div>' +
+            distUserHtml +
+
+            '<div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-2">' +
+              '<div><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">' + t('gpsLabel') + '</div><div class="font-mono-tech text-xs font-bold text-[#e5b869] mt-0.5">' + gpsStr + '</div></div>' +
+              '<button type="button" class="cursor-pointer btn-copy-gps shrink-0 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white transition-colors" data-gps="' + gpsStr + '">' + t('copyGps') + '</button>' +
+            '</div>' +
+
+            '<div class="space-y-2 pt-1">' +
+              '<a href="' + getGoogleDirUrl(loc.lat, loc.lng) + '" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e5b869] via-amber-300 to-emerald-300 text-[#040d0a] text-xs font-extrabold flex items-center justify-center gap-2 transition-all shadow-lg">' +
+                SVG.nav + '<span>' + t('navGmaps') + '</span>' +
+              '</a>' +
+              '<button type="button" class="cursor-pointer btn-detail-route w-full py-2.5 px-4 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all border ' + (inRoute ? 'bg-emerald-400/15 border-emerald-400/40 text-emerald-300' : 'bg-white/5 hover:bg-white/10 border-white/15 text-white') + '" data-code="' + loc.code + '">' +
+                (inRoute ? '✓ ' + t('inRoute') : '+ ' + t('addToRoute')) +
+              '</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function bindDetailEvents(container, code, onUpdate) {
+        container.querySelector('.btn-copy-gps').addEventListener('click', (e) => copyTextToClipboard(e.currentTarget.getAttribute('data-gps'), t('copiedGps')));
+        container.querySelector('.btn-audio-guide').addEventListener('click', () => toggleAudioGuide(code));
+        container.querySelector('.btn-checkin').addEventListener('click', () => { toggleCheckIn(code); onUpdate(); });
+        container.querySelector('.btn-fav').addEventListener('click', () => { toggleFavorite(code); onUpdate(); });
+        container.querySelector('.btn-detail-route').addEventListener('click', () => { toggleRouteStop(code); onUpdate(); });
+      }
+
+      function renderSidebarDetail(code) {
+        const loc = LOCATIONS.find((l) => l.code === code);
+        if (!loc) return;
+        const pill = document.getElementById('detailCodePill'), content = document.getElementById('detailContent');
+        pill.textContent = '#' + loc.code;
+        pill.style.backgroundColor = ZONES[loc.zone].color;
+        content.innerHTML = buildDetailHTML(loc);
+        bindDetailEvents(content, code, () => renderSidebarDetail(code));
+        document.getElementById('sidebarListView').classList.add('hidden');
+        const dv = document.getElementById('sidebarDetailView');
+        dv.classList.remove('hidden'); dv.classList.add('flex');
+      }
+
+      function selectLocation(code, flyToPin, scrollCarousel) {
+        state.selectedCode = code;
+        const loc = LOCATIONS.find((l) => l.code === code);
+        if (!loc) return;
+        renderMarkers();
+        if (window.innerWidth >= 768) {
+          renderSidebarDetail(code);
+        } else {
+          renderMobileCarousel(getFilteredLocations());
+          if (scrollCarousel) {
+            isProgrammaticScroll = true;
+            const card = document.querySelector('[data-mcard="' + code + '"]');
+            if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            setTimeout(() => { isProgrammaticScroll = false; }, 600);
+          }
+        }
+        if (flyToPin && map) map.flyTo([loc.lat, loc.lng], 15, { duration: 0.7 });
+      }
+
+      function closeSidebarDetail() {
+        state.selectedCode = null;
+        document.getElementById('sidebarDetailView').classList.add('hidden');
+        document.getElementById('sidebarDetailView').classList.remove('flex');
+        document.getElementById('sidebarListView').classList.remove('hidden');
+        renderMarkers();
+      }
+
+      function openMobileListSheet() { const sb = document.getElementById('sidebarPanel'); sb.classList.remove('hidden'); sb.classList.add('flex'); }
+      function closeMobileListSheet() { if (window.innerWidth < 768) { const sb = document.getElementById('sidebarPanel'); sb.classList.add('hidden'); sb.classList.remove('flex'); } }
+
+      // =========================================================================
+      // 11. SCHEMATIC PASS VIEW + QUICK SEARCH COMMAND MODAL
+      // =========================================================================
+      function renderSchematic() {
+        const zoneOrder = ['dasar', 'danhim', 'dachais'];
+        const board = document.getElementById('schematicBoard');
+
+        const topRowHtml = zoneOrder.map((zk) => {
+          const z = ZONES[zk], items = LOCATIONS.filter((l) => l.zone === zk && l.side === 'top').sort((a, b) => a.lng - b.lng);
+          const colSpan = zk === 'danhim' ? 'flex-[2.2]' : 'flex-1';
+          const callout = zk === 'danhim' ? '<div class="mt-2.5 px-3 py-1.5 rounded-xl bg-emerald-400/12 text-emerald-300 text-[10px] font-bold border border-emerald-400/30">' + t('calloutGate') + '</div>' : '';
+          return '<div class="' + colSpan + ' rounded-2xl p-3.5 border flex flex-col justify-between" style="background-color:' + z.bgLight + '; border-color:' + z.borderLight + ';"><div><div class="flex items-center justify-between mb-3"><span class="text-xs font-extrabold uppercase tracking-wider" style="color:' + z.color + ';">' + getZoneLabel(zk) + '</span><span class="font-mono-tech text-[10px] font-semibold text-slate-300">' + t('topSide') + '</span></div><div class="flex flex-wrap gap-2">' + items.map(buildSchematicNode).join('') + '</div></div>' + callout + '</div>';
+        }).join('');
+
+        const highwayHtml = '<div class="relative rounded-full bg-black/70 border border-[#e5b869]/35 text-white py-3 px-6 flex items-center justify-between shadow-inner"><span class="font-mono-tech px-3.5 py-1 rounded-full bg-white text-[#040d0a] text-xs font-extrabold z-10">ĐÀ LẠT</span><div class="flex-1 mx-4 highway-dashes opacity-85"></div><span class="font-mono-tech px-4 py-1 rounded-full bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] text-xs font-extrabold z-10">' + t('highwayLabel') + ' →</span><div class="flex-1 mx-4 highway-dashes opacity-85"></div><span class="font-mono-tech px-3.5 py-1 rounded-full bg-white text-[#040d0a] text-xs font-extrabold z-10">NHA TRANG</span></div>';
+
+        const bottomRowHtml = zoneOrder.map((zk) => {
+          const z = ZONES[zk], items = LOCATIONS.filter((l) => l.zone === zk && l.side === 'bottom').sort((a, b) => a.lng - b.lng);
+          const colSpan = zk === 'danhim' ? 'flex-[2.2]' : 'flex-1';
+          const callout = zk === 'danhim' ? '<div class="mb-2.5 px-3 py-1.5 rounded-xl bg-emerald-400/12 text-emerald-300 text-[10px] font-bold border border-emerald-400/30">' + t('calloutLiengBong') + '</div>' : '';
+          return '<div class="' + colSpan + ' rounded-2xl p-3.5 border" style="background-color:' + z.bgLight + '; border-color:' + z.borderLight + ';"><div class="flex items-center justify-between mb-2.5"><span class="font-mono-tech text-[10px] font-semibold text-slate-300">' + t('bottomSide') + '</span></div>' + callout + (items.length ? '<div class="flex flex-wrap gap-2">' + items.map(buildSchematicNode).join('') + '</div>' : '<div class="text-[11px] text-slate-500 italic py-3 text-center">—</div>') + '</div>';
+        }).join('');
+
+        board.innerHTML = '<div class="flex gap-3.5">' + topRowHtml + '</div>' + highwayHtml + '<div class="flex gap-3.5">' + bottomRowHtml + '</div>';
+
+        document.getElementById('schematicMobileTimeline').innerHTML = zoneOrder.map((zk) => {
+          const z = ZONES[zk], items = LOCATIONS.filter((l) => l.zone === zk).sort((a, b) => a.lng - b.lng);
+          return (
+            '<div class="rounded-3xl border p-4 space-y-3" style="background-color:' + z.bgLight + '; border-color:' + z.borderLight + ';">' +
+              '<div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase tracking-wider" style="color:' + z.color + ';">' + getZoneLabel(zk) + '</span><span class="font-mono-tech text-[10px] font-bold text-[#e5b869]">' + z.elev + '</span></div>' +
+              '<div class="space-y-2">' +
+                items.map((loc) =>
+                  '<button type="button" data-code="' + loc.code + '" class="cursor-pointer sch-node group relative w-full text-left rounded-2xl overflow-hidden border border-white/15 shadow-md">' +
+                    '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+                    '<div class="absolute inset-0 bg-gradient-to-r from-[#040d0a]/95 via-[#040d0a]/80 to-[#040d0a]/45"></div>' +
+                    '<div class="relative z-10 p-3 flex items-center gap-3">' +
+                      '<span class="font-mono-tech w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0" style="background-color:' + z.color + ';">' + loc.code + '</span>' +
+                      '<div class="flex-1 min-w-0"><div class="text-xs font-extrabold text-white truncate">' + getName(loc) + '</div><div class="text-[10px] text-slate-300 truncate mt-0.5">' + (loc.side === 'top' ? '↑ ' + t('topSide') : '↓ ' + t('bottomSide')) + ' • ' + getDistHint(loc) + '</div></div>' +
+                    '</div>' +
+                  '</button>'
+                ).join('') +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        document.querySelectorAll('.sch-node').forEach((node) => {
+          node.addEventListener('click', () => openLocationModal(node.getAttribute('data-code')));
+        });
+      }
+
+      function buildSchematicNode(loc) {
+        const z = ZONES[loc.zone];
+        return (
+          '<button type="button" data-code="' + loc.code + '" class="cursor-pointer sch-node group relative text-left rounded-xl overflow-hidden border border-white/20 px-2.5 py-2 flex items-center gap-2 transition-all max-w-[220px] shadow hover:border-[#e5b869]">' +
+            '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+            '<div class="absolute inset-0 bg-[#040d0a]/80"></div>' +
+            '<span class="font-mono-tech relative z-10 w-6 h-6 rounded-full text-white text-[10px] font-bold flex items-center justify-center shrink-0" style="background-color:' + z.color + ';">' + loc.code + '</span>' +
+            '<span class="relative z-10 min-w-0"><span class="block text-[11px] font-bold text-white truncate">' + getName(loc) + '</span><span class="block text-[10px] text-slate-300 truncate">' + getDistHint(loc) + '</span></span>' +
+          '</button>'
+        );
+      }
+
+      function openQuickSearch() {
+        const ov = document.getElementById('quickSearchOverlay');
+        const inp = document.getElementById('quickSearchModalInput');
+        ov.classList.remove('hidden');
+        inp.value = '';
+        renderQuickSearchResults('');
+        setTimeout(() => inp.focus(), 50);
+      }
+      function closeQuickSearch() {
+        document.getElementById('quickSearchOverlay').classList.add('hidden');
+      }
+      function renderQuickSearchResults(q) {
+        const query = q.trim().toLowerCase();
+        const matches = LOCATIONS.filter((loc) => !query || (loc.code + ' ' + loc.nameVi + ' ' + loc.nameEn + ' ' + loc.noteVi).toLowerCase().includes(query));
+        const wrap = document.getElementById('quickSearchResults');
+        wrap.innerHTML = matches.map((loc) => {
+          const z = ZONES[loc.zone];
+          return (
+            '<button type="button" data-qjump="' + loc.code + '" class="cursor-pointer w-full p-2.5 rounded-2xl hover:bg-white/10 flex items-center gap-3 text-left transition-colors">' +
+              '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/15" />' +
+              '<div class="flex-1 min-w-0">' +
+                '<div class="flex items-center gap-1.5"><span class="font-mono-tech px-1.5 py-0.5 rounded text-[10px] font-bold text-white" style="background-color:' + z.color + ';">#' + loc.code + '</span><span class="text-xs font-extrabold text-white truncate">' + getName(loc) + '</span></div>' +
+                '<div class="text-[11px] text-slate-400 truncate mt-0.5">' + getZoneLabel(loc.zone) + ' • ' + getDistHint(loc) + '</div>' +
+              '</div>' +
+              '<span class="text-xs text-[#e5b869] font-bold shrink-0">→</span>' +
+            '</button>'
+          );
+        }).join('');
+        wrap.querySelectorAll('[data-qjump]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-qjump');
+            closeQuickSearch();
+            switchView('map');
+            setTimeout(() => {
+              selectLocation(code, true, true);
+              if (window.innerWidth < 768) openLocationModal(code);
+            }, 120);
+          });
+        });
+      }
+
+      function openLocationModal(code) {
+        const loc = LOCATIONS.find((l) => l.code === code);
+        if (!loc) return;
+        const body = document.getElementById('modalBody');
+        body.innerHTML = buildDetailHTML(loc);
+        bindDetailEvents(body, code, () => openLocationModal(code));
+        document.getElementById('modalOverlay').classList.remove('hidden');
+      }
+      function closeLocationModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+
+      // =========================================================================
+      // 12. PASSPORT & MY ROUTE DRAWER
+      // =========================================================================
+      function toggleCheckIn(code) {
+        const idx = state.checkedInCodes.indexOf(code);
+        if (idx >= 0) state.checkedInCodes.splice(idx, 1);
+        else { state.checkedInCodes.push(code); showToast(t('checkinToast')); }
+        saveStorage('guimap_checkins', state.checkedInCodes);
+        renderPassport(); renderMarkers(); renderLocationList(); renderDiscoverPhotoGrid();
+      }
+      function toggleFavorite(code) {
+        const idx = state.favoriteCodes.indexOf(code);
+        if (idx >= 0) state.favoriteCodes.splice(idx, 1);
+        else state.favoriteCodes.push(code);
+        saveStorage('guimap_favs', state.favoriteCodes);
+        renderPassport();
+      }
+      function renderPassport() {
+        const count = state.checkedInCodes.length, pct = Math.round((count / LOCATIONS.length) * 100);
+        document.getElementById('passportCountBig').textContent = String(count);
+        document.getElementById('passportPctText').textContent = pct + '%';
+        const circ = 144.5;
+        document.getElementById('passportRingCircle').style.strokeDashoffset = String(circ - (circ * pct / 100));
+        document.getElementById('passportBadgeDesktop').textContent = count + '/26';
+        document.getElementById('passportBadgeMobile').textContent = String(count);
+
+        let rank = state.lang === 'vi' ? 'NGƯỜI LỮ HÀNH ĐẠI NGÀN' : 'HIGHLAND TRAVELER';
+        if (count >= 15) rank = state.lang === 'vi' ? 'ĐẠI SỨ ĐẠI NGÀN LẠC DƯƠNG' : 'LAC DUONG AMBASSADOR';
+        else if (count >= 5) rank = state.lang === 'vi' ? 'NHÀ THÁM HIỂM ĐÈO SƯƠNG' : 'MISTY PASS EXPLORER';
+        document.getElementById('passportRankLabel').textContent = rank;
+
+        const favWrap = document.getElementById('passportFavList');
+        if (!state.favoriteCodes.length) {
+          favWrap.innerHTML = '<div class="col-span-full spatial-card rounded-2xl p-5 text-xs text-slate-400 text-center">' + t('noFavYet') + '</div>';
+        } else {
+          favWrap.innerHTML = state.favoriteCodes.map((c) => {
+            const loc = LOCATIONS.find((l) => l.code === c);
+            if (!loc) return '';
+            const z = ZONES[loc.zone];
+            return (
+              '<button type="button" data-passport-open="' + loc.code + '" class="cursor-pointer group relative rounded-2xl overflow-hidden border border-white/15 p-3.5 flex items-center gap-3 text-left">' +
+                '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover opacity-45" />' +
+                '<div class="absolute inset-0 bg-[#040d0a]/80"></div>' +
+                '<span class="font-mono-tech relative z-10 w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center shrink-0" style="background-color:' + z.color + ';">' + loc.code + '</span>' +
+                '<div class="relative z-10 min-w-0 flex-1"><div class="text-xs font-extrabold text-white truncate">' + getName(loc) + '</div><div class="text-[10px] text-slate-300 truncate">' + getZoneLabel(loc.zone) + '</div></div>' +
+                '<span class="relative z-10 text-rose-400">' + SVG.heartOn + '</span>' +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        document.getElementById('passportStampGrid').innerHTML = LOCATIONS.map((loc) => {
+          const chk = state.checkedInCodes.includes(loc.code), z = ZONES[loc.zone];
+          return (
+            '<button type="button" data-passport-open="' + loc.code + '" class="cursor-pointer group relative rounded-2xl overflow-hidden p-3.5 border text-left transition-all flex items-center gap-2.5 ' + (chk ? 'border-[#e5b869] shadow-lg' : 'border-white/10 opacity-60 hover:opacity-100') + '">' +
+              '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover ' + (chk ? 'opacity-60' : 'opacity-20 grayscale') + '" />' +
+              '<div class="absolute inset-0 bg-[#040d0a]/80"></div>' +
+              '<span class="font-mono-tech relative z-10 w-7 h-7 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ' + (chk ? 'bg-[#e5b869] text-[#040d0a]' : 'bg-white/15 text-slate-300') + '">' + (chk ? '✓' : loc.code) + '</span>' +
+              '<span class="relative z-10 text-[11px] font-bold text-white truncate">' + getName(loc) + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-passport-open]').forEach((btn) => {
+          btn.addEventListener('click', () => openLocationModal(btn.getAttribute('data-passport-open')));
+        });
+      }
+
+      function getOrderedRouteLocations() {
+        return state.routeCodes.map((c) => LOCATIONS.find((l) => l.code === c)).filter(Boolean).sort((a, b) => a.lng - b.lng);
+      }
+      function toggleRouteStop(code) {
+        const idx = state.routeCodes.indexOf(code);
+        if (idx >= 0) { state.routeCodes.splice(idx, 1); showToast(t('removedToast')); }
+        else { state.routeCodes.push(code); showToast(t('addedToast')); }
+        saveStorage('guimap_route', state.routeCodes);
+        renderRouteDrawer(); renderLocationList(); drawRoutePolyline();
+      }
+      function renderRouteDrawer() {
+        const badge = document.getElementById('routeCountBadge'), container = document.getElementById('routeListContainer');
+        const openBtn = document.getElementById('btnOpenGoogleRoute'), summaryBar = document.getElementById('routeSummaryBar');
+        const ordered = getOrderedRouteLocations();
+        badge.textContent = String(ordered.length);
+        if (!ordered.length) {
+          summaryBar.classList.add('hidden');
+          container.innerHTML = '<div class="text-center py-12 px-4 text-xs text-slate-400 leading-relaxed">' + t('routeEmpty') + '</div>';
+          openBtn.href = '#'; openBtn.classList.add('pointer-events-none', 'opacity-40');
+          return;
+        }
+        let totalKm = 0;
+        for (let i = 1; i < ordered.length; i++) totalKm += haversineKm(ordered[i - 1].lat, ordered[i - 1].lng, ordered[i].lat, ordered[i].lng);
+        summaryBar.classList.remove('hidden');
+        document.getElementById('routeTotalStopsText').textContent = ordered.length + ' ' + t('showingSuffix');
+        document.getElementById('routeTotalDistText').textContent = ordered.length > 1 ? '~' + totalKm.toFixed(1) + ' km' : '';
+
+        container.innerHTML = ordered.map((loc, idx) => {
+          const z = ZONES[loc.zone];
+          return (
+            '<div class="relative rounded-2xl overflow-hidden border border-white/15 p-3 flex items-center gap-2.5 shadow">' +
+              '<img src="' + loc.img + '" alt="" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="absolute inset-0 w-full h-full object-cover opacity-40" />' +
+              '<div class="absolute inset-0 bg-[#040d0a]/80"></div>' +
+              '<div class="font-mono-tech relative z-10 text-[11px] font-bold text-[#e5b869] w-4 text-center">' + (idx + 1) + '</div>' +
+              '<div class="font-mono-tech relative z-10 w-7 h-7 rounded-full text-white text-[11px] font-bold flex items-center justify-center shrink-0" style="background-color:' + z.color + ';">' + loc.code + '</div>' +
+              '<div class="relative z-10 flex-1 min-w-0"><div class="text-xs font-extrabold text-white truncate">' + getName(loc) + '</div><div class="text-[10px] text-slate-300 truncate">' + getZoneLabel(loc.zone) + '</div></div>' +
+              '<button type="button" data-remove-route="' + loc.code + '" class="cursor-pointer relative z-10 p-1.5 rounded-lg text-slate-300 hover:text-rose-400 hover:bg-white/10"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+            '</div>'
+          );
+        }).join('');
+        container.querySelectorAll('[data-remove-route]').forEach((btn) => btn.addEventListener('click', () => toggleRouteStop(btn.getAttribute('data-remove-route'))));
+
+        const last = ordered[ordered.length - 1];
+        let url = 'https://www.google.com/maps/dir/?api=1&destination=' + last.lat.toFixed(7) + ',' + last.lng.toFixed(7);
+        if (ordered.length > 1) url += '&waypoints=' + encodeURIComponent(ordered.slice(0, -1).map((l) => l.lat.toFixed(7) + ',' + l.lng.toFixed(7)).join('|'));
+        openBtn.href = url; openBtn.classList.remove('pointer-events-none', 'opacity-40');
+      }
+
+      function openRouteDrawer() { document.getElementById('routeOverlay').classList.remove('hidden'); document.getElementById('routeDrawer').classList.remove('translate-x-full'); }
+      function closeRouteDrawer() { document.getElementById('routeOverlay').classList.add('hidden'); document.getElementById('routeDrawer').classList.add('translate-x-full'); }
+
+      // =========================================================================
+      // 13. VIEW NAVIGATION, LANGUAGE & QR DEEP-LINKING
+      // =========================================================================
+      function switchView(viewName) {
+        state.activeView = viewName;
+        ['discover', 'map', 'schematic', 'passport'].forEach((v) => {
+          const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
+          if (el) el.classList.toggle('hidden', v !== viewName);
+        });
+
+        document.querySelectorAll('.nav-tab-desktop').forEach((btn) => {
+          const act = btn.getAttribute('data-nav') === viewName;
+          btn.className = act
+            ? 'nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] shadow-md'
+            : 'nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white';
+        });
+
+        document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
+          const act = btn.getAttribute('data-nav') === viewName;
+          btn.className = act
+            ? 'nav-tab-mobile cursor-pointer relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] font-extrabold shadow'
+            : 'nav-tab-mobile cursor-pointer relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold';
+        });
+
+        if (viewName === 'map') setTimeout(() => { if (map) map.invalidateSize(); }, 90);
+        else if (viewName === 'schematic') renderSchematic();
+        else if (viewName === 'passport') renderPassport();
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+        saveStorage('guimap_lang', state.lang);
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+        });
+        document.getElementById('searchInput').placeholder = t('searchPlaceholder');
+        document.getElementById('mobileSearchInput').placeholder = t('searchPlaceholder');
+        document.getElementById('quickSearchModalInput').placeholder = t('searchPlaceholder');
+
+        document.getElementById('btnLangVi').className = state.lang === 'vi' ? 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-[#040d0a] min-h-[28px]' : 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-white min-h-[28px]';
+        document.getElementById('btnLangEn').className = state.lang === 'en' ? 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-[#040d0a] min-h-[28px]' : 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-white min-h-[28px]';
+
+        renderDiscoverView(); updateAllMapViews(false);
+        if (state.selectedCode && window.innerWidth >= 768) renderSidebarDetail(state.selectedCode);
+        renderRouteDrawer(); renderSchematic(); renderPassport();
+      }
+
+      function updateAllMapViews(shouldFit) {
+        renderFilters(); renderLocationList(); renderMarkers();
+        if (shouldFit) fitMapToVisible();
+      }
+
+      function handleUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const pt = params.get('point') || params.get('p'), rp = params.get('route');
+        if (rp) {
+          const codes = rp.split(',').map((c) => c.trim().padStart(2, '0')).filter((c) => LOCATIONS.some((l) => l.code === c));
+          if (codes.length) { state.routeCodes = codes; saveStorage('guimap_route', codes); renderRouteDrawer(); }
+        }
+        if (pt) {
+          const code = pt.trim().padStart(2, '0');
+          if (LOCATIONS.some((l) => l.code === code)) {
+            switchView('map');
+            setTimeout(() => { selectLocation(code, true, true); if (window.innerWidth < 768) openLocationModal(code); }, 250);
+          }
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById('btnLangVi').addEventListener('click', () => { state.lang = 'vi'; applyLanguage(); });
+        document.getElementById('btnLangEn').addEventListener('click', () => { state.lang = 'en'; applyLanguage(); });
+        document.getElementById('btnBrandHome').addEventListener('click', () => switchView('discover'));
+        document.querySelectorAll('[data-nav]').forEach((btn) => btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav'))));
+        document.getElementById('btnHeroExploreMap').addEventListener('click', () => switchView('map'));
+        document.getElementById('btnHeroNearest').addEventListener('click', () => { switchView('map'); locateUser(true); });
+
+        // Quick Search Command Modal
+        document.getElementById('btnOpenQuickSearch').addEventListener('click', openQuickSearch);
+        document.getElementById('btnCloseQuickSearch').addEventListener('click', closeQuickSearch);
+        document.getElementById('quickSearchOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeQuickSearch(); });
+        document.getElementById('quickSearchModalInput').addEventListener('input', (e) => renderQuickSearchResults(e.target.value));
+
+        // Keyboard shortcuts (ESC & /)
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { closeQuickSearch(); closeLocationModal(); closeRouteDrawer(); }
+          if ((e.key === '/' || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            openQuickSearch();
+          }
+        });
+
+        document.getElementById('btnLayerRoad').addEventListener('click', () => switchMapLayer('road'));
+        document.getElementById('btnLayerTopo').addEventListener('click', () => switchMapLayer('topo'));
+        document.getElementById('btnLayerSat').addEventListener('click', () => switchMapLayer('sat'));
+        document.getElementById('btnLocateMe').addEventListener('click', () => locateUser(false));
+        document.getElementById('btnFitAll').addEventListener('click', fitMapToVisible);
+        document.getElementById('btnSortNearest').addEventListener('click', () => locateUser(true));
+
+        const sInput = document.getElementById('searchInput'), mInput = document.getElementById('mobileSearchInput'), cBtn = document.getElementById('btnClearSearch');
+        function onSearch(val) { state.search = val; sInput.value = val; mInput.value = val; cBtn.classList.toggle('hidden', !val); updateAllMapViews(false); }
+        sInput.addEventListener('input', () => onSearch(sInput.value));
+        mInput.addEventListener('input', () => onSearch(mInput.value));
+        cBtn.addEventListener('click', () => { onSearch(''); fitMapToVisible(); });
+        document.getElementById('btnResetFilters').addEventListener('click', () => { state.zone = 'all'; state.cat = 'all'; state.sortByNearest = false; onSearch(''); updateAllMapViews(true); });
+
+        document.getElementById('btnBackToList').addEventListener('click', closeSidebarDetail);
+        document.getElementById('btnOpenMobileList').addEventListener('click', openMobileListSheet);
+        document.getElementById('btnCloseMobileList').addEventListener('click', closeMobileListSheet);
+
+        document.getElementById('btnOpenRoute').addEventListener('click', openRouteDrawer);
+        document.getElementById('btnCloseRoute').addEventListener('click', closeRouteDrawer);
+        document.getElementById('routeOverlay').addEventListener('click', closeRouteDrawer);
+        document.getElementById('btnClearRoute').addEventListener('click', () => { state.routeCodes = []; saveStorage('guimap_route', []); renderRouteDrawer(); renderLocationList(); drawRoutePolyline(); renderDiscoverPhotoGrid(); });
+        document.getElementById('btnShareRoute').addEventListener('click', () => { if (!state.routeCodes.length) return; copyTextToClipboard(window.location.href.split('?')[0] + '?route=' + state.routeCodes.join(','), t('copiedLink')); });
+
+        document.getElementById('btnCloseModal').addEventListener('click', closeLocationModal);
+        document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeLocationModal(); });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768) { document.getElementById('sidebarPanel').classList.remove('hidden'); document.getElementById('sidebarPanel').classList.add('flex'); }
+          else if (state.activeView === 'map') closeMobileListSheet();
+          if (map) map.invalidateSize();
+        }, { passive: true });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        // Dismiss Intro Curtain swiftly so QR users enter smoothly in 0.7s
+        setTimeout(() => {
+          const c = document.getElementById('introCurtain');
+          if (c) { c.style.opacity = '0'; setTimeout(() => c.remove(), 500); }
+        }, 650);
+
+        bindEvents();
+        bindHeroTouchSwipe();
+        initAtmosphereCanvas();
+        initCardSpotlight();
+        initMap();
+        applyLanguage();
+        setupScrollReveals();
+        resetHeroTimer();
+        handleUrlParams();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COHO CONNECT 4.0 – GÙI SEASON &amp; GÙI TOUR SMART PLANNER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #214D3A;
+      --forest-dark: #153527;
+      --sage: #3D7657;
+      --gold: #C79A45;
+      --gold-light: #F6E9CE;
+      --cream: #FCF8F0;
+      --paper: #FFFFFF;
+      --brown: #5C3A21;
+      --crimson: #991B1B;
+      --pink: #DB2777;
+      --ink: #1F2924;
+      --muted: #5F6B63;
+      --border: #DFD5C3;
+      --shadow: 0 12px 32px rgba(33, 77, 58, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: var(--cream);
+      background-image: radial-gradient(#d8ccb4 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Cơ Ho Brocade Geometric Border */
+    .brocade-strip {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #991B1B 0px, #991B1B 14px,
+        #C79A45 14px, #C79A45 20px,
+        #214D3A 20px, #214D3A 34px,
+        #FCF8F0 34px, #FCF8F0 40px
+      );
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 60%, #2B624A 100%);
+      color: #fff;
+      padding: 20px 24px 28px;
+      position: relative;
+      box-shadow: 0 6px 24px rgba(21, 53, 39, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(199, 154, 69, 0.55);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #FDE68A;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #E5E7EB;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #1A120B;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .hero-title span {
+      color: #FCD34D;
+    }
+
+    .hero-sub {
+      max-width: 820px;
+      color: #E2ECE6;
+      font-size: 0.98rem;
+    }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    section {
+      margin-bottom: 42px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      color: var(--forest);
+      font-weight: 800;
+    }
+
+    /* SMART MONTH PICKER CARD */
+    .smart-planner-box {
+      background: var(--paper);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .month-pills {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+
+    @media (max-width: 900px) {
+      .month-pills { grid-template-columns: repeat(6, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .month-pills { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .month-btn {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .month-btn:hover {
+      border-color: var(--forest);
+      background: #EEF5F0;
+    }
+
+    .month-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      box-shadow: 0 4px 12px rgba(33, 77, 58, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .month-summary-banner {
+      background: linear-gradient(120deg, #F4EFE4 0%, #EBF3EE 100%);
+      border-left: 5px solid var(--forest);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .month-summary-banner h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .weather-pill {
+      background: var(--forest);
+      color: #FDE68A;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .suggestions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .suggestion-card {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .suggestion-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      border-color: var(--gold);
+    }
+
+    .sug-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--brown);
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .sug-tag.peak {
+      background: #FEE2E2;
+      color: var(--crimson);
+    }
+
+    .sug-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .sug-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .sug-spots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spot-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--forest-dark);
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .spot-chip:hover {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    /* 12-MONTH MATRIX TABLE */
+    .matrix-wrap {
+      background: var(--paper);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table.season-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    table.season-table th, table.season-table td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid #EAE3D5;
+      font-size: 0.86rem;
+    }
+
+    table.season-table th {
+      background: var(--forest);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    table.season-table th:first-child, table.season-table td:first-child {
+      text-align: left;
+      padding-left: 18px;
+      font-weight: 700;
+      color: var(--forest-dark);
+      min-width: 240px;
+    }
+
+    table.season-table th.clickable-th {
+      cursor: pointer;
+    }
+    table.season-table th.clickable-th:hover,
+    table.season-table th.active-col {
+      background: var(--gold);
+      color: #1A120B;
+    }
+
+    .cell-peak {
+      background: #FEF3C7;
+      color: #B45309;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .cell-year {
+      background: #ECFDF5;
+      color: #047857;
+      font-weight: 700;
+    }
+
+    .matrix-legend {
+      padding: 12px 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #FAF7F0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    /* 6 GUI TOURS GRID */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 400px) {
+      .tours-grid { grid-template-columns: 1fr; }
+    }
+
+    .tour-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .tour-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+    }
+
+    .tour-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tour-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #fff;
+      background: var(--forest);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .tour-time-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brown);
+      background: var(--gold-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      text-align: right;
+    }
+
+    .tour-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 8px;
+    }
+
+    .tour-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tour2-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .t2-tab {
+      flex: 1;
+      min-width: 90px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      cursor: pointer;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .t2-tab.active {
+      background: var(--brown);
+      color: #fff;
+      border-color: var(--brown);
+    }
+
+    .tour-dynamic-box {
+      background: #F6F4EE;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .tour-footer {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 26 GPS DIRECTORY */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .zone-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .zone-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .gps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .gps-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .gps-card:hover {
+      border-color: var(--forest);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .gps-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .gps-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--forest);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gps-num.dasar { background: #C2410C; }
+    .gps-num.dachais { background: #7E22CE; }
+
+    .gps-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .gps-zone {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .gps-go {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: #EEF5F0;
+      padding: 5px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #F1F5F9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .maps-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--forest);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    .maps-btn:hover { background: var(--forest-dark); }
+
+    footer {
+      background: var(--forest-dark);
+      color: #D1DFD7;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #FCD34D; }
+  </style>
+</head>
+<body>
+  <div class="brocade-strip"></div>
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand-badge">🌿 COHO CONNECT 4.0 • LẠC DƯƠNG – LÂM ĐỒNG</div>
+        <div class="lang-toggle">
+          <button class="lang-btn active" id="btn-vi" onclick="setLang('vi')">Tiếng Việt</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+      <h1 class="hero-title" id="hero-title">GÙI SEASON &amp; <span>GÙI TOUR SMART PLANNER</span></h1>
+      <p class="hero-sub" id="hero-sub">
+        Hệ thống gợi ý hành trình du lịch thông minh theo mùa vụ thực tế tại xã Lạc Dương: đến đúng nơi, đúng mùa và lựa chọn đúng trải nghiệm trên 26 tọa độ GPS dọc Quốc lộ 27C.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INTERACTIVE MONTH PLANNER -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" id="kicker-1">TÍNH NĂNG GỢI Ý THÔNG MINH • SMART SEASONAL ENGINE</div>
+          <h2 class="section-title" id="title-1">BẠN ĐẾN LẠC DƯƠNG THÁNG MẤY?</h2>
+        </div>
+        <div style="font-size:0.85rem; color:var(--muted);" id="hint-1">Chọn tháng dự kiến để tự động lọc hành trình &amp; đặc sản đang có</div>
+      </div>
+
+      <div class="smart-planner-box">
+        <div class="month-pills" id="month-pills"></div>
+
+        <div class="month-summary-banner">
+          <div>
+            <h3 id="selected-month-heading"></h3>
+            <p id="selected-month-note" style="font-size:0.9rem; color:var(--ink);"></p>
+          </div>
+          <span class="weather-pill" id="selected-month-weather"></span>
+        </div>
+
+        <div class="suggestions-grid" id="suggestions-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. 12-MONTH SEASON MATRIX -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" id="kicker-2">LỊCH TRẢI NGHIỆM BỐN MÙA • 12 THÁNG DƯƠNG LỊCH</div>
+          <h2 class="section-title" id="title-2">GÙI SEASON – MA TRẬN MÙA VỤ &amp; TRẢI NGHIỆM</h2>
+        </div>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="season-table" id="season-table"></table>
+        <div class="matrix-legend" id="matrix-legend">
+          <span><strong>★ Mùa cao điểm đẹp nhất</strong> (Hoa mai anh đào cuối T12–T2; Hồng T8–10; Cà phê Arabica T11–12; Trekking khô ráo T3–5)</span>
+          <span><strong>● Quanh năm / Đặt lịch trước</strong> (Nấm hương #15 &amp; Dâu tây #23 phục vụ quanh năm; Văn hóa Cơ Ho &amp; Bidoup xác nhận lịch)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 6 GUI TOURS -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" id="kicker-3">HỆ THỐNG SẢN PHẨM DU LỊCH CHUYÊN BIỆT</div>
+          <h2 class="section-title" id="title-3">06 HÀNH TRÌNH GÙI TOUR THÔNG MINH</h2>
+        </div>
+      </div>
+
+      <div class="tours-grid" id="tours-grid"></div>
+    </section>
+
+    <!-- 4. 26 GPS LOCATIONS -->
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="section-kicker" id="kicker-4">DỮ LIỆU TỌA ĐỘ THỰC TẾ DỌC QUỐC LỘ 27C</div>
+          <h2 class="section-title" id="title-4">DANH BẠ 26 ĐIỂM ĐẾN GÙI MAP LẠC DƯƠNG</h2>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="zone-filter-bar"></div>
+      <div class="gps-grid" id="gps-grid"></div>
+    </section>
+  </main>
+
+  <!-- GPS DETAIL MODAL -->
+  <div class="modal-backdrop" id="gps-modal" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <span class="tour-code" id="modal-code">#10 • Đạ Nhim cũ</span>
+        <button class="close-btn" onclick="document.getElementById('gps-modal').classList.remove('open')">✕</button>
+      </div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--forest); margin-bottom:6px;" id="modal-name">Nhà nghệ nhân dệt thổ cẩm</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;" id="modal-coords">GPS: 12.1015651, 108.5526282</p>
+      <p style="font-size:0.92rem; color:var(--ink); background:#FAF7F0; padding:12px; border-radius:10px;" id="modal-tip">Trải nghiệm khung dệt thổ cẩm thủ công tại thôn Liêng Bông (đặt lịch trước).</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=12.1015651,108.5526282" target="_blank" rel="noopener" class="maps-btn" id="modal-maps-link">📍 Mở chỉ đường trên Google Maps</a>
+    </div>
+  </div>
+
+  <footer>
+    <strong>COHO CONNECT 4.0 – GÙI SEASON &amp; GÙI TOUR</strong><br>
+    Gửi cả đại ngàn – Kết nối thế giới • Xã Lạc Dương, Tỉnh Lâm Đồng
+  </footer>
+
+  <script>
+    let currentLang = 'vi';
+    let selectedMonth = 5;
+    let selectedZone = 'ALL';
+    let tour2Stage = 'jan_jul'; // 'jan_jul', 'aug_oct', 'nov_dec'
+
+    const SPOTS = [
+      { id: 1, name: "Yu M'nang Coffee", zone: "Đạ Sar cũ", zoneKey: "dasar", lat: 12.054271, lon: 108.5032506, tip: "Quán cà phê view đồi thông thơ mộng đầu tuyến QL27C từ Đà Lạt lên Lạc Dương." },
+      { id: 2, name: "Mây Trên Đỉnh Đồi", zone: "Đạ Sar cũ", zoneKey: "dasar", lat: 12.0601979, lon: 108.501565, tip: "Điểm săn mây sáng sớm và ngắm bình minh lý tưởng tại khu vực Đạ Sar." },
+      { id: 3, name: "Homestay Đạ Blah", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1005938, lon: 108.5535775, tip: "Không gian lưu trú cộng đồng ấm cúng, kết nối giao lưu văn hóa Cơ Ho và ngắm mai anh đào." },
+      { id: 4, name: "Homestay Vườn Hồng 3", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.0985412, lon: 108.5428796, tip: "Trải nghiệm vườn hồng chín rộ vào tháng 8–10 và không gian nghỉ dưỡng bình yên." },
+      { id: 5, name: "Homestay Lily", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.0976711, lon: 108.54954, tip: "Cơ sở lưu trú gần cụm làng nghề truyền thống và các vườn nông sản Đạ Nhim." },
+      { id: 6, name: "Vườn Quốc gia Bidoup – Núi Bà", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1336783, lon: 108.5335218, tip: "Trung tâm sinh thái đại ngàn với tuyến trekking rừng nguyên sinh và giáo dục bảo tồn." },
+      { id: 7, name: "Thác Thiên Thai", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1449221, lon: 108.529703, tip: "Thác nước trong xanh ẩn mình dưới tán rừng Bidoup, đẹp nhất vào mùa khô tháng 3–5." },
+      { id: 8, name: "Đường hoa anh đào Lạc Dương", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1234541, lon: 108.5486193, tip: "Cung đường hoa mai anh đào nở rộ hồng rực từ cuối tháng 12 đến tháng 2." },
+      { id: 9, name: "Nhà nghệ nhân đan lát", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.100469, lon: 108.553593, tip: "Gặp gỡ nghệ nhân Cơ Ho tìm hiểu kỹ thuật vót nan, đan chiếc gùi truyền thống." },
+      { id: 10, name: "Nhà nghệ nhân dệt thổ cẩm", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1015651, lon: 108.5526282, tip: "Trải nghiệm khung dệt thổ cẩm thủ công tại thôn Liêng Bông (đặt lịch trước)." },
+      { id: 11, name: "Vườn Thú ZooDoo", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1120052, lon: 108.5861358, tip: "Vườn thú mở thân thiện với Alpaca, Kangaroo, Cừu bông và Hươu sao." },
+      { id: 12, name: "Đồi mai anh đào Đạ Chais (Long Lanh)", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.1404627, lon: 108.6446632, tip: "Điểm ngắm mai anh đào chớm nở sớm từ cuối tháng 12 và rộ vào tháng 1–2." },
+      { id: 13, name: "Làng văn hóa dân tộc Đưng K Si", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.1526854, lon: 108.660631, tip: "Không gian văn hóa cồng chiêng, nhà dài và đời sống cộng đồng người Cơ Ho vùng Đạ Chais." },
+      { id: 14, name: "Chappi Mountains Coffee Factory", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.1409117, lon: 108.6321146, tip: "Xưởng chế biến cà phê đặc sản vùng cao trên cung đường đèo Long Lanh." },
+      { id: 15, name: "Trại nấm hương Ông Năm", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.0916911, lon: 108.5430675, tip: "Mô hình trồng nấm hương sạch phục vụ tham quan, trải nghiệm thu hái quanh năm." },
+      { id: 16, name: "Đà Lạt Thiên Vương", zone: "Đạ Sar cũ", zoneKey: "dasar", lat: 12.0731293, lon: 108.5179466, tip: "Điểm dừng chân tham quan cảnh quan sinh thái khu vực Đạ Sar." },
+      { id: 17, name: "Vườn Hoa Sim Quán Ăn Gia Đình", zone: "Đạ Sar cũ", zoneKey: "dasar", lat: 12.0750548, lon: 108.5221309, tip: "Điểm dùng bữa trưa ẩm thực cao nguyên thuận tiện trên trục QL27C." },
+      { id: 18, name: "Quán Ánh Dương CS2 (Cá tầm, gà đồi)", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.11617, lon: 108.5841944, tip: "Thưởng thức lẩu nướng cá tầm tươi sống và gà đồi cơm lam gần khu vực ZooDoo." },
+      { id: 19, name: "K’ Lan Quán – Cá tầm Long Lanh", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.157653, lon: 108.662277, tip: "Điểm dừng chân ẩm thực cá tầm suối tươi ngon tại cụm Đạ Chais – Long Lanh." },
+      { id: 20, name: "Bên Suối Long Lanh Riverside", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.159103, lon: 108.663613, tip: "Không gian nghỉ chân, dùng bữa bên dòng suối mát lành giữa núi rừng Đạ Chais." },
+      { id: 21, name: "Vườn cà phê Arabica (2 ha)", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.102801, lon: 108.553538, tip: "Vườn cà phê Arabica đặc sản Lạc Dương, rộ mùa thu hoạch trái chín vào tháng 11–12." },
+      { id: 22, name: "Dalat Newfarm – Đông trùng hạ thảo", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1124153, lon: 108.5819645, tip: "Tham quan mô hình nuôi trồng đông trùng hạ thảo và dược liệu công nghệ cao." },
+      { id: 23, name: "Vườn dâu Chốn dâu nhỏ", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.1171652, lon: 108.5838391, tip: "Vườn dâu tây công nghệ cao phục vụ tham quan và tự tay hái dâu quanh năm." },
+      { id: 24, name: "Bon Ram R’hang Ja Coffee", zone: "Đạ Nhim cũ", zoneKey: "danhim", lat: 12.0982579, lon: 108.5450328, tip: "Trải nghiệm hành trình 'Từ nông trại đến tách cà phê' và câu chuyện cà phê bản địa." },
+      { id: 25, name: "Cây thông hai lá dẹt di sản (800 năm)", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.1822409, lon: 108.6912109, tip: "Cá thể thực vật quý hiếm gần 800 năm tuổi trên tuyến khám phá phía Bắc Đạ Chais." },
+      { id: 26, name: "Cây pơ mu cổ thụ (1.300 năm)", zone: "Đạ Chais cũ", zoneKey: "dachais", lat: 12.091123, lon: 108.6619228, tip: "Báu vật đại ngàn hơn 1.300 năm tuổi trên tuyến trekking đỉnh Bidoup." }
+    ];
+
+    function getMonthData(m, lang) {
+      const isVi = lang === 'vi';
+      let weather = "";
+      let note = "";
+      let cards = [];
+
+      if (m === 1 || m === 2) {
+        weather = isVi ? "🌸 Tiết xuân se lạnh • Nắng đẹp, ít mưa" : "🌸 Crisp spring weather • Sunny & dry";
+        note = isVi
+          ? `Tháng ${m} là thời điểm vàng của mùa hoa mai anh đào Lạc Dương, kết hợp săn mây sáng sớm, hái dâu tây và tham quan trại nấm hương quanh năm.`
+          : `Month ${m} is peak cherry blossom season in Lac Duong, paired with cloud hunting, year-round strawberry picking, and shiitake mushroom farms.`;
+        cards.push({
+          peak: true,
+          tag: isVi ? "GÙI TOUR 03 • MÙA HOA CHÍNH (CUỐI T12–T2)" : "GUI TOUR 03 • PEAK FLOWER SEASON",
+          title: isVi ? "Ngắm hoa mai anh đào & Săn mây" : "Cherry Blossoms & Cloud Hunting",
+          desc: isVi ? "Check-in cung đường hoa nở rộ hồng rực, săn mây sớm Đạ Sar (cập nhật tình trạng hoa thực tế trên GÙI MAP)." : "Capture blooming pink cherry blossoms and early morning clouds.",
+          spots: [8, 12, 2, 3]
+        });
+        cards.push({
+          peak: false,
+          tag: isVi ? "GÙI TOUR 02 • QUANH NĂM (T1–T7)" : "GUI TOUR 02 • YEAR-ROUND",
+          title: isVi ? "Trại nấm hương, dâu tây & dược liệu" : "Shiitake Mushroom, Strawberry & Herbs",
+          desc: isVi ? "Nấm hương và dâu tây có quanh năm; kết hợp tham quan đông trùng hạ thảo và thưởng thức cà phê Arabica." : "Year-round shiitake mushrooms & strawberries plus cordyceps farm.",
+          spots: [15, 23, 22, 24]
+        });
+      } else if (m >= 3 && m <= 7) {
+        weather = m <= 5
+          ? (isVi ? "☀️ Mùa khô nắng ráo • Lý tưởng trekking rừng" : "☀️ Dry sunny season • Ideal for forest trekking")
+          : (isVi ? "🌦 Nắng sáng, mưa nhẹ chiều • Đẹp cho nông trại" : "🌦 Sunny mornings, light afternoon showers");
+        note = isVi
+          ? `Tháng ${m} là thời điểm tuyệt vời để khám phá nghề trồng nấm hương, hái dâu tây quanh năm, tham quan nông trại dược liệu và chinh phục đại ngàn Bidoup.`
+          : `Month ${m} is ideal for year-round shiitake mushroom & strawberry farms, high-tech herbs, and Bidoup rainforest trekking.`;
+        cards.push({
+          peak: false,
+          tag: isVi ? "GÙI TOUR 02 • QUANH NĂM (CHẶNG T1–T7)" : "GUI TOUR 02 • YEAR-ROUND (JAN–JUL)",
+          title: isVi ? "Trải nghiệm trại nấm, dâu tây & dược liệu" : "Mushroom, Strawberry & Herbal Farms",
+          desc: isVi ? "Nấm hương Ông Năm và dâu tây Chốn dâu nhỏ phục vụ quanh năm; kết hợp Dalat Newfarm và cà phê rang xay." : "Year-round shiitake mushrooms and strawberries with specialty coffee.",
+          spots: [15, 23, 22, 24]
+        });
+        cards.push({
+          peak: m <= 5,
+          tag: m <= 5 ? (isVi ? "GÙI TOUR 04 • MÙA KHÔ LÝ TƯỞNG (T3–T5)" : "GUI TOUR 04 • PEAK DRY TREKKING") : (isVi ? "GÙI TOUR 04 • TÙY ĐIỀU KIỆN TUYẾN RỪNG" : "GUI TOUR 04 • WEATHER PERMITTING"),
+          title: isVi ? "Khám phá đại ngàn Bidoup – Núi Bà" : "Explore Bidoup – Nui Ba Wilderness",
+          desc: isVi ? "Đi bộ dưới tán rừng nguyên sinh thăm Thác Thiên Thai, thông hai lá dẹt 800 năm và pơ mu 1.300 năm." : "Trek ancient forests to Thien Thai Waterfall and heritage trees.",
+          spots: [6, 7, 25, 26]
+        });
+      } else if (m >= 8 && m <= 10) {
+        weather = isVi ? "🍂 Tiết thu cao nguyên • Mùa hồng chín vàng" : "🍂 Highland autumn • Golden persimmon harvest";
+        note = isVi
+          ? `Tháng ${m} bước vào cao điểm mùa hồng giòn – hồng treo gió Lạc Dương, kết hợp trải nghiệm trại nấm hương và vườn dâu tây phục vụ quanh năm.`
+          : `Month ${m} marks the peak Lac Duong persimmon harvest, combined with year-round mushroom and strawberry farms.`;
+        cards.push({
+          peak: true,
+          tag: isVi ? "GÙI TOUR 02 • MÙA HỒNG (T8–T10)" : "GUI TOUR 02 • PERSIMMON SEASON",
+          title: isVi ? "Hẹn nhau mùa hồng, nấm hương & dâu tây" : "Persimmon Harvest, Mushrooms & Strawberries",
+          desc: isVi ? "Hái hồng tại vườn, học kỹ thuật làm hồng giòn – hồng treo gió, kết hợp trại nấm và vườn dâu quanh năm." : "Pick persimmons, learn wind-dried persimmon craft, plus year-round mushrooms & strawberries.",
+          spots: [4, 15, 23, 24]
+        });
+        cards.push({
+          peak: false,
+          tag: isVi ? "GÙI TOUR 06 • TOUR GHÉP THÔNG MINH 2N1Đ" : "GUI TOUR 06 • SMART 2D1N COMBO",
+          title: isVi ? "Hành trình 2N1Đ phiên bản Mùa Hồng" : "2D1N Persimmon Season Edition",
+          desc: isVi ? "Tự động ghép lõi Văn hóa Cơ Ho + Rừng Bidoup + trải nghiệm vườn hồng, nấm hương và dâu tây." : "Combines Co Ho culture + Bidoup forest + autumn persimmon & farm stops.",
+          spots: [4, 3, 10, 6]
+        });
+      } else {
+        weather = isVi ? "☕ Se lạnh cuối năm • Hai mùa quả chín" : "☕ Cool year-end • Dual harvest season";
+        note = isVi
+          ? (m === 12
+            ? "Tháng 12 giao thoa mùa thu hoạch cà phê Arabica, hồng cuối vụ, nấm & dâu tây quanh năm; cuối tháng 12 mai anh đào bắt đầu chớm nở tại Long Lanh."
+            : "Tháng 11 là mùa giao thoa độc đáo giữa hồng cuối vụ và mùa thu hoạch cà phê Arabica chín đỏ, kết hợp nấm hương và dâu tây quanh năm.")
+          : `Month ${m} celebrates the dual harvest of red Arabica coffee cherries and late-season persimmons alongside year-round mushrooms & strawberries.`;
+        cards.push({
+          peak: true,
+          tag: isVi ? "GÙI TOUR 02 • HAI MÙA QUẢ CHÍN (T11–T12)" : "GUI TOUR 02 • DUAL HARVEST (NOV–DEC)",
+          title: isVi ? "Thu hoạch cà phê Arabica & Hồng cuối vụ" : "Arabica Coffee & Late Persimmon Harvest",
+          desc: isVi ? "Trải nghiệm hái cà phê Arabica chín đỏ, chế biến từ nông trại đến tách cà phê cùng nấm & dâu tây quanh năm." : "Harvest red Arabica cherries from farm to cup alongside year-round mushrooms & strawberries.",
+          spots: [21, 24, 14, 15]
+        });
+        if (m === 12) {
+          cards.push({
+            peak: true,
+            tag: isVi ? "GÙI TOUR 03 • CHỚM NỞ CUỐI THÁNG 12" : "GUI TOUR 03 • EARLY BLOSSOM LATE DEC",
+            title: isVi ? "Săn hoa mai anh đào chớm nở Long Lanh" : "Early Cherry Blossoms in Long Lanh",
+            desc: isVi ? "Cuối tháng 12 mai anh đào bắt đầu khoe sắc sớm tại cụm Đạ Chais – Long Lanh (xem cập nhật trên GÙI MAP)." : "Early cherry blossoms begin blooming in Da Chais – Long Lanh in late December.",
+            spots: [12, 8, 2, 20]
+          });
+        }
+      }
+
+      cards.push({
+        peak: false,
+        tag: isVi ? "GÙI TOUR 01 • ĐẶT LỊCH TRẢI NGHIỆM" : "GUI TOUR 01 • BOOK IN ADVANCE",
+        title: isVi ? "Khám phá văn hóa Cơ Ho" : "Discover Co Ho Culture",
+        desc: isVi ? "Dệt thổ cẩm, đan gùi tre nứa cùng nghệ nhân thôn Liêng Bông và giao lưu cồng chiêng bản địa." : "Brocade weaving, bamboo basketry with artisans, and traditional gong music.",
+        spots: [10, 9, 13, 3]
+      });
+
+      cards.push({
+        peak: false,
+        tag: isVi ? "GÙI TOUR 05 • THEO LỊCH HOẠT ĐỘNG" : "GUI TOUR 05 • SCHEDULED HOURS",
+        title: isVi ? "Tham quan Vườn Thú ZooDoo" : "Visit ZooDoo Animal Park",
+        desc: isVi ? "Gặp gỡ và nhận diện 4 loài muông thú thân thiện: Alpaca, Kangaroo, Cừu bông và Hươu sao." : "Meet and learn about Alpaca, Kangaroo, Sheep, and Spotted Deer.",
+        spots: [11, 18, 23]
+      });
+
+      if (m < 3 || m > 7) {
+        cards.push({
+          peak: false,
+          tag: isVi ? "GÙI TOUR 04 • TÙY ĐIỀU KIỆN TUYẾN RỪNG" : "GUI TOUR 04 • TRAIL CONDITIONS",
+          title: isVi ? "Khám phá đại ngàn Bidoup" : "Explore Bidoup Rainforest",
+          desc: isVi ? "Tham quan VQG Bidoup – Núi Bà, Thác Thiên Thai và hệ cây di sản ngàn năm theo tuyến được cấp phép." : "Explore Bidoup – Nui Ba National Park and heritage trees.",
+          spots: [6, 7, 25, 26]
+        });
+      }
+
+      return { weather, note, cards: cards.slice(0, 4) };
+    }
+
+    function renderMonthPills() {
+      const container = document.getElementById('month-pills');
+      container.innerHTML = '';
+      for (let m = 1; m <= 12; m++) {
+        const btn = document.createElement('button');
+        btn.className = 'month-btn' + (m === selectedMonth ? ' active' : '');
+        btn.textContent = currentLang === 'vi' ? `Tháng ${m}` : `Month ${m}`;
+        btn.onclick = () => {
+          selectedMonth = m;
+          renderAll();
+        };
+        container.appendChild(btn);
+      }
+    }
+
+    function renderPlanner() {
+      const data = getMonthData(selectedMonth, currentLang);
+      document.getElementById('selected-month-heading').textContent =
+        currentLang === 'vi' ? `Lạc Dương tháng ${selectedMonth} có gì?` : `What's in Lac Duong in Month ${selectedMonth}?`;
+      document.getElementById('selected-month-note').textContent = data.note;
+      document.getElementById('selected-month-weather').textContent = data.weather;
+
+      const grid = document.getElementById('suggestions-grid');
+      grid.innerHTML = '';
+      data.cards.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'suggestion-card';
+        const chipsHtml = c.spots.map(id => {
+          const sp = SPOTS.find(s => s.id === id);
+          return `<span class="spot-chip" onclick="openSpotModal(${sp.id})">#${String(sp.id).padStart(2,'0')} ${sp.name}</span>`;
+        }).join('');
+        card.innerHTML = `
+          <div>
+            <span class="sug-tag ${c.peak ? 'peak' : ''}">${c.tag}</span>
+            <div class="sug-title">${c.title}</div>
+            <div class="sug-desc">${c.desc}</div>
+          </div>
+          <div class="sug-spots">${chipsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSeasonMatrix() {
+      const table = document.getElementById('season-table');
+      const rows = [
+        {
+          label: currentLang === 'vi' ? "🌸 Hoa Mai Anh Đào (Tour 03)" : "🌸 Cherry Blossoms (Tour 03)",
+          months: [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+        },
+        {
+          label: currentLang === 'vi' ? "🍅 Mùa Hồng Lạc Dương (Tour 02)" : "🍅 Lac Duong Persimmon (Tour 02)",
+          months: [0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 1, 1]
+        },
+        {
+          label: currentLang === 'vi' ? "☕ Mùa Cà Phê Arabica (Tour 02)" : "☕ Arabica Coffee Harvest (Tour 02)",
+          months: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2]
+        },
+        {
+          label: currentLang === 'vi' ? "🍄 Nấm Hương & 🍓 Dâu Tây (Tour 02)" : "🍄 Shiitake & 🍓 Strawberry (Tour 02)",
+          months: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          label: currentLang === 'vi' ? "🧶 Văn Hóa Cơ Ho & Làng Nghề (Tour 01)" : "🧶 Co Ho Culture & Crafts (Tour 01)",
+          months: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        {
+          label: currentLang === 'vi' ? "🌲 Rừng Bidoup & 🦙 ZooDoo (Tour 04, 05)" : "🌲 Bidoup Forest & 🦙 ZooDoo (Tour 04, 05)",
+          months: [1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]
+        }
+      ];
+
+      let thead = `<thead><tr><th>${currentLang === 'vi' ? 'Chủ đề trải nghiệm' : 'Experience Theme'}</th>`;
+      for (let m = 1; m <= 12; m++) {
+        const cls = m === selectedMonth ? 'clickable-th active-col' : 'clickable-th';
+        thead += `<th class="${cls}" onclick="selectedMonth=${m}; renderAll();">${currentLang === 'vi' ? 'T' + m : 'M' + m}</th>`;
+      }
+      thead += `</tr></thead>`;
+
+      let tbody = `<tbody>`;
+      rows.forEach(r => {
+        tbody += `<tr><td>${r.label}</td>`;
+        r.months.forEach((val) => {
+          if (val === 2) tbody += `<td class="cell-peak" title="Mùa cao điểm">★</td>`;
+          else if (val === 1) tbody += `<td class="cell-year" title="Quanh năm / Đặt lịch">●</td>`;
+          else tbody += `<td style="color:#CBD5E1;">—</td>`;
+        });
+        tbody += `</tr>`;
+      });
+      tbody += `</tbody>`;
+      table.innerHTML = thead + tbody;
+    }
+
+    function renderTours() {
+      const grid = document.getElementById('tours-grid');
+      const isVi = currentLang === 'vi';
+
+      const t2Details = {
+        jan_jul: isVi
+          ? "<strong>Tháng 1–7 (Nấm, Dâu tây & Dược liệu quanh năm):</strong> Tham quan Trại nấm hương Ông Năm (#15), hái dâu tây tươi tại Chốn dâu nhỏ (#23), khám phá Dalat Newfarm (#22) và thưởng thức cà phê Arabica rang xay tại Bon Ram R’hang Ja (#24)."
+          : "<strong>Jan–Jul (Year-Round Mushrooms, Strawberries & Herbs):</strong> Visit Ong Nam Shiitake Farm (#15), pick fresh strawberries (#23), explore Dalat Newfarm (#22), and taste Arabica coffee (#24).",
+        aug_oct: isVi
+          ? "<strong>Tháng 8–10 (Hẹn nhau mùa hồng + Nấm & Dâu tây):</strong> Hái hồng tại Homestay Vườn Hồng 3 (#04), tìm hiểu cách làm hồng giòn, hồng treo gió và kết hợp tham quan trại nấm (#15), vườn dâu tây (#23) quanh năm."
+          : "<strong>Aug–Oct (Persimmon Season + Mushrooms & Strawberries):</strong> Pick persimmons (#04), learn crisp & wind-dried persimmon craft, plus year-round mushroom (#15) & strawberry (#23) farms.",
+        nov_dec: isVi
+          ? "<strong>Tháng 11–12 (Hai mùa quả chín + Nấm & Dâu tây):</strong> Thu hoạch cà phê Arabica chín đỏ (#21, #14, #24) kết hợp trải nghiệm hồng cuối vụ (#04), nấm hương (#15) và dâu tây (#23) quanh năm."
+          : "<strong>Nov–Dec (Dual Harvest + Mushrooms & Strawberries):</strong> Harvest red Arabica coffee cherries (#21, #14, #24) alongside late persimmons (#04) and year-round mushrooms & strawberries."
+      };
+
+      const dynamicTour6 = getMonthData(selectedMonth, currentLang);
+
+      const tours = [
+        {
+          code: "TOUR 01",
+          time: isVi ? "Quanh năm • Đặt lịch với nghệ nhân" : "Year-round • Book with artisans",
+          name: isVi ? "Chạm vào bản sắc" : "Touch the Heritage",
+          desc: isVi
+            ? "Gặp gỡ nghệ nhân Cơ Ho tại thôn Liêng Bông và Đưng K Si, trải nghiệm dệt thổ cẩm, đan gùi tre nứa, nghe cồng chiêng, khèn bầu và khám phá văn hóa mẫu hệ."
+            : "Meet Co Ho artisans in Lieng Bong and Dung K Si, try brocade weaving, bamboo basketry, and enjoy traditional gongs and gourd pipes.",
+          spots: [10, 9, 13, 3]
+        },
+        {
+          code: "TOUR 02",
+          featured: true,
+          time: isVi ? "Quanh năm (Nấm & Dâu) • T8–12 (Hồng & Cà phê)" : "Year-round (Mushrooms & Berries) • Aug–Dec (Persimmon & Coffee)",
+          name: isVi ? "Theo dấu mùa thu hoạch" : "Follow the Harvest",
+          desc: isVi
+            ? "Hành trình nông nghiệp thông minh kết hợp đặc sản quanh năm (nấm hương & dâu tây) với mùa quả chín thực tế theo 3 giai đoạn trong năm:"
+            : "Smart agro-tourism combining year-round shiitake mushrooms & strawberries with seasonal harvests across 3 periods:",
+          isTour2: true,
+          spots: [15, 23, 4, 21, 24]
+        },
+        {
+          code: "TOUR 03",
+          time: isVi ? "Cuối Tháng 12 – Tháng 2" : "Late December – February",
+          name: isVi ? "Hẹn nhau giữa mùa hoa" : "A Date Amid the Flower Season",
+          desc: isVi
+            ? "Săn mây sáng sớm trên đỉnh đồi Đạ Sar và check-in sắc hồng mai anh đào dọc cung đường Lạc Dương – Long Lanh (cập nhật tình trạng hoa thực tế trên GÙI MAP)."
+            : "Catch morning clouds in Da Sar and explore blooming cherry blossoms along Lac Duong – Long Lanh (live bloom updates on GUI MAP).",
+          spots: [8, 12, 2, 1, 3]
+        },
+        {
+          code: "TOUR 04",
+          time: isVi ? "Tùy thời tiết & tuyến rừng (Đẹp nhất T3–T5)" : "Weather & trail permitting (Best Mar–May)",
+          name: isVi ? "Đại ngàn vẫy gọi" : "The Wilderness Calls",
+          desc: isVi
+            ? "Đi bộ sinh thái dưới tán rừng nguyên sinh VQG Bidoup – Núi Bà, khám phá Thác Thiên Thai, thông hai lá dẹt 800 năm và pơ mu 1.300 năm."
+            : "Eco-trekking in Bidoup – Nui Ba National Park to Thien Thai Waterfall, 800-year flat-needle pine, and 1,300-year Fokienia tree.",
+          spots: [6, 7, 25, 26]
+        },
+        {
+          code: "TOUR 05",
+          time: isVi ? "Quanh năm • Theo lịch hoạt động" : "Year-round • Scheduled hours",
+          name: isVi ? "Kết bạn cùng muông loài" : "Making Friends with Wildlife",
+          desc: isVi
+            ? "Trải nghiệm giáo dục thiên nhiên thân thiện tại ZooDoo Đà Lạt: quan sát, cho ăn và nhận diện Alpaca, Kangaroo, Cừu bông và Hươu sao."
+            : "Family-friendly wildlife discovery at ZooDoo: interact with and identify Alpaca, Kangaroo, Sheep, and Spotted Deer.",
+          spots: [11, 18, 23]
+        },
+        {
+          code: "TOUR 06",
+          featured: true,
+          time: isVi ? `2 Ngày 1 Đêm • Tự động theo Tháng ${selectedMonth}` : `2D1N • Auto-adapted for Month ${selectedMonth}`,
+          name: isVi ? "Gùi cả đại ngàn (Tour ghép thông minh)" : "Carrying the Highlands (Smart Combo)",
+          desc: isVi
+            ? "Gói trải nghiệm trọn vẹn 2N1Đ tự động kết hợp lõi Văn hóa (Tour 01) + Rừng đại ngàn (Tour 04) + mô-đun mùa vụ thực tế của tháng bạn chọn:"
+            : "Complete 2D1N smart itinerary combining Culture (Tour 01) + Forest (Tour 04) + live seasonal module for your selected month:",
+          isTour6: true,
+          spots: [24, 3, 10, 6, 11]
+        }
+      ];
+
+      grid.innerHTML = '';
+      tours.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'tour-card' + (t.featured ? ' featured' : '');
+
+        let extraHtml = '';
+        if (t.isTour2) {
+          extraHtml = `
+            <div class="tour2-tabs">
+              <button class="t2-tab ${tour2Stage === 'jan_jul' ? 'active' : ''}" onclick="tour2Stage='jan_jul'; renderTours();">${isVi ? 'T1–T7: Nấm & Dâu' : 'Jan–Jul: Mushroom & Berry'}</button>
+              <button class="t2-tab ${tour2Stage === 'aug_oct' ? 'active' : ''}" onclick="tour2Stage='aug_oct'; renderTours();">${isVi ? 'T8–T10: Mùa Hồng' : 'Aug–Oct: Persimmon'}</button>
+              <button class="t2-tab ${tour2Stage === 'nov_dec' ? 'active' : ''}" onclick="tour2Stage='nov_dec'; renderTours();">${isVi ? 'T11–T12: 2 Mùa Quả' : 'Nov–Dec: Dual Harvest'}</button>
+            </div>
+            <div class="tour-dynamic-box">${t2Details[tour2Stage]}</div>
+          `;
+        } else if (t.isTour6) {
+          extraHtml = `
+            <div class="tour-dynamic-box">
+              <strong>${isVi ? `Cấu hình tự động cho Tháng ${selectedMonth}:` : `Auto-config for Month ${selectedMonth}:`}</strong><br>
+              ${dynamicTour6.note}
+            </div>
+          `;
+        }
+
+        const chipsHtml = t.spots.map(id => {
+          const sp = SPOTS.find(s => s.id === id);
+          return `<span class="spot-chip" onclick="openSpotModal(${sp.id})">#${String(sp.id).padStart(2,'0')} ${sp.name}</span>`;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="tour-header">
+              <span class="tour-code">${t.code}</span>
+              <span class="tour-time-badge">${t.time}</span>
+            </div>
+            <div class="tour-name">${t.name}</div>
+            <div class="tour-desc">${t.desc}</div>
+            ${extraHtml}
+          </div>
+          <div class="tour-footer">${chipsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGpsDirectory() {
+      const filterBar = document.getElementById('zone-filter-bar');
+      const isVi = currentLang === 'vi';
+      const zones = [
+        { key: 'ALL', label: isVi ? 'Tất cả (26 điểm)' : 'All Zones (26)' },
+        { key: 'dasar', label: isVi ? 'Đạ Sar cũ (04 điểm)' : 'Former Da Sar (04)' },
+        { key: 'danhim', label: isVi ? 'Đạ Nhim cũ (15 điểm)' : 'Former Da Nhim (15)' },
+        { key: 'dachais', label: isVi ? 'Đạ Chais cũ (07 điểm)' : 'Former Da Chais (07)' }
+      ];
+
+      filterBar.innerHTML = zones.map(z =>
+        `<button class="zone-btn ${selectedZone === z.key ? 'active' : ''}" onclick="selectedZone='${z.key}'; renderGpsDirectory();">${z.label}</button>`
+      ).join('');
+
+      const grid = document.getElementById('gps-grid');
+      const filtered = selectedZone === 'ALL' ? SPOTS : SPOTS.filter(s => s.zoneKey === selectedZone);
+      grid.innerHTML = filtered.map(s => `
+        <div class="gps-card" onclick="openSpotModal(${s.id})">
+          <div class="gps-left">
+            <div class="gps-num ${s.zoneKey}">${String(s.id).padStart(2, '0')}</div>
+            <div>
+              <div class="gps-name">${s.name}</div>
+              <div class="gps-zone">${s.zone} • ${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}</div>
+            </div>
+          </div>
+          <span class="gps-go">Maps ↗</span>
+        </div>
+      `).join('');
+    }
+
+    function openSpotModal(id) {
+      const sp = SPOTS.find(s => s.id === id);
+      if (!sp) return;
+      document.getElementById('modal-code').textContent = `#${String(sp.id).padStart(2, '0')} • ${sp.zone}`;
+      document.getElementById('modal-name').textContent = sp.name;
+      document.getElementById('modal-coords').textContent = `GPS: ${sp.lat}, ${sp.lon}`;
+      document.getElementById('modal-tip').textContent = sp.tip;
+      document.getElementById('modal-maps-link').href = `https://www.google.com/maps/search/?api=1&query=${sp.lat},${sp.lon}`;
+      document.getElementById('gps-modal').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'gps-modal') {
+        document.getElementById('gps-modal').classList.remove('open');
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      const isVi = lang === 'vi';
+      document.getElementById('hero-sub').textContent = isVi
+        ? "Hệ thống gợi ý hành trình du lịch thông minh theo mùa vụ thực tế tại xã Lạc Dương: đến đúng nơi, đúng mùa và lựa chọn đúng trải nghiệm trên 26 tọa độ GPS dọc Quốc lộ 27C."
+        : "Smart seasonal tourism planner in Lac Duong: arrive at the right place, in the right season, and choose the right experience across 26 GPS coordinates along National Route 27C.";
+      document.getElementById('title-1').textContent = isVi ? "BẠN ĐẾN LẠC DƯƠNG THÁNG MẤY?" : "WHICH MONTH ARE YOU VISITING LAC DUONG?";
+      document.getElementById('hint-1').textContent = isVi ? "Chọn tháng dự kiến để tự động lọc hành trình & đặc sản đang có" : "Select your travel month to auto-filter available experiences";
+      document.getElementById('title-2').textContent = isVi ? "GÙI SEASON – MA TRẬN MÙA VỤ & TRẢI NGHIỆM" : "GUI SEASON – 12-MONTH EXPERIENCE MATRIX";
+      document.getElementById('title-3').textContent = isVi ? "06 HÀNH TRÌNH GÙI TOUR THÔNG MINH" : "06 SMART GUI TOUR ITINERARIES";
+      document.getElementById('title-4').textContent = isVi ? "DANH BẠ 26 ĐIỂM ĐẾN GÙI MAP LẠC DƯƠNG" : "26 GUI MAP GPS DESTINATIONS IN LAC DUONG";
+
+      renderAll();
+    }
+
+    function renderAll() {
+      if (selectedMonth >= 1 && selectedMonth <= 7) tour2Stage = 'jan_jul';
+      else if (selectedMonth >= 8 && selectedMonth <= 10) tour2Stage = 'aug_oct';
+      else tour2Stage = 'nov_dec';
+
+      renderMonthPills();
+      renderPlanner();
+      renderSeasonMatrix();
+      renderTours();
+      renderGpsDirectory();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

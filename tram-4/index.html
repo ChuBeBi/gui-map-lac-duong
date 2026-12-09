@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b0a" />
+  <meta name="description" content="Trạm 4 GÙI CÂU CHUYỆN kết nối ba điểm #09, #10 và #13 tại Lạc Dương; điểm chính #13 là làng văn hóa Đưng K Si." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TRẠM 4: GÙI CÂU CHUYỆN | GÙI MAP Lạc Dương" />
+  <meta property="og:description" content="Kết nối nghề đan lát #09, thổ cẩm #10 và làng văn hóa Đưng K Si #13 trong hành trình GÙI CÂU CHUYỆN." />
+  <meta property="og:image" content="https://chubebi.github.io/gui-map-lac-duong/tram-4/media/05-tham-quan-doi-song-lang.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>TRẠM 4: GÙI CÂU CHUYỆN — Chạm Vào Nếp Nhà Cơ Ho | GÙI MAP Lạc Dương</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="media/05-tham-quan-doi-song-lang.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #090b0a;
+      --amber: #e8a94b;
+      --clay: #bd6944;
+      --green: #81a876;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); color: #f8fafc; font-family: 'Be Vietnam Pro', sans-serif; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; background: var(--bg); overflow-x: hidden; }
+    .font-serif-luxe { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .spatial-glass { background: rgba(15, 19, 16, .82); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 16px 36px -12px rgba(0,0,0,.65); }
+    .spatial-card { background: linear-gradient(155deg, rgba(38,30,22,.78), rgba(11,15,12,.94)); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 16px 32px -12px rgba(0,0,0,.6); }
+    .story-ribbon { height: 12px; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(232,169,75,.8) 8px 9px, transparent 9px 16px), repeating-linear-gradient(45deg, transparent 0 8px, rgba(129,168,118,.65) 8px 9px, transparent 9px 16px); opacity: .8; }
+    .text-story-gradient { background: linear-gradient(120deg, #f8e3b2, #e8a94b 52%, #91ad82); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ken-burns { animation: kenBurns 22s ease-in-out infinite; }
+    @keyframes kenBurns { 0%,100% { transform: scale(1.02); } 50% { transform: scale(1.1) translate3d(-1%,-1%,0); } }
+    .img-zoom { transition: transform .55s cubic-bezier(.22,1,.36,1); }
+    @media (hover:hover) { .group:hover .img-zoom { transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #101612; color: #f8fafc; }
+    .leaflet-popup-content { font-family: 'Be Vietnam Pro', sans-serif; font-size: 12px; }
+    .map-pin { width: 42px; height: 42px; border: 3px solid white; border-radius: 50%; display: grid; place-items: center; background: var(--clay); color: white; font: 800 11px 'JetBrains Mono', monospace; box-shadow: 0 0 0 7px rgba(189,105,68,.22), 0 8px 18px #0009; }
+    .map-pin.is-main { width: 48px; height: 48px; background: #d97706; box-shadow: 0 0 0 8px rgba(232,169,75,.3), 0 8px 18px #0009; }
+    .dock-pos { bottom: calc(10px + var(--safe-bottom)); }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-[700] border-b border-white/10 bg-[#090b0a]/90 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-[66px] flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2.5 min-w-0" aria-label="GÙI MAP Lạc Dương">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 to-orange-700 text-[#17110a] font-serif-luxe font-bold text-lg grid place-items-center shrink-0">G</span>
+        <span class="min-w-0">
+          <span class="block text-sm sm:text-base font-extrabold tracking-wide truncate">GÙI MAP <span class="text-amber-300">LẠC DƯƠNG</span></span>
+          <span class="block text-[10px] text-slate-400 truncate" data-i18n="stationSub">Cụm #09 • #10 • Điểm chính #13</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-1 text-xs font-bold">
+        <a href="#sec-map" class="px-3 py-2 rounded-lg bg-amber-400 text-[#17110a]" data-i18n="navMap">Bản đồ</a>
+        <a href="#sec-stories" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white" data-i18n="navStories">Câu chuyện</a>
+        <a href="#sec-media" class="px-3 py-2 rounded-lg text-slate-300 hover:text-white" data-i18n="navMedia">Video & Ảnh</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../" class="hidden sm:inline-flex px-3 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white" data-i18n="fullMap">Bản đồ tổng</a>
+        <div class="flex items-center gap-1 p-1 rounded-xl spatial-glass" aria-label="Language">
+          <button id="btnLangVi" type="button" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-[#090b0a]">VI</button>
+          <button id="btnLangEn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-white">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative min-h-[68dvh] sm:min-h-[74dvh] flex flex-col justify-end overflow-hidden px-4 sm:px-8 pt-12 pb-9">
+    <div class="absolute inset-0 bg-[#090b0a]">
+      <img src="media/05-tham-quan-doi-song-lang.jpg" alt="Du khách ghé thăm và tìm hiểu đời sống trong làng Cơ Ho" class="ken-burns absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#090b0a] via-[#090b0a]/55 to-black/20"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#090b0a]/80 via-transparent to-transparent"></div>
+    </div>
+    <div class="max-w-6xl w-full mx-auto relative z-10 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full spatial-glass text-amber-200 text-[11px] font-bold uppercase tracking-[.15em]">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span><span data-i18n="heroBadge">TRẠM 04 • LÀNG VĂN HÓA ĐƯNG K SI</span>
+      </div>
+      <h1 class="font-serif-luxe text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] max-w-4xl">
+        <span data-i18n="heroTitle">Gùi Câu Chuyện</span><br />
+        <span class="italic text-story-gradient" data-i18n="heroSubtitle">Chạm Vào Nếp Nhà Cơ Ho</span>
+      </h1>
+      <p class="text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed" data-i18n="heroDesc">Hành trình nối ba điểm văn hóa: gặp nghệ nhân đan lát ở #09, tìm hiểu nghề dệt thổ cẩm ở #10, rồi đến điểm chính #13 — làng văn hóa Đưng K Si — để lắng nghe những câu chuyện về bếp lửa, nông cụ, lễ hội và đời sống người Cơ Ho.</p>
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        <a href="#sec-stories" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-300 to-orange-500 text-[#17110a] font-extrabold text-xs sm:text-sm shadow-lg" data-i18n="heroCtaStories">Khám phá câu chuyện</a>
+        <a href="#sec-media" class="px-5 py-3 rounded-2xl spatial-glass text-white font-bold text-xs sm:text-sm" data-i18n="heroCtaMedia">Xem video & bộ ảnh</a>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <span class="px-3 py-1.5 rounded-full bg-black/45 border border-white/20 text-xs font-bold text-white">#09 <span data-i18n="basketryStop">Đan lát</span></span>
+        <span class="px-3 py-1.5 rounded-full bg-black/45 border border-white/20 text-xs font-bold text-white">#10 <span data-i18n="brocadeStop">Thổ cẩm</span></span>
+        <span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-xs font-bold text-amber-100">★ #13 <span data-i18n="villageName">Làng văn hóa Đưng K Si</span></span>
+        <span class="px-3 py-1.5 rounded-full bg-black/45 border border-white/20 text-xs font-bold text-white" data-i18n="photoCount">13 ảnh tư liệu</span>
+        <span class="px-3 py-1.5 rounded-full bg-black/45 border border-white/20 text-xs font-bold text-white" data-i18n="videoCount">4 video</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-8"><div class="story-ribbon"></div></div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 pt-9 pb-28 md:pb-16 space-y-16">
+    <section id="sec-map" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[.2em] text-amber-300" data-i18n="mapEyebrow">BẢN ĐỒ RIÊNG TRẠM 4 • CỤM #09, #10, #13</div>
+          <h2 class="font-serif-luxe text-3xl sm:text-4xl font-bold mt-1" data-i18n="mapTitle">Bản đồ 3 điểm Trạm 4</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl" data-i18n="mapDesc">Trạm 4 kết nối Nhà nghệ nhân đan lát #09, Nhà nghệ nhân dệt thổ cẩm #10 và điểm chính #13 — Làng văn hóa Đưng K Si. Chọn một điểm để xem thông tin và khoảng cách từ vị trí của bạn.</p>
+        </div>
+        <button id="btnLocate" type="button" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#071019] text-xs font-extrabold" data-i18n="locate">Định vị của tôi</button>
+      </div>
+      <div id="stopSelectorGrid" class="grid sm:grid-cols-3 gap-3"></div>
+      <div class="grid lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-8 relative h-[340px] sm:h-[440px] overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+          <div id="villageMap" class="w-full h-full" aria-label="Map showing Dung K Si cultural village"></div>
+          <div class="absolute top-3 right-3 z-[450] flex items-center gap-1 p-1 rounded-xl spatial-glass">
+            <button id="btnRoadLayer" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-[#090b0a]" data-i18n="layerRoad">Đường</button>
+            <button id="btnSatLayer" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-200" data-i18n="layerSat">Vệ tinh</button>
+            <button id="btnFitStops" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-200" data-i18n="fitStops">Xem đủ 3 điểm</button>
+          </div>
+        </div>
+        <aside class="lg:col-span-4 spatial-card rounded-3xl p-5 flex flex-col justify-between gap-5">
+          <div id="selectedStopPanel" class="space-y-3"></div>
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-sky-500/10 border border-sky-400/25 p-3.5">
+              <div class="text-[10px] uppercase tracking-wider text-sky-200 font-extrabold" data-i18n="distanceLabel">Khoảng cách từ vị trí của bạn</div>
+              <div id="distanceValue" class="font-mono-tech text-xl font-bold mt-1">—</div>
+              <p id="mapStatus" class="text-[10px] text-slate-400 mt-1" data-i18n="gpsPrompt">Bật định vị để xem khoảng cách đường chim bay.</p>
+            </div>
+            <a id="stopDirections" href="https://www.google.com/maps/dir/?api=1&destination=12.1526854,108.660631&travelmode=driving" target="_blank" rel="noopener noreferrer" class="block text-center px-4 py-3 rounded-xl bg-gradient-to-r from-amber-300 to-orange-500 text-[#17110a] text-xs font-extrabold" data-i18n="directions">Chỉ đường đến điểm đang chọn</a>
+            <div id="nearbyStops" class="space-y-2"></div>
+            <a href="https://www.google.com/maps/dir/?api=1&origin=12.100469,108.553593&destination=12.1526854,108.660631&waypoints=12.1015651,108.5526282&travelmode=driving" target="_blank" rel="noopener noreferrer" class="block text-center px-3 py-2.5 rounded-xl border border-white/15 bg-white/5 text-slate-200 text-[11px] font-bold" data-i18n="fullRoute">Mở lộ trình #09 → #10 → #13</a>
+            <div id="stopCoordinates" class="font-mono-tech text-[10px] text-slate-500"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sec-stories" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-[.2em] text-amber-300" data-i18n="storiesEyebrow">NHỮNG MẢNH GHÉP ĐỜI SỐNG</div>
+        <h2 class="font-serif-luxe text-3xl sm:text-4xl font-bold" data-i18n="storiesTitle">Một ngày, nhiều câu chuyện</h2>
+        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="storiesDesc">Từ gian bếp đến ngày hội, những hình ảnh và thước phim tại trạm gợi mở hành trình tìm hiểu văn hóa bằng sự quan sát, lắng nghe và tôn trọng cách kể của cộng đồng.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3" id="storyCards"></div>
+      <div class="spatial-card rounded-3xl p-5 sm:p-7 border-l-2 border-amber-400">
+        <p class="font-serif-luxe text-xl sm:text-2xl leading-relaxed text-amber-50" data-i18n="quote">“Một câu chuyện hay bắt đầu bằng sự lắng nghe — và được tiếp nối bằng sự trân trọng.”</p>
+        <p class="text-xs text-slate-400 mt-3" data-i18n="quoteNote">Gợi ý ứng xử khi thăm làng: xin phép trước khi chụp ảnh, ghi hình hoặc tham gia sinh hoạt.</p>
+      </div>
+    </section>
+
+    <section id="sec-media" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[.2em] text-amber-300" data-i18n="mediaEyebrow">TƯ LIỆU TẠI TRẠM 4</div>
+          <h2 class="font-serif-luxe text-3xl sm:text-4xl font-bold mt-1" data-i18n="mediaTitle">Nghe, xem và khám phá</h2>
+        </div>
+        <span class="font-mono-tech text-xs font-bold text-amber-300" data-i18n="mediaCount">04 VIDEO • 13 ẢNH</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-8 spatial-card rounded-3xl overflow-hidden">
+          <video id="stationVideo" class="w-full aspect-video max-h-[540px] bg-black object-contain" controls playsinline preload="metadata" poster="media/12-trang-suc-co-ho.jpg">
+            <source src="media/01-video-trang-suc.mp4" type="video/mp4" />
+            <span data-i18n="videoFallback">Trình duyệt của bạn không hỗ trợ phát video HTML5.</span>
+          </video>
+        </div>
+        <div class="lg:col-span-4 spatial-card rounded-3xl p-5 sm:p-6 flex flex-col gap-4">
+          <div class="space-y-2">
+            <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-300" data-i18n="videoEyebrow">CHỌN MỘT CÂU CHUYỆN</span>
+            <h3 id="videoTitle" class="font-serif-luxe text-xl font-bold"></h3>
+            <p id="videoDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+          <div id="videoPlaylist" class="space-y-2 mt-auto"></div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold" data-i18n="galleryTitle">Bộ ảnh Trạm 4</h3>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="galleryHint">Chọn ảnh để xem lớn và đọc chú thích.</p>
+          </div>
+          <div id="photoFilters" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+        <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <section id="sec-itinerary" class="scroll-mt-24 space-y-5">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-[.2em] text-emerald-300" data-i18n="itinEyebrow">GỢI Ý TRẢI NGHIỆM</div>
+        <h2 class="font-serif-luxe text-3xl sm:text-4xl font-bold mt-1" data-i18n="itinTitle">Dành thời gian cho câu chuyện</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-3xl" data-i18n="itinDesc">Lịch trình tham khảo tại một điểm dừng; thứ tự và hoạt động thực tế tùy thuộc vào sự đón tiếp, thời gian mở cửa và sự đồng thuận của cộng đồng.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-3">
+        <article class="spatial-card rounded-2xl p-4 sm:p-5"><span class="font-mono-tech text-amber-300 text-xs">CHẶNG 01 • #09</span><h3 class="font-bold mt-2" data-i18n="itin1Title">Gặp nghệ nhân đan lát</h3><p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="itin1Desc">Tìm hiểu cách đan gùi, rổ, nia và những vật dụng mây tre truyền thống tại thôn Liêng Bông.</p></article>
+        <article class="spatial-card rounded-2xl p-4 sm:p-5"><span class="font-mono-tech text-amber-300 text-xs">CHẶNG 02 • #10</span><h3 class="font-bold mt-2" data-i18n="itin2Title">Khám phá nghề dệt thổ cẩm</h3><p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="itin2Desc">Ghé nhà nghệ nhân dệt, tìm hiểu khung cửi và hoa văn trên tấm vải Cơ Ho.</p></article>
+        <article class="spatial-card rounded-2xl p-4 sm:p-5 border-amber-300/40"><span class="font-mono-tech text-amber-300 text-xs">CHẶNG 03 • ★ #13</span><h3 class="font-bold mt-2" data-i18n="itin3Title">Gùi về những câu chuyện</h3><p class="text-xs text-slate-400 mt-1 leading-relaxed" data-i18n="itin3Desc">Đến làng văn hóa Đưng K Si, lắng nghe chuyện bếp lửa, phong tục, lễ hội và đời sống người Cơ Ho.</p></article>
+      </div>
+      <div class="spatial-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-sm font-extrabold text-amber-200" data-i18n="moreStations">Tiếp tục hành trình GÙI MAP</div>
+          <p class="text-xs text-slate-400 mt-1" data-i18n="moreStationsDesc">Khám phá các trạm nghề dệt, đan lát và âm thanh của đại ngàn.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href="../tram-1/" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-200 text-xs font-bold" data-i18n="tram1">Trạm 1 • Thổ cẩm</a>
+          <a href="../tram-2/" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-bold" data-i18n="tram2">Trạm 2 • Đan lát</a>
+          <a href="../tram-3/" class="px-3 py-2 rounded-xl bg-orange-500/15 border border-orange-400/30 text-orange-200 text-xs font-bold" data-i18n="tram3">Trạm 3 • Âm thanh</a>
+          <a href="../" class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-white text-xs font-bold" data-i18n="fullMap">Bản đồ tổng</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="md:hidden fixed left-1/2 -translate-x-1/2 dock-pos z-[600] w-[calc(100%-24px)] max-w-[390px] spatial-glass rounded-full p-1.5 flex text-[11px] font-bold">
+    <a href="#sec-map" class="flex-1 py-2 rounded-full text-center text-slate-200" data-i18n="dockMap">Bản đồ</a>
+    <a href="#sec-stories" class="flex-1 py-2 rounded-full text-center text-slate-200" data-i18n="dockStories">Câu chuyện</a>
+    <a href="#sec-media" class="flex-1 py-2 rounded-full text-center bg-gradient-to-r from-amber-300 to-orange-500 text-[#17110a]" data-i18n="dockMedia">Video & Ảnh</a>
+  </nav>
+
+  <div id="lightbox" class="hidden fixed inset-0 z-[1200] bg-black/95 backdrop-blur-md p-4 flex flex-col justify-between" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="flex justify-end"><button id="closeLightbox" type="button" class="w-10 h-10 rounded-full bg-white/10 text-white text-xl" aria-label="Close">×</button></div>
+    <div class="flex-1 min-h-0 flex items-center justify-center gap-2">
+      <button id="prevPhoto" type="button" class="w-10 h-10 rounded-full spatial-glass shrink-0" aria-label="Previous photo">‹</button>
+      <img id="lightboxImage" src="" alt="" class="max-h-[72dvh] max-w-[calc(100%-6rem)] object-contain rounded-xl" />
+      <button id="nextPhoto" type="button" class="w-10 h-10 rounded-full spatial-glass shrink-0" aria-label="Next photo">›</button>
+    </div>
+    <div class="text-center max-w-2xl mx-auto"><p id="lightboxCaption" class="text-sm font-bold"></p><p id="lightboxCounter" class="text-xs text-amber-300 mt-1"></p></div>
+  </div>
+
+  <footer class="border-t border-white/10 py-6 text-center text-[11px] text-slate-500">
+    <p data-i18n="footer">GÙI MAP Lạc Dương • Tìm hiểu văn hóa bằng sự tôn trọng và lắng nghe.</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PHOTOS = [
+        { src: 'media/05-tham-quan-doi-song-lang.jpg', cat: 'visitors', vi: 'Du khách ghé thăm ngôi làng và quan sát sinh hoạt thường ngày của người Cơ Ho.', en: 'Visitors explore the village and observe everyday K’Ho life.' },
+        { src: 'media/06-du-khach-ghi-lai-doi-song.jpg', cat: 'visitors', vi: 'Du khách ghi lại khoảnh khắc đời sống trong làng; hãy luôn xin phép trước khi chụp ảnh.', en: 'Visitors document village life; please ask permission before taking photographs.' },
+        { src: 'media/08-kham-pha-lang-ban.jpg', cat: 'visitors', vi: 'Cùng người địa phương khám phá làng bản và tìm hiểu những câu chuyện phía sau nếp sống.', en: 'Explore the village with local hosts and learn the stories behind daily life.' },
+        { src: 'media/07-trai-nghiem-le-hoi.jpg', cat: 'celebrations', vi: 'Du khách giao lưu, trải nghiệm không khí lễ hội cùng người Cơ Ho.', en: 'Visitors share a festive moment with the K’Ho community.' },
+        { src: 'media/11-phuc-dung-dam-cuoi.jpg', cat: 'celebrations', vi: 'Một hoạt cảnh phục dựng đám cưới được giới thiệu trong không gian văn hóa.', en: 'A reconstructed wedding scene presented in the cultural space.' },
+        { src: 'media/13-dam-cuoi-co-ho.jpg', cat: 'celebrations', vi: 'Mâm lễ và khoảnh khắc sum họp trong phần giới thiệu về đám cưới người Cơ Ho.', en: 'A ceremonial meal and gathering in a presentation about K’Ho weddings.' },
+        { src: 'media/02-gia-gao-truyen-thong.jpg', cat: 'daily', vi: 'Người Cơ Ho tái hiện công đoạn giã gạo trong ngày hội di sản văn hóa.', en: 'K’Ho community members demonstrate rice pounding during a cultural heritage festival.' },
+        { src: 'media/01-nong-cu-lao-dong.jpg', cat: 'daily', vi: 'Những nông cụ gắn với lao động và sinh hoạt thường ngày.', en: 'Farm tools associated with work and everyday life.' },
+        { src: 'media/03-ben-bep-lua.jpg', cat: 'daily', vi: 'Học sinh tìm hiểu vật dụng và câu chuyện quanh bếp lửa truyền thống.', en: 'Students explore traditional household objects and stories around the hearth.' },
+        { src: 'media/09-khong-gian-bep.jpg', cat: 'daily', vi: 'Không gian bếp với đồ dùng, vật chứa và nguyên liệu được lưu giữ, trưng bày.', en: 'A kitchen space displaying household vessels, tools, and stored ingredients.' },
+        { src: 'media/10-do-dung-nha-bep.jpg', cat: 'daily', vi: 'Một số vật dụng đặt trong không gian bếp của người Cơ Ho.', en: 'Household objects displayed in a K’Ho kitchen space.' },
+        { src: 'media/12-trang-suc-co-ho.jpg', cat: 'heritage', vi: 'Bộ sưu tập trang sức truyền thống được giới thiệu tại trạm.', en: 'A collection of traditional jewelry presented at the station.' },
+        { src: 'media/04-trai-nghiem-trang-suc.jpg', cat: 'heritage', vi: 'Học sinh trải nghiệm trang sức truyền thống và tìm hiểu về cách sử dụng.', en: 'Students try traditional jewelry and learn about how it is worn.' }
+      ];
+
+      const VIDEOS = [
+        { src: 'media/01-video-trang-suc.mp4', poster: 'media/12-trang-suc-co-ho.jpg', vi: 'Câu chuyện về trang sức người Cơ Ho', en: 'K’Ho jewelry', descVi: 'Video giới thiệu trang sức và những món đồ được lưu giữ trong bộ sưu tập.', descEn: 'An introduction to jewelry and objects preserved in the collection.' },
+        { src: 'media/02-video-rau-rung.mp4', poster: 'media/09-khong-gian-bep.jpg', vi: 'Tri thức về rau rừng ăn được', en: 'Knowledge of edible forest plants', descVi: 'Tư liệu chia sẻ tri thức địa phương về một số loại rau rừng dùng làm thực phẩm.', descEn: 'Local knowledge about selected forest plants used as food.' },
+        { src: 'media/03-video-doi-song.mp4', poster: 'media/05-tham-quan-doi-song-lang.jpg', vi: 'Đời sống sinh hoạt', en: 'Everyday life', descVi: 'Những hình ảnh và câu chuyện về sinh hoạt thường ngày trong cộng đồng.', descEn: 'Scenes and stories from everyday community life.' },
+        { src: 'media/04-video-dam-cuoi.mp4', poster: 'media/13-dam-cuoi-co-ho.jpg', vi: 'Đám cưới của người Cơ Ho', en: 'A K’Ho wedding', descVi: 'Tìm hiểu một số nghi thức và khoảnh khắc trong phần giới thiệu về đám cưới.', descEn: 'Learn about selected customs and moments in a wedding presentation.' }
+      ];
+
+      const STOPS = [
+        {
+          code: '09',
+          lat: 12.100469,
+          lng: 108.553593,
+          color: '#d97706',
+          nameVi: 'Nhà nghệ nhân đan lát truyền thống',
+          nameEn: 'Traditional K’Ho Bamboo Weaving House',
+          roleVi: 'Nghề đan lát • Thôn Liêng Bông',
+          roleEn: 'Basketry • Lieng Bong Village',
+          descVi: 'Gặp gỡ nghệ nhân và tìm hiểu nghề đan gùi, rổ, nia cùng các sản phẩm mây tre truyền thống.',
+          descEn: 'Meet artisans and learn about traditional baskets, winnowing trays, and woven bamboo and rattan crafts.'
+        },
+        {
+          code: '10',
+          lat: 12.1015651,
+          lng: 108.5526282,
+          color: '#e11d48',
+          nameVi: 'Nhà nghệ nhân dệt thổ cẩm',
+          nameEn: 'Traditional Brocade Weaving House',
+          roleVi: 'Nghề dệt thổ cẩm • Thôn Liêng Bông',
+          roleEn: 'Brocade weaving • Lieng Bong Village',
+          descVi: 'Tìm hiểu khung dệt, hoa văn và nghề dệt thổ cẩm được gìn giữ tại thôn Liêng Bông.',
+          descEn: 'Explore the loom, patterns, and brocade weaving traditions preserved in Lieng Bong.'
+        },
+        {
+          code: '13',
+          lat: 12.1526854,
+          lng: 108.660631,
+          color: '#bd6944',
+          isMain: true,
+          nameVi: 'Làng văn hóa dân tộc Đưng K Si',
+          nameEn: 'Dung K Si K’Ho Ethnic Cultural Village',
+          roleVi: 'Điểm chính Trạm 4 • Đạ Chais',
+          roleEn: 'Station 4 main stop • Da Chais',
+          descVi: 'Không gian giới thiệu văn hóa và đời sống của cộng đồng Cơ Ho tại Lạc Dương. Hãy hỏi người địa phương trước khi chụp ảnh hoặc ghi hình các hoạt động riêng tư.',
+          descEn: 'A place to learn about K’Ho culture and community life in Lac Duong. Please ask local hosts before photographing or recording private activities.'
+        }
+      ];
+
+      const STORIES = [
+        { icon: '⌂', vi: 'Bếp lửa và nếp nhà', en: 'Hearth and home', descVi: 'Không gian bếp, vật dụng và những điều được truyền lại qua sinh hoạt hàng ngày.', descEn: 'A kitchen, its objects, and knowledge shared through everyday routines.' },
+        { icon: '⌁', vi: 'Lao động và mùa màng', en: 'Work and harvest', descVi: 'Nông cụ và công đoạn giã gạo kể chuyện về lao động, sự khéo léo và sẻ chia.', descEn: 'Tools and rice pounding tell stories of work, skill, and sharing.' },
+        { icon: '✳', vi: 'Ngày hội và phong tục', en: 'Festivals and customs', descVi: 'Tư liệu về lễ hội, đám cưới và những dịp cộng đồng cùng sum họp.', descEn: 'Stories of festivals, weddings, and occasions that bring people together.' },
+        { icon: '◉', vi: 'Trang sức và tri thức', en: 'Adornment and knowledge', descVi: 'Tìm hiểu trang sức truyền thống và tri thức về các loại rau rừng ăn được.', descEn: 'Explore traditional jewelry and knowledge of edible forest plants.' }
+      ];
+
+      const I18N = {
+        vi: {
+          stationSub: 'Cụm #09 • #10 • Điểm chính #13', navMap: 'Bản đồ', navStories: 'Câu chuyện', navMedia: 'Video & Ảnh', fullMap: 'Bản đồ tổng',
+          heroBadge: 'TRẠM 04 • LÀNG VĂN HÓA ĐƯNG K SI', heroTitle: 'Gùi Câu Chuyện', heroSubtitle: 'Chạm Vào Nếp Nhà Cơ Ho',
+          heroDesc: 'Hành trình nối ba điểm văn hóa: gặp nghệ nhân đan lát ở #09, tìm hiểu nghề dệt thổ cẩm ở #10, rồi đến điểm chính #13 — làng văn hóa Đưng K Si — để lắng nghe những câu chuyện về bếp lửa, nông cụ, lễ hội và đời sống người Cơ Ho.',
+          heroCtaStories: 'Khám phá câu chuyện', heroCtaMedia: 'Xem video & bộ ảnh', villageName: 'Làng văn hóa Đưng K Si', basketryStop: 'Đan lát', brocadeStop: 'Thổ cẩm', photoCount: '13 ảnh tư liệu', videoCount: '4 video',
+          mapEyebrow: 'BẢN ĐỒ RIÊNG TRẠM 4 • CỤM #09, #10, #13', mapTitle: 'Bản đồ 3 điểm Trạm 4', mapDesc: 'Trạm 4 kết nối Nhà nghệ nhân đan lát #09, Nhà nghệ nhân dệt thổ cẩm #10 và điểm chính #13 — Làng văn hóa Đưng K Si. Chọn một điểm để xem thông tin và khoảng cách từ vị trí của bạn.',
+          locate: 'Định vị của tôi', distanceLabel: 'Khoảng cách từ vị trí của bạn', gpsPrompt: 'Bật định vị để xem khoảng cách đường chim bay.', directions: 'Chỉ đường đến điểm đang chọn',
+          fullRoute: 'Mở lộ trình #09 → #10 → #13', layerRoad: 'Đường', layerSat: 'Vệ tinh', fitStops: 'Xem đủ 3 điểm', mainStop: 'ĐIỂM CHÍNH TRẠM 4',
+          straightLine: 'Ước tính đường chim bay đến điểm này', routeTo: 'Chỉ đường đến điểm này', nearbyStops: 'CÁC ĐIỂM CÒN LẠI', storiesEyebrow: 'NHỮNG MẢNH GHÉP ĐỜI SỐNG',
+          storiesTitle: 'Một ngày, nhiều câu chuyện', storiesDesc: 'Từ gian bếp đến ngày hội, những hình ảnh và thước phim tại trạm gợi mở hành trình tìm hiểu văn hóa bằng sự quan sát, lắng nghe và tôn trọng cách kể của cộng đồng.',
+          quote: '“Một câu chuyện hay bắt đầu bằng sự lắng nghe — và được tiếp nối bằng sự trân trọng.”', quoteNote: 'Gợi ý ứng xử khi thăm làng: xin phép trước khi chụp ảnh, ghi hình hoặc tham gia sinh hoạt.',
+          mediaEyebrow: 'TƯ LIỆU TẠI TRẠM 4', mediaTitle: 'Nghe, xem và khám phá', mediaCount: '04 VIDEO • 13 ẢNH', videoEyebrow: 'CHỌN MỘT CÂU CHUYỆN', videoFallback: 'Trình duyệt của bạn không hỗ trợ phát video HTML5.',
+          galleryTitle: 'Bộ ảnh Trạm 4', galleryHint: 'Chọn ảnh để xem lớn và đọc chú thích.', itinEyebrow: 'GỢI Ý TRẢI NGHIỆM', itinTitle: 'Dành thời gian cho câu chuyện',
+          itinDesc: 'Lộ trình gợi ý lần lượt qua ba điểm #09 → #10 → #13. Điểm #09 và #10 ở thôn Liêng Bông; điểm chính #13 là làng văn hóa Đưng K Si. Hãy xác nhận đường đi và lịch đón khách với người địa phương.',
+          itin1Title: 'Gặp nghệ nhân đan lát', itin1Desc: 'Tìm hiểu cách đan gùi, rổ, nia và những vật dụng mây tre truyền thống tại thôn Liêng Bông.',
+          itin2Title: 'Khám phá nghề dệt thổ cẩm', itin2Desc: 'Ghé nhà nghệ nhân dệt, tìm hiểu khung cửi và hoa văn trên tấm vải Cơ Ho.',
+          itin3Title: 'Gùi về những câu chuyện', itin3Desc: 'Đến làng văn hóa Đưng K Si, lắng nghe chuyện bếp lửa, phong tục, lễ hội và đời sống người Cơ Ho.',
+          moreStations: 'Tiếp tục hành trình GÙI MAP', moreStationsDesc: 'Khám phá các trạm nghề dệt, đan lát và âm thanh của đại ngàn.',
+          tram1: 'Trạm 1 • Thổ cẩm', tram2: 'Trạm 2 • Đan lát', tram3: 'Trạm 3 • Âm thanh', dockMap: 'Bản đồ', dockStories: 'Câu chuyện', dockMedia: 'Video & Ảnh',
+          footer: 'GÙI MAP Lạc Dương • Tìm hiểu văn hóa bằng sự tôn trọng và lắng nghe.',
+          filterAll: 'Tất cả (13)', filterVisitors: 'Giao lưu (3)', filterCelebrations: 'Lễ hội & cưới (3)', filterDaily: 'Sinh hoạt (5)', filterHeritage: 'Di sản (2)',
+          noGps: 'Thiết bị này không hỗ trợ định vị.', locating: 'Đang lấy vị trí…', gpsError: 'Không lấy được vị trí. Hãy kiểm tra quyền định vị.',
+          gpsDistance: 'Khoảng cách đường chim bay (ước tính).', mapError: 'Không tải được bản đồ.',
+          categories: { visitors: 'Giao lưu', celebrations: 'Lễ hội & cưới', daily: 'Sinh hoạt', heritage: 'Di sản' }, location: 'Điểm #13 • Đưng K Si'
+        },
+        en: {
+          stationSub: 'Stops #09 • #10 • Main stop #13', navMap: 'Map', navStories: 'Stories', navMedia: 'Video & Photos', fullMap: 'Full map',
+          heroBadge: 'STATION 04 • DUNG K SI CULTURAL VILLAGE', heroTitle: 'A Basket of Stories', heroSubtitle: 'Inside a K’Ho Home',
+          heroDesc: 'A cultural journey across three stops: meet basket-weaving artisans at #09, discover K’Ho brocade at #10, then continue to main stop #13 — Dung K Si Cultural Village — for stories of the hearth, tools, festivals, and community life.',
+          heroCtaStories: 'Explore the stories', heroCtaMedia: 'Watch & browse', villageName: 'Dung K Si Cultural Village', basketryStop: 'Basketry', brocadeStop: 'Brocade', photoCount: '13 documentary photos', videoCount: '4 videos',
+          mapEyebrow: 'DEDICATED STATION 4 MAP • STOPS #09, #10, #13', mapTitle: 'Map of Station 4’s three stops', mapDesc: 'Station 4 connects the basket-weaving house (#09), brocade-weaving house (#10), and main stop #13 — Dung K Si Cultural Village. Select a stop to see its details and distance from your location.',
+          locate: 'Locate me', distanceLabel: 'Distance from your location', gpsPrompt: 'Enable location to see the straight-line distance.', directions: 'Directions to selected stop',
+          fullRoute: 'Open route #09 → #10 → #13', layerRoad: 'Road', layerSat: 'Satellite', fitStops: 'Show all 3 stops', mainStop: 'STATION 4 MAIN STOP',
+          straightLine: 'Estimated straight-line distance to this stop', routeTo: 'Directions to this stop', nearbyStops: 'OTHER STOPS', storiesEyebrow: 'FRAGMENTS OF EVERYDAY LIFE',
+          storiesTitle: 'One day, many stories', storiesDesc: 'From the kitchen to festival days, the images and films invite visitors to learn through observation, listening, and respect for the community’s own stories.',
+          quote: '“A good story begins with listening — and continues with respect.”', quoteNote: 'When visiting, ask permission before taking photos, recording, or joining activities.',
+          mediaEyebrow: 'STATION 4 ARCHIVE', mediaTitle: 'Listen, watch, and explore', mediaCount: '04 VIDEOS • 13 PHOTOS', videoEyebrow: 'CHOOSE A STORY', videoFallback: 'Your browser does not support HTML5 video.',
+          galleryTitle: 'Station 4 photo collection', galleryHint: 'Select a photo to enlarge it and read the caption.', itinEyebrow: 'A SUGGESTED VISIT', itinTitle: 'Make time for the stories',
+          itinDesc: 'The suggested route visits stops #09 → #10 → #13. Stops #09 and #10 are in Lieng Bong; main stop #13 is Dung K Si Cultural Village. Confirm directions and visiting times with local hosts.',
+          itin1Title: 'Meet basket-weaving artisans', itin1Desc: 'Learn about traditional baskets, winnowing trays, and other woven bamboo and rattan objects in Lieng Bong.',
+          itin2Title: 'Discover K’Ho brocade', itin2Desc: 'Visit the weaving house to learn about the loom and patterns in K’Ho textiles.',
+          itin3Title: 'Gather stories', itin3Desc: 'Continue to Dung K Si Cultural Village to hear stories about the hearth, customs, festivals, and community life.',
+          moreStations: 'Continue your GUI MAP journey', moreStationsDesc: 'Visit the weaving, basketry, and highland sound stations.',
+          tram1: 'Station 1 • Brocade', tram2: 'Station 2 • Basketry', tram3: 'Station 3 • Sound', dockMap: 'Map', dockStories: 'Stories', dockMedia: 'Media',
+          footer: 'GUI MAP Lac Duong • Learn through respect and listening.',
+          filterAll: 'All (13)', filterVisitors: 'Visitors (3)', filterCelebrations: 'Festivals & weddings (3)', filterDaily: 'Daily life (5)', filterHeritage: 'Heritage (2)',
+          noGps: 'Location is not supported on this device.', locating: 'Getting your location…', gpsError: 'Could not get your location. Check location permissions.',
+          gpsDistance: 'Straight-line distance (estimate).', mapError: 'The map could not be loaded.',
+          categories: { visitors: 'Visitors', celebrations: 'Festivals & weddings', daily: 'Daily life', heritage: 'Heritage' }, location: 'Stop #13 • Dung K Si'
+        }
+      };
+
+      const state = { lang: 'vi', photoCat: 'all', photoIndex: 0, videoIndex: 0, selectedCode: '13', userPos: null, map: null, layers: {}, markers: {}, userMarker: null, userLine: null };
+      const t = (key) => I18N[state.lang][key] || key;
+      const getStop = (code) => STOPS.find((stop) => stop.code === code);
+      const getName = (stop) => state.lang === 'vi' ? stop.nameVi : stop.nameEn;
+      const getRole = (stop) => state.lang === 'vi' ? stop.roleVi : stop.roleEn;
+      const getStopDescription = (stop) => state.lang === 'vi' ? stop.descVi : stop.descEn;
+      const languageText = (item, key) => {
+        if (key === 'vi') return state.lang === 'vi' ? item.vi : item.en;
+        if (key === 'descVi') return state.lang === 'vi' ? item.descVi : item.descEn;
+        return item[key + (state.lang === 'vi' ? 'Vi' : 'En')];
+      };
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+      function renderStopSelector() {
+        document.getElementById('stopSelectorGrid').innerHTML = STOPS.map((stop) => {
+          const selected = stop.code === state.selectedCode;
+          const role = stop.isMain ? t('mainStop') : getRole(stop);
+          return '<button type="button" data-select-stop="' + stop.code + '" aria-pressed="' + selected + '" class="text-left rounded-2xl p-3.5 border transition-all ' +
+            (selected ? 'bg-white/15 border-amber-300 shadow-[0_0_24px_rgba(232,169,75,.18)]' : 'spatial-card border-white/10 hover:border-white/25') + '">' +
+            '<div class="flex items-center gap-3">' +
+              '<span class="font-mono-tech w-11 h-11 rounded-xl text-white text-xs font-extrabold flex items-center justify-center shrink-0 shadow" style="background-color:' + stop.color + ';">' + (stop.isMain ? '★' : '#') + stop.code + '</span>' +
+              '<span class="min-w-0"><span class="block text-[10px] font-extrabold uppercase tracking-wide text-amber-200">' + escapeHtml(role) + '</span>' +
+              '<span class="block text-sm font-bold text-white mt-1 leading-snug">' + escapeHtml(getName(stop)) + '</span></span>' +
+            '</div></button>';
+        }).join('');
+        document.querySelectorAll('[data-select-stop]').forEach((button) => button.addEventListener('click', () => selectStop(button.dataset.selectStop, true)));
+      }
+
+      function renderSelectedStop() {
+        const stop = getStop(state.selectedCode);
+        document.getElementById('selectedStopPanel').innerHTML =
+          '<div class="flex items-center gap-2">' +
+            '<span class="font-mono-tech px-2.5 py-1 rounded-lg text-xs font-extrabold text-white" style="background-color:' + stop.color + ';">' + (stop.isMain ? '★ ' : '') + '#' + stop.code + '</span>' +
+            '<span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-200">' + escapeHtml(stop.isMain ? t('mainStop') : getRole(stop)) + '</span>' +
+          '</div>' +
+          '<h3 class="font-serif-luxe text-xl font-bold">' + escapeHtml(getName(stop)) + '</h3>' +
+          '<p class="text-xs leading-relaxed text-slate-300">' + escapeHtml(getStopDescription(stop)) + '</p>';
+
+        const destination = stop.lat + ',' + stop.lng;
+        document.getElementById('stopDirections').href = 'https://www.google.com/maps/dir/?api=1&destination=' + destination + '&travelmode=driving';
+        document.getElementById('stopCoordinates').textContent = 'GPS: ' + stop.lat + ', ' + stop.lng;
+        const others = STOPS.filter((item) => item.code !== stop.code);
+        document.getElementById('nearbyStops').innerHTML =
+          '<div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">' + t('nearbyStops') + '</div>' +
+          others.map((item) => {
+            const distance = formatDistance(haversineMeters(stop.lat, stop.lng, item.lat, item.lng));
+            return '<button type="button" data-neighbor="' + item.code + '" class="w-full flex items-center justify-between gap-2 rounded-xl bg-black/20 border border-white/10 px-3 py-2 text-left hover:border-white/25">' +
+              '<span class="text-[11px] font-bold text-slate-200">' + (item.isMain ? '★ ' : '') + '#' + item.code + ' ' + escapeHtml(getName(item)) + '</span>' +
+              '<span class="font-mono-tech text-[10px] text-sky-300 shrink-0">~' + distance + '</span></button>';
+          }).join('') +
+          '<p class="text-[10px] text-slate-500">' + t('straightLine') + '</p>';
+        document.querySelectorAll('[data-neighbor]').forEach((button) => button.addEventListener('click', () => selectStop(button.dataset.neighbor, true)));
+
+        if (state.userPos) {
+          document.getElementById('distanceValue').textContent = formatDistance(haversineMeters(state.userPos.lat, state.userPos.lng, stop.lat, stop.lng));
+          document.getElementById('mapStatus').textContent = t('gpsDistance');
+        }
+      }
+
+      function selectStop(code, flyTo) {
+        if (!getStop(code)) return;
+        state.selectedCode = code;
+        renderStopSelector();
+        renderSelectedStop();
+        renderMapMarkers();
+        if (flyTo && state.map) state.map.flyTo([getStop(code).lat, getStop(code).lng], 15, { duration: 0.6 });
+      }
+
+      function fitAllStops() {
+        if (!state.map) return;
+        state.map.fitBounds(L.latLngBounds(STOPS.map((stop) => [stop.lat, stop.lng])), { padding: [50, 50], maxZoom: 16 });
+      }
+
+      function switchLayer(mode) {
+        if (!state.map || !state.layers[mode]) return;
+        Object.keys(state.layers).forEach((key) => {
+          if (state.map.hasLayer(state.layers[key])) state.map.removeLayer(state.layers[key]);
+        });
+        state.layers[mode].addTo(state.map);
+        document.getElementById('btnRoadLayer').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold ' +
+          (mode === 'road' ? 'bg-amber-400 text-[#090b0a]' : 'text-slate-200');
+        document.getElementById('btnSatLayer').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold ' +
+          (mode === 'sat' ? 'bg-amber-400 text-[#090b0a]' : 'text-slate-200');
+      }
+
+      function renderStories() {
+        document.getElementById('storyCards').innerHTML = STORIES.map((story) =>
+          '<article class="spatial-card rounded-2xl p-4 sm:p-5 min-h-40">' +
+            '<span class="font-serif-luxe text-3xl text-amber-300" aria-hidden="true">' + story.icon + '</span>' +
+            '<h3 class="font-bold mt-2">' + escapeHtml(languageText(story, 'vi')) + '</h3>' +
+            '<p class="text-xs text-slate-400 mt-1 leading-relaxed">' + escapeHtml(languageText(story, 'descVi')) + '</p>' +
+          '</article>'
+        ).join('');
+      }
+
+      function filteredPhotos() {
+        return state.photoCat === 'all' ? PHOTOS : PHOTOS.filter((photo) => photo.cat === state.photoCat);
+      }
+
+      function renderPhotos() {
+        const filters = [
+          ['all', 'filterAll'], ['visitors', 'filterVisitors'], ['celebrations', 'filterCelebrations'], ['daily', 'filterDaily'], ['heritage', 'filterHeritage']
+        ];
+        document.getElementById('photoFilters').innerHTML = filters.map(([key, label]) =>
+          '<button type="button" data-filter="' + key + '" class="shrink-0 px-3 py-1.5 rounded-full border text-[11px] font-bold ' +
+          (state.photoCat === key ? 'bg-amber-300 border-amber-300 text-[#17110a]' : 'bg-white/5 border-white/15 text-slate-300') + '">' + t(label) + '</button>'
+        ).join('');
+        document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
+          state.photoCat = button.dataset.filter;
+          renderPhotos();
+        }));
+
+        const photos = filteredPhotos();
+        document.getElementById('photoGrid').innerHTML = photos.map((photo, index) => {
+          const caption = languageText(photo, 'vi');
+          return '<button type="button" data-photo="' + index + '" class="group relative h-48 sm:h-56 rounded-2xl overflow-hidden border border-white/15 text-left">' +
+            '<img src="' + photo.src + '" alt="' + escapeHtml(caption) + '" loading="lazy" decoding="async" class="img-zoom w-full h-full object-cover" />' +
+            '<span class="absolute top-2 left-2 px-2 py-1 rounded-lg bg-black/65 text-[10px] font-bold text-amber-200">' + escapeHtml(I18N[state.lang].categories[photo.cat]) + '</span>' +
+            '<span class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 to-transparent text-[11px] font-semibold leading-snug">' + escapeHtml(caption) + '</span>' +
+          '</button>';
+        }).join('');
+        document.querySelectorAll('[data-photo]').forEach((button) => button.addEventListener('click', () => openLightbox(Number(button.dataset.photo))));
+      }
+
+      function updateLightbox() {
+        const photos = filteredPhotos();
+        if (!photos.length) return;
+        const photo = photos[state.photoIndex];
+        document.getElementById('lightboxImage').src = photo.src;
+        document.getElementById('lightboxImage').alt = languageText(photo, 'vi');
+        document.getElementById('lightboxCaption').textContent = languageText(photo, 'vi');
+        document.getElementById('lightboxCounter').textContent = (state.photoIndex + 1) + ' / ' + photos.length + ' • ' + t('location');
+      }
+
+      function openLightbox(index) {
+        state.photoIndex = index;
+        updateLightbox();
+        document.getElementById('lightbox').classList.remove('hidden');
+        document.getElementById('closeLightbox').focus();
+      }
+
+      function movePhoto(direction) {
+        const photos = filteredPhotos();
+        state.photoIndex = (state.photoIndex + direction + photos.length) % photos.length;
+        updateLightbox();
+      }
+
+      function renderVideo() {
+        const video = VIDEOS[state.videoIndex];
+        document.getElementById('videoTitle').textContent = languageText(video, 'vi');
+        document.getElementById('videoDesc').textContent = languageText(video, 'descVi');
+        document.getElementById('videoPlaylist').innerHTML = VIDEOS.map((item, index) =>
+          '<button type="button" data-video="' + index + '" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors ' +
+          (state.videoIndex === index ? 'bg-amber-400/15 border-amber-300/50 text-amber-100' : 'bg-black/20 border-white/10 text-slate-300 hover:text-white') + '">' +
+          '<span class="font-mono-tech text-amber-300 mr-2">0' + (index + 1) + '</span>' + escapeHtml(languageText(item, 'vi')) +
+          '</button>'
+        ).join('');
+        document.querySelectorAll('[data-video]').forEach((button) => button.addEventListener('click', () => {
+          const nextIndex = Number(button.dataset.video);
+          if (nextIndex === state.videoIndex) return;
+          state.videoIndex = nextIndex;
+          const player = document.getElementById('stationVideo');
+          player.pause();
+          player.src = VIDEOS[state.videoIndex].src;
+          player.poster = VIDEOS[state.videoIndex].poster;
+          player.load();
+          renderVideo();
+        }));
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+          const key = element.dataset.i18n;
+          if (I18N[state.lang][key]) element.textContent = I18N[state.lang][key];
+        });
+        document.getElementById('btnLangVi').className = 'px-2 py-1 rounded-lg text-[11px] font-extrabold ' + (state.lang === 'vi' ? 'bg-white text-[#090b0a]' : 'text-slate-400 hover:text-white');
+        document.getElementById('btnLangEn').className = 'px-2 py-1 rounded-lg text-[11px] font-extrabold ' + (state.lang === 'en' ? 'bg-white text-[#090b0a]' : 'text-slate-400 hover:text-white');
+        renderStories();
+        renderPhotos();
+        renderVideo();
+        if (!document.getElementById('lightbox').classList.contains('hidden')) updateLightbox();
+        renderStopSelector();
+        renderSelectedStop();
+        if (state.map) renderMapMarkers();
+      }
+
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        const radians = (value) => value * Math.PI / 180;
+        const dLat = radians(lat2 - lat1);
+        const dLng = radians(lng2 - lng1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(radians(lat1)) * Math.cos(radians(lat2)) * Math.sin(dLng / 2) ** 2;
+        return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function formatDistance(meters) {
+        return meters < 1000 ? Math.round(meters / 10) * 10 + ' m' : (meters / 1000).toFixed(1).replace('.', state.lang === 'vi' ? ',' : '.') + ' km';
+      }
+
+      function locateUser() {
+        const status = document.getElementById('mapStatus');
+        if (!navigator.geolocation) {
+          status.textContent = t('noGps');
+          return;
+        }
+        status.textContent = t('locating');
+        navigator.geolocation.getCurrentPosition((position) => {
+          state.userPos = { lat: position.coords.latitude, lng: position.coords.longitude };
+          document.getElementById('distanceValue').textContent = formatDistance(haversineMeters(state.userPos.lat, state.userPos.lng, getStop(state.selectedCode).lat, getStop(state.selectedCode).lng));
+          status.textContent = t('gpsDistance');
+          if (state.userMarker) state.map.removeLayer(state.userMarker);
+          state.userMarker = L.circleMarker([state.userPos.lat, state.userPos.lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#38bdf8', fillOpacity: 1 }).addTo(state.map);
+          renderSelectedStop();
+          renderMapMarkers();
+          state.map.fitBounds(L.latLngBounds([[state.userPos.lat, state.userPos.lng], [getStop(state.selectedCode).lat, getStop(state.selectedCode).lng]]), { padding: [40, 40], maxZoom: 14 });
+        }, () => {
+          status.textContent = t('gpsError');
+        }, { enableHighAccuracy: true, timeout: 10000 });
+      }
+
+      function renderMapMarkers() {
+        if (!state.map) return;
+        Object.values(state.markers).forEach((marker) => state.map.removeLayer(marker));
+        state.markers = {};
+        if (state.userLine) {
+          state.map.removeLayer(state.userLine);
+          state.userLine = null;
+        }
+
+        STOPS.forEach((stop) => {
+          const selected = stop.code === state.selectedCode;
+          const icon = L.divIcon({
+            className: '',
+            html: '<div class="map-pin' + (stop.isMain ? ' is-main' : '') + '" style="background-color:' + stop.color + ';">' +
+              (stop.isMain ? '★' : '') + '#' + stop.code + '</div>',
+            iconSize: [stop.isMain ? 48 : 42, stop.isMain ? 48 : 42],
+            iconAnchor: [stop.isMain ? 24 : 21, stop.isMain ? 24 : 21]
+          });
+          const marker = L.marker([stop.lat, stop.lng], { icon, zIndexOffset: selected ? 800 : (stop.isMain ? 500 : 200) })
+            .bindTooltip((stop.isMain ? '★ ' : '') + '#' + stop.code + ' • ' + getName(stop))
+            .bindPopup('<strong>' + escapeHtml('#' + stop.code + ' • ' + getName(stop)) + '</strong><br>' + escapeHtml(getRole(stop)));
+          marker.on('click', () => selectStop(stop.code, false));
+          marker.addTo(state.map);
+          state.markers[stop.code] = marker;
+        });
+
+        if (state.userPos) {
+          const stop = getStop(state.selectedCode);
+          state.userLine = L.polyline([[state.userPos.lat, state.userPos.lng], [stop.lat, stop.lng]], {
+            color: '#38bdf8', weight: 2, dashArray: '6 7'
+          }).addTo(state.map);
+        }
+      }
+
+      function initMap() {
+        if (!window.L) {
+          document.getElementById('mapStatus').textContent = t('mapError');
+          return;
+        }
+        state.map = L.map('villageMap', { scrollWheelZoom: false, zoomControl: false }).setView([12.126, 108.605], 10);
+        L.control.zoom({ position: 'bottomright' }).addTo(state.map);
+        state.layers.road = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          maxZoom: 20, attribution: '&copy; Google Maps'
+        });
+        state.layers.sat = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20, attribution: '&copy; Google Satellite Hybrid'
+        });
+        state.layers.road.addTo(state.map);
+        renderMapMarkers();
+        fitAllStops();
+      }
+
+      document.getElementById('btnLangVi').addEventListener('click', () => { state.lang = 'vi'; applyLanguage(); });
+      document.getElementById('btnLangEn').addEventListener('click', () => { state.lang = 'en'; applyLanguage(); });
+      document.getElementById('btnLocate').addEventListener('click', locateUser);
+      document.getElementById('btnRoadLayer').addEventListener('click', () => switchLayer('road'));
+      document.getElementById('btnSatLayer').addEventListener('click', () => switchLayer('sat'));
+      document.getElementById('btnFitStops').addEventListener('click', fitAllStops);
+      document.getElementById('closeLightbox').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
+      document.getElementById('prevPhoto').addEventListener('click', () => movePhoto(-1));
+      document.getElementById('nextPhoto').addEventListener('click', () => movePhoto(1));
+      document.getElementById('lightbox').addEventListener('click', (event) => {
+        if (event.target.id === 'lightbox') event.currentTarget.classList.add('hidden');
+      });
+      document.addEventListener('keydown', (event) => {
+        if (document.getElementById('lightbox').classList.contains('hidden')) return;
+        if (event.key === 'Escape') document.getElementById('lightbox').classList.add('hidden');
+        if (event.key === 'ArrowLeft') movePhoto(-1);
+        if (event.key === 'ArrowRight') movePhoto(1);
+      });
+      applyLanguage();
+      initMap();
+    })();
+  </script>
+</body>
+</html>

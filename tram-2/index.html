@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070e09" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>TRẠM 2: GÙI ĐAN LÁT — Đan Cả Đại Ngàn | GÙI MAP Lạc Dương</title>
+  <meta name="description" content="Khám phá Trạm 2: Gùi Đan Lát – Đan Cả Đại Ngàn (Thôn Liêng Bông, Lạc Dương) — Điểm chính #09 Nhà nghệ nhân đan lát cùng cụm #03, #10, #21, video thuyết trình đan gùi, 10 ảnh thực tế, bản đồ đo khoảng cách & gợi ý lịch trình." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TRẠM 2: GÙI ĐAN LÁT — Đan Cả Đại Ngàn (Thôn Liêng Bông)" />
+  <meta property="og:description" content="Xem video & hình ảnh nghề đan gùi mây tre truyền thống của người Cơ Ho, bản đồ cụm 4 điểm Trạm 2 (Điểm chính #09), tính khoảng cách từ vị trí của bạn và lộ trình tham quan." />
+  <meta property="og:image" content="https://chubebi.github.io/gui-map-lac-duong/tram-2/media/01-gui-dung-ca-phe.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070e09'/%3E%3Cpath d='M9 10h14l-2 14H11L9 10Z' fill='none' stroke='%23f59e0b' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M12 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='%2334d399' stroke-width='2.1'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="media/01-gui-dung-ca-phe.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #070e09;
+      --bamboo-gold: #f59e0b;
+      --champagne: #e5b869;
+      --emerald-forest: #10b981;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      overflow-x: hidden;
+    }
+    .font-serif-luxe { font-family: 'Playfair Display', Georgia, serif; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Spatial Glassmorphism */
+    .spatial-glass {
+      background: rgba(12, 24, 16, 0.8);
+      backdrop-filter: blur(16px) saturate(155%);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.2), 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+    }
+    .spatial-card {
+      background: linear-gradient(160deg, rgba(24, 38, 22, 0.72) 0%, rgba(8, 16, 11, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 16px 32px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Woven Bamboo & Rattan Herringbone Lattice SVG Ribbon */
+    .bamboo-ribbon {
+      height: 10px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='10' viewBox='0 0 48 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 9 L8 1 L16 9 L24 1 L32 9 L40 1 L48 9' fill='none' stroke='%23f59e0b' stroke-width='1.4'/%3E%3Cpath d='M0 1 L8 9 L16 1 L24 9 L32 1 L40 9 L48 1' fill='none' stroke='%2334d399' stroke-width='1.1' opacity='0.75'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+      opacity: 0.88;
+    }
+
+    .text-bamboo-gradient {
+      background: linear-gradient(125deg, #fef3c7 0%, #f59e0b 48%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes kenBurns {
+      0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+      50%  { transform: scale(1.1) translate3d(-1%, -1%, 0); }
+      100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    }
+    @keyframes pinPulse {
+      0%   { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+    .ken-burns-gpu { will-change: transform; animation: kenBurns 22s ease-in-out infinite; }
+    .img-zoom { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) { .group:hover .img-zoom { transform: scale(1.07); } }
+    @media (prefers-reduced-motion: reduce) {
+      .ken-burns-gpu { animation: none !important; }
+      .img-zoom { transition: none !important; }
+    }
+
+    /* Custom Leaflet Station Markers */
+    .station-pin-wrap { background: transparent; border: none; }
+    .station-pin {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .station-pin.is-main::before {
+      content: '★';
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #b45309;
+      font-weight: 900;
+    }
+    .station-pin.is-selected {
+      transform: scale(1.3);
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.4), 0 10px 24px rgba(0, 0, 0, 0.75);
+      z-index: 1000 !important;
+    }
+    .station-pin.is-selected::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 2px solid #fbbf24;
+      animation: pinPulse 1.6s infinite;
+      pointer-events: none;
+    }
+    .station-pin-target {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0, 0, 0, 0.7) !important;
+    }
+
+    .user-gps-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.35);
+      position: relative;
+    }
+    .user-gps-dot::after {
+      content: '';
+      position: absolute;
+      inset: -9px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.38);
+      animation: pinPulse 2s infinite;
+    }
+
+    .dist-map-badge-wrap { background: transparent; border: none; }
+    .dist-map-badge {
+      background: rgba(7, 14, 9, 0.94);
+      color: #fbbf24;
+      border: 1.5px solid #fbbf24;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leaflet-tooltip.station-tooltip {
+      background: rgba(7, 14, 9, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .leaflet-tooltip-top.station-tooltip::before {
+      border-top-color: rgba(7, 14, 9, 0.94);
+    }
+
+    .mobile-dock-pos { bottom: calc(10px + var(--safe-bottom)); }
+    .pb-dock-safe { padding-bottom: calc(96px + var(--safe-bottom)); }
+  </style>
+</head>
+<body class="pb-dock-safe md:pb-12">
+
+  <!-- ==================== STICKY LUXURY HEADER ==================== -->
+  <header class="sticky top-0 z-50 spatial-glass border-x-0 border-t-0 px-3.5 sm:px-6 h-[58px] sm:h-[64px] flex items-center justify-between gap-2" style="padding-top: var(--safe-top);">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <a href="../" title="Về bản đồ tổng 26 điểm" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 flex items-center justify-center text-amber-400 shrink-0 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-amber-400 text-[#070e09] font-mono-tech text-[10px] font-extrabold shrink-0">TRẠM 02</span>
+          <span class="text-sm sm:text-base font-extrabold text-white truncate" data-i18n="stationTitle">GÙI ĐAN LÁT</span>
+        </div>
+        <p class="text-[10px] sm:text-[11px] text-slate-400 truncate" data-i18n="stationSub">Điểm chính #09 • Cụm Liêng Bông (#09 • #03 • #10 • #21)</p>
+      </div>
+    </div>
+
+    <!-- Desktop Quick Jump Nav -->
+    <nav class="hidden md:flex items-center gap-1 bg-black/40 p-1 rounded-2xl border border-white/10 text-xs font-bold">
+      <a href="#sec-map" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-[#070e09] transition-all" data-i18n="navMap">Bản đồ & Khoảng cách</a>
+      <a href="#sec-video" class="px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all" data-i18n="navMedia">Video & Hình ảnh</a>
+      <a href="#sec-itinerary" class="px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition-all" data-i18n="navItinerary">Lịch trình gợi ý</a>
+    </nav>
+
+    <!-- Right: Locate Me + Language -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="btnHeaderLocate" type="button" class="cursor-pointer flex items-center gap-1.5 px-3 h-9 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 text-xs font-bold transition-all">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+        <span class="hidden sm:inline" data-i18n="btnLocateShort">Định vị của tôi</span>
+      </button>
+      <div class="flex items-center bg-black/45 p-0.5 rounded-xl border border-white/10">
+        <button id="btnLangVi" type="button" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-[#070e09]">VI</button>
+        <button id="btnLangEn" type="button" class="cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-white">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. CINEMATIC HERO BANNER ==================== -->
+  <section class="relative min-h-[68dvh] sm:min-h-[72dvh] flex flex-col justify-end overflow-hidden px-4 sm:px-8 pt-10 pb-10">
+    <div class="absolute inset-0 z-0 overflow-hidden bg-[#070e09]">
+      <img src="media/01-gui-dung-ca-phe.jpg" alt="Gùi đan lát truyền thống người Cơ Ho" class="ken-burns-gpu absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="absolute inset-0 bg-gradient-to-t from-[#070e09] via-[#070e09]/60 to-black/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#070e09]/90 via-[#070e09]/40 to-transparent"></div>
+    </div>
+
+    <div class="max-w-6xl w-full mx-auto relative z-10 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full spatial-glass border-amber-400/45 text-amber-300 text-[11px] font-bold uppercase tracking-[0.15em]">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span data-i18n="heroBadge">TRẠM 02 • ĐIỂM CHÍNH #09 NHÀ NGHỆ NHÂN ĐAN LÁT</span>
+      </div>
+
+      <h1 class="font-serif-luxe text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] text-white max-w-3xl">
+        <span data-i18n="heroTitle1">Gùi Đan Lát</span> —
+        <span class="italic font-semibold text-bamboo-gradient" data-i18n="heroTitle2">Đan Cả Đại Ngàn</span>
+      </h1>
+
+      <p class="text-xs sm:text-base text-slate-200/90 max-w-2xl leading-relaxed" data-i18n="heroDesc">
+        Từ những thanh tre, sợi mây giữa rừng Lạc Dương, bàn tay tài hoa của nghệ nhân Cơ Ho tại thôn Liêng Bông đã đan nên chiếc Gùi cõng mùa màng, hạt cà phê chín đỏ cùng bao vật dụng rổ, nia, đó, oi lưu truyền qua nhiều thế hệ.
+      </p>
+
+      <!-- Hero Quick CTA Buttons -->
+      <div class="flex flex-wrap items-center gap-2.5 pt-2">
+        <a href="#sec-map" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 text-[#070e09] font-extrabold text-xs sm:text-sm shadow-[0_10px_28px_rgba(245,158,11,0.35)] active:scale-[0.98] transition-all min-h-[48px]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span data-i18n="heroCtaMap">Bản Đồ Trạm 2 & Đo Khoảng Cách</span>
+        </a>
+        <a href="#sec-video" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl spatial-glass hover:bg-white/15 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[48px]">
+          <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="heroCtaVideo">Xem Video & 10 Ảnh Đan Gùi</span>
+        </a>
+      </div>
+
+      <!-- 4 Stops Mini Pills Preview (#09 Main First!) -->
+      <div class="pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0" data-i18n="stopsInStation">4 Điểm thuộc Trạm 2:</span>
+        <button type="button" data-focus-stop="09" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full bg-amber-500/25 border border-amber-400 text-xs font-extrabold text-amber-200 hover:bg-amber-500/35 transition-colors">★ #09 Nhà đan lát (Điểm chính)</button>
+        <button type="button" data-focus-stop="03" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-white hover:bg-emerald-500/35 transition-colors">#03 Homestay Đạ Blah</button>
+        <button type="button" data-focus-stop="10" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-xs font-bold text-white hover:bg-rose-500/35 transition-colors">#10 Nhà dệt thổ cẩm</button>
+        <button type="button" data-focus-stop="21" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-xs font-bold text-white hover:bg-teal-500/35 transition-colors">#21 Vườn Arabica 2ha</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Woven Bamboo Lattice Divider -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-8"><div class="bamboo-ribbon"></div></div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 pt-10 space-y-16">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: DEDICATED STATION 2 MINI-MAP & DISTANCE/TIME CALCULATOR    -->
+    <!-- ===================================================================== -->
+    <section id="sec-map" class="scroll-mt-20 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400" data-i18n="mapEyebrow">BẢN ĐỒ RIÊNG TRẠM 2 • ĐIỂM CHÍNH #09 & CỤM LIÊNG BÔNG</div>
+          <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="mapTitle">Bản Đồ 4 Điểm Trạm 2 & Tính Thời Gian Di Chuyển</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="mapDesc">Mặc định đang chọn Điểm chính #09 (Nhà nghệ nhân đan lát). Chạm vào điểm bất kỳ để đo khoảng cách từ chỗ bạn đứng và thời gian đi sang các điểm còn lại.</p>
+        </div>
+        <button id="btnMapLocate" type="button" class="cursor-pointer self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-[#070e09] font-extrabold text-xs shadow-lg transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+          <span id="gpsBtnLabel" data-i18n="btnGetGps">Bấm định vị chỗ tôi đang đứng</span>
+        </button>
+      </div>
+
+      <!-- 4 THUMB-FRIENDLY STOP SELECTOR TABS (#09 FIRST) -->
+      <div id="stopSelectorGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+
+      <!-- SPLIT INTERACTIVE MAP + LIVE DISTANCE & TIME TELEMETRY -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+        <!-- Left (7 cols): Focused Leaflet Mini-Map of ONLY Trạm 2 -->
+        <div class="lg:col-span-7 relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[380px] sm:min-h-[470px] bg-[#0a1810]">
+          <div id="stationMap" class="w-full h-[380px] sm:h-[470px] lg:h-full z-10"></div>
+
+          <!-- Top-Right Layer Switcher + Fit 4 Stops -->
+          <div class="absolute top-3 right-3 z-[450] flex flex-col items-end gap-2">
+            <div class="flex items-center spatial-glass p-1 rounded-xl">
+              <button id="btnSatLayer" type="button" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-[#070e09]" data-i18n="layerSat">Vệ tinh rõ nhà</button>
+              <button id="btnRoadLayer" type="button" class="cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-200 hover:text-white" data-i18n="layerRoad">Bản đồ đường</button>
+            </div>
+            <button id="btnFitStation" type="button" class="cursor-pointer px-3 py-1.5 rounded-xl spatial-glass text-white text-[11px] font-bold hover:bg-white/15" data-i18n="fit4Stops">Thu gọn 4 điểm Trạm 2</button>
+          </div>
+
+          <!-- Bottom-Left Legend on Map -->
+          <div class="absolute bottom-3 left-3 z-[450] spatial-glass rounded-2xl px-3 py-2 text-[10px] font-semibold text-slate-200 space-y-1 pointer-events-none">
+            <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span><span data-i18n="legendWalkPath">Lộ trình nối 4 điểm Trạm 2</span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span><span data-i18n="legendMeasure">Đường đo khoảng cách A ↔ B</span></div>
+          </div>
+        </div>
+
+        <!-- Right (5 cols): Live Distance From User + Point-to-Point Time Matrix -->
+        <div class="lg:col-span-5 flex flex-col gap-3.5">
+
+          <!-- CARD A: Selected Stop Details & Distance from Current Standing Position -->
+          <div id="selectedStopPanel" class="spatial-card rounded-3xl p-4 sm:p-5 space-y-4"></div>
+
+          <!-- CARD B: How Far & How Long from Selected Stop to Other Stops in Trạm 2 -->
+          <div class="spatial-card rounded-3xl p-4 sm:p-5 space-y-3 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400" data-i18n="p2pEyebrow">ĐO KHOẢNG CÁCH GIỮA CÁC ĐIỂM TRONG TRẠM</div>
+                <h3 id="p2pHeaderTitle" class="text-sm font-extrabold text-white mt-0.5">Từ Điểm #09 đi sang 3 điểm còn lại:</h3>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400" data-i18n="p2pHint">Chạm vào điểm bất kỳ dưới đây để vẽ đường nối & xem thời gian đi bộ / xe máy trên bản đồ:</p>
+            <div id="p2pMatrixList" class="space-y-2"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: VIDEO & 10 REAL PHOTOS GALLERY                             -->
+    <!-- ===================================================================== -->
+    <section id="sec-video" class="scroll-mt-20 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-400" data-i18n="mediaEyebrow">TƯ LIỆU THỰC TẾ TẠI TRẠM 2</div>
+          <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="mediaTitle">Video Thuyết Trình Đan Gùi & Bộ Sưu Tập Mây Tre</h2>
+        </div>
+        <span class="font-mono-tech text-xs font-bold text-amber-400">01 VIDEO • 10 PHOTOS</span>
+      </div>
+
+      <!-- FEATURED VIDEO THEATER -->
+      <div class="spatial-card rounded-3xl overflow-hidden border border-amber-400/35 shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-8 bg-black relative flex items-center justify-center min-h-[260px] sm:min-h-[380px]">
+          <video
+            id="stationVideo"
+            class="w-full max-h-[520px] object-contain bg-black"
+            controls
+            playsinline
+            preload="metadata"
+            poster="media/02-cac-loai-gui-co-ho-1.jpg"
+          >
+            <source src="media/video-hai-hoc-sinh-thuyet-trinh-dan-gui.mp4" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ phát video HTML5.
+          </video>
+        </div>
+        <div class="lg:col-span-4 p-5 sm:p-7 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span data-i18n="videoTag">VIDEO THUYẾT MINH THỰC TẾ</span>
+            </span>
+            <h3 class="font-serif-luxe text-xl sm:text-2xl font-bold text-white leading-snug" data-i18n="videoTitle">
+              Hai Học Sinh Cơ Ho Thuyết Trình Nghề Đan Gùi Mây Tre Truyền Thống
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed" data-i18n="videoDesc">
+              Khám phá câu chuyện chọn tre già, chuốt sợi mây rừng và kỹ thuật đan các loại Gùi đặc trưng của đồng bào Cơ Ho Lạc Dương qua phần thuyết trình sinh động của hai em học sinh bản địa.
+            </p>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-white/10">
+            <div class="text-[11px] text-slate-400 flex items-center justify-between">
+              <span data-i18n="videoLocLabel">Điểm chính ghi hình:</span>
+              <span class="font-bold text-white">★ Điểm #09 • Thôn Liêng Bông</span>
+            </div>
+            <button id="btnPlayVideo" type="button" class="cursor-pointer w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 text-[#070e09] font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="btnPlayVideoText" data-i18n="btnPlayNow">Phát Video Thuyết Trình</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 PHOTOS FILTERABLE GALLERY -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <h3 class="text-base sm:text-lg font-extrabold text-white" data-i18n="photoGallerySub">Bộ sưu tập 10 hình ảnh nghề đan lát & nông cụ Cơ Ho</h3>
+          <div id="photoFilterTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+        </div>
+        <div id="photoGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: RECOMMENDED STEP-BY-STEP ITINERARY FOR TRẠM 2              -->
+    <!-- ===================================================================== -->
+    <section id="sec-itinerary" class="scroll-mt-20 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400" data-i18n="itinEyebrow">LỊCH TRÌNH GỢI Ý CHO DU KHÁCH</div>
+          <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="itinTitle">Hành Trình Khám Phá Trạm 2: Từ Chiếc Gùi Tre Đến Đồi Cà Phê</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="itinDesc">Điểm chính #09 nằm ngay đầu thôn Liêng Bông (sát cạnh Homestay Đạ Blah #03), kết nối liền mạch tới Nhà dệt thổ cẩm (#10) và Vườn cà phê Arabica 2 ha (#21) nơi chiếc Gùi đồng hành mùa thu hái:</p>
+        </div>
+        <a id="btnFullStationGmaps" href="#" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 text-[#070e09] font-extrabold text-xs shadow-lg hover:brightness-105 transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span data-i18n="openAll4Gmaps">Mở Lộ Trình Cả 4 Điểm Trên Google Maps</span>
+        </a>
+      </div>
+
+      <!-- Summary Banner -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <div class="spatial-card rounded-2xl p-3.5 sm:p-4 text-center">
+          <div class="font-mono-tech text-lg sm:text-2xl font-bold text-amber-400">~380 m</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="sumWalkDist">Tổng quãng đường nối 4 điểm</div>
+        </div>
+        <div class="spatial-card rounded-2xl p-3.5 sm:p-4 text-center">
+          <div class="font-mono-tech text-lg sm:text-2xl font-bold text-emerald-400">2 – 2.5h</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="sumTotalTime">Thời gian trải nghiệm trọn vẹn</div>
+        </div>
+        <div class="spatial-card rounded-2xl p-3.5 sm:p-4 text-center">
+          <div class="font-mono-tech text-lg sm:text-2xl font-bold text-sky-400">★ Điểm #09</div>
+          <div class="text-[11px] text-slate-400 mt-0.5" data-i18n="sumMainStop">Trọng tâm trải nghiệm đan gùi</div>
+        </div>
+      </div>
+
+      <!-- 4-Step Vertical Timeline -->
+      <div id="itineraryTimeline" class="space-y-3"></div>
+
+      <!-- Cross-Navigation to Trạm 1 & Master 26-Stop Map -->
+      <div class="spatial-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/10">
+        <div>
+          <div class="text-xs font-bold text-amber-400" data-i18n="moreStationsTitle">Khám phá liên tuyến Trạm 1 (Gùi Thổ Cẩm) hoặc Bản đồ tổng 26 điểm Lạc Dương</div>
+          <p class="text-xs text-slate-400 mt-0.5" data-i18n="moreStationsSub">Chuyển nhanh sang chuyên trang Trạm 1 hoặc mở bản đồ toàn tuyến Quốc lộ 27C (Đà Lạt – Nha Trang).</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="../tram-1/" class="px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-extrabold text-rose-200 transition-colors" data-i18n="goTram1Btn">Xem Trạm 1: Gùi Thổ Cẩm</a>
+          <a href="../" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-white transition-colors" data-i18n="backFullMapBtn">Bản Đồ Tổng 26 Điểm →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE FLOATING BOTTOM PILL DOCK ==================== -->
+  <nav class="md:hidden fixed left-1/2 -translate-x-1/2 mobile-dock-pos z-[600] w-[calc(100%-24px)] max-w-[390px] spatial-glass rounded-full p-1.5 flex items-center justify-between text-[11px] font-bold">
+    <a href="#sec-map" class="flex-1 py-2 rounded-full text-center bg-gradient-to-r from-amber-400 to-emerald-400 text-[#070e09] font-extrabold" data-i18n="dockMap">Bản đồ & Đo</a>
+    <a href="#sec-video" class="flex-1 py-2 rounded-full text-center text-slate-200 hover:text-white" data-i18n="dockMedia">Video & Ảnh</a>
+    <a href="#sec-itinerary" class="flex-1 py-2 rounded-full text-center text-slate-200 hover:text-white" data-i18n="dockPlan">Lịch trình</a>
+  </nav>
+
+  <!-- ==================== FULLSCREEN PHOTO LIGHTBOX MODAL ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[1200] bg-black/95 backdrop-blur-lg flex flex-col justify-between p-4" style="padding-bottom: calc(1rem + var(--safe-bottom));">
+    <div class="flex items-center justify-between gap-2">
+      <span id="lightboxCounter" class="font-mono-tech text-xs font-bold text-amber-400">1 / 10</span>
+      <button id="btnCloseLightbox" type="button" class="cursor-pointer w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 flex items-center justify-center relative my-2 overflow-hidden">
+      <button id="btnPrevPhoto" type="button" class="cursor-pointer absolute left-1 sm:left-4 z-20 w-10 h-10 rounded-full spatial-glass text-white flex items-center justify-center hover:bg-white/20">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[72dvh] max-w-full object-contain rounded-2xl shadow-2xl" />
+      <button id="btnNextPhoto" type="button" class="cursor-pointer absolute right-1 sm:right-4 z-20 w-10 h-10 rounded-full spatial-glass text-white flex items-center justify-center hover:bg-white/20">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="max-w-xl mx-auto text-center space-y-1">
+      <div id="lightboxCaption" class="text-xs sm:text-sm font-bold text-white"></div>
+      <div id="lightboxStopTag" class="text-[11px] text-amber-400"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toastBox" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[1300] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastMsg" class="px-4 py-2.5 rounded-2xl spatial-glass border-amber-400/50 text-white text-xs font-bold shadow-2xl whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. EXACT 4 STOPS OF TRẠM 2: GÙI ĐAN LÁT (#09 IS MAIN CENTERPIECE)
+      // =========================================================================
+      const STOPS = [
+        {
+          code: '09',
+          isMain: true,
+          color: '#d97706',
+          lat: 12.100469,
+          lng: 108.553593,
+          nameVi: 'Nhà nghệ nhân đan lát truyền thống',
+          nameEn: 'Traditional K\'Ho Bamboo Weaving House',
+          roleVi: '★ ĐIỂM CHÍNH TRẠM 2',
+          roleEn: '★ STATION 2 MAIN STOP',
+          stayVi: '50 – 60 phút',
+          stayEn: '50 – 60 mins',
+          thumb: 'media/03-nghe-nhan-co-ho-dan-gui.jpg',
+          descVi: 'Điểm trọng tâm của Trạm 2 tại thôn Liêng Bông. Tại đây, các bậc cao niên Cơ Ho trực tiếp chẻ tre, vót mây rừng, trao truyền kỹ thuật đan các loại Gùi cõng nông sản, rổ, nia, đó, oi truyền thống cho thế hệ trẻ và du khách.',
+          descEn: 'The centerpiece of Station 2 in Lieng Bong village. Watch elder K\'Ho master artisans split forest bamboo & rattan, pass down ancestral Gui basket-weaving skills, and display traditional farm & fishing tools.'
+        },
+        {
+          code: '03',
+          isMain: false,
+          color: '#10b981',
+          lat: 12.1005938,
+          lng: 108.5535775,
+          nameVi: 'Homestay Đạ Blah & Vườn hồng 1 ha',
+          nameEn: 'Da Blah Community Homestay & Persimmon Orchard',
+          roleVi: 'Điểm đón đầu thôn (cách #09 ~20m)',
+          roleEn: 'Village Entrance (~20m from #09)',
+          stayVi: '30 phút (hoặc lưu trú)',
+          stayEn: '30 mins (or stay)',
+          thumb: 'media/04-trao-truyen-kien-thuc-the-he-tre.jpg',
+          descVi: 'Nằm ngay lối rẽ từ QL27C vào thôn Liêng Bông (200 m) và sát cạnh Nhà nghệ nhân đan lát (#09). Thuận tiện gửi xe, nghỉ chân tại nhà gỗ cộng đồng và tham quan vườn hồng ăn trái rộng 1 ha.',
+          descEn: 'Right at Lieng Bong village entrance (200m off QL27C) and steps from Stop #09, offering community wooden stays and a 1-hectare persimmon orchard.'
+        },
+        {
+          code: '10',
+          isMain: false,
+          color: '#e11d48',
+          lat: 12.1015651,
+          lng: 108.5526282,
+          nameVi: 'Nhà nghệ nhân dệt thổ cẩm',
+          nameEn: 'Traditional Brocade Weaving House',
+          roleVi: 'Kết nối nghề truyền thống (~165m)',
+          roleEn: 'Sister Craft House (~165m)',
+          stayVi: '35 – 45 phút',
+          stayEn: '35 – 45 mins',
+          thumb: 'media/02-cac-loai-gui-co-ho-1.jpg',
+          descVi: 'Cách Nhà nghệ nhân đan lát chỉ khoảng 2–3 phút đi bộ. Nếu đàn ông Cơ Ho khéo tay đan gùi tre thì phụ nữ Cơ Ho nơi đây giữ lửa nghề dệt thổ cẩm khung căng chân truyền thống.',
+          descEn: 'Just a 2–3 minute walk from Stop #09. Complementing K\'Ho men\'s bamboo basketry, K\'Ho women preserve vibrant backstrap-loom brocade weaving here.'
+        },
+        {
+          code: '21',
+          isMain: false,
+          color: '#0d9488',
+          lat: 12.102801,
+          lng: 108.553538,
+          nameVi: 'Vườn cà phê Arabica (2 ha)',
+          nameEn: 'Arabica Coffee Plantation (2 ha)',
+          roleVi: 'Nơi chiếc Gùi mùa thu hái (~175m)',
+          roleEn: 'Coffee Harvest Trail (~175m)',
+          stayVi: '30 – 40 phút',
+          stayEn: '30 – 40 mins',
+          thumb: 'media/01-gui-dung-ca-phe.jpg',
+          descVi: 'Vườn cà phê Arabica rộng 2 ha tại thôn Liêng Bông — nơi du khách bắt gặp hình ảnh thân thuộc của những chiếc Gùi tre đan tay đựng đầy trái cà phê chín mọng mùa thu hoạch.',
+          descEn: '2-hectare Arabica coffee plantation in Lieng Bong where handwoven K\'Ho Gui baskets carry freshly harvested highland coffee cherries.'
+        }
+      ];
+
+      // Optimal walking sequence inside Liêng Bông (#03 entrance -> #09 Main Basketry -> #10 Brocade -> #21 Arabica Garden)
+      const VISIT_SEQUENCE = ['03', '09', '10', '21'];
+
+      // =========================================================================
+      // 2. ALL 10 REAL PHOTOS FROM TRẠM 2 FOLDER
+      // =========================================================================
+      const PHOTOS = [
+        { src: 'media/01-gui-dung-ca-phe.jpg', cat: 'gui', stop: '#09 • #21', vi: 'Những chiếc Gùi đan tay truyền thống đựng đầy hạt cà phê chín vùng cao Lạc Dương', en: 'Handwoven K\'Ho Gui baskets brimming with freshly harvested highland coffee cherries' },
+        { src: 'media/03-nghe-nhan-co-ho-dan-gui.jpg', cat: 'artisans', stop: '★ #09', vi: 'Nghệ nhân cao niên người Cơ Ho tỉ mỉ đan từng nan tre tạo hình chiếc Gùi truyền thống', en: 'Elder K\'Ho master artisan weaving bamboo strips into a traditional Gui basket' },
+        { src: 'media/04-trao-truyen-kien-thuc-the-he-tre.jpg', cat: 'artisans', stop: '★ #09', vi: 'Nghệ nhân Cơ Ho trò chuyện, trao truyền tri thức nghề đan lát cho thế hệ trẻ', en: 'K\'Ho elder passing down ancestral basket-weaving knowledge to the younger generation' },
+        { src: 'media/02-cac-loai-gui-co-ho-1.jpg', cat: 'gui', stop: '★ #09', vi: 'Học sinh Cơ Ho đeo Gùi truyền thống bên gian trưng bày đa dạng các kiểu Gùi bản địa', en: 'K\'Ho students wearing woven Gui baskets beside a heritage wall of indigenous basket designs' },
+        { src: 'media/05-cac-loai-gui-co-ho-2.jpg', cat: 'gui', stop: '★ #09', vi: 'Bộ sưu tập các loại Gùi dày, Gùi thưa phục vụ đi rừng, cõng lúa và thu hái nông sản', en: 'Collection of tight-weave and open-weave K\'Ho Gui baskets for forest and harvest work' },
+        { src: 'media/06-ro-nia-do-oi-co-ho.jpg', cat: 'tools', stop: '★ #09', vi: 'Các nông cụ đan lát truyền thống tinh xảo: rổ, nia, đó bắt cá và oi của người Cơ Ho', en: 'Traditional woven household & fishing implements: winnowing trays, baskets, and fish traps' },
+        { src: 'media/07-cac-san-pham-dan-lat-co-ho.jpg', cat: 'tools', stop: '★ #09', vi: 'Không gian trưng bày các sản phẩm đan lát mây tre gắn liền sinh hoạt văn hóa Cơ Ho', en: 'Exhibition of authentic bamboo & rattan woven artifacts of the K\'Ho community' },
+        { src: 'media/08-san-pham-dan-lat-trung-bay.jpg', cat: 'tools', stop: '★ #09', vi: 'Sự đa dạng về kiểu đan và độ bền chắc của thủ công mây tre thôn Liêng Bông', en: 'Intricate weave patterns and durable craftsmanship from Lieng Bong village' },
+        { src: 'media/09-bo-suu-tap-dan-lat.jpg', cat: 'tools', stop: '★ #09', vi: 'Tổng thể gian bảo tồn nghề đan lát truyền thống trong ngôi nhà gỗ ấm cúng', en: 'Traditional wooden house gallery preserving K\'Ho bamboo weaving heritage' },
+        { src: 'media/10-nguyen-lieu-may-tre.jpg', cat: 'tools', stop: '★ #09', vi: 'Nguyên liệu mây rừng, tre nứa tự nhiên được chẻ nan và phơi dẻo trước khi đan', en: 'Natural forest rattan and bamboo strips carefully split and seasoned before weaving' }
+      ];
+
+      // =========================================================================
+      // 3. BILINGUAL DICTIONARY (VI / EN)
+      // =========================================================================
+      const I18N = {
+        vi: {
+          stationTitle: 'GÙI ĐAN LÁT',
+          stationSub: 'Điểm chính #09 • Cụm Liêng Bông (#09 • #03 • #10 • #21)',
+          navMap: 'Bản đồ & Khoảng cách',
+          navMedia: 'Video & Hình ảnh',
+          navItinerary: 'Lịch trình gợi ý',
+          btnLocateShort: 'Định vị của tôi',
+          heroBadge: 'TRẠM 02 • ĐIỂM CHÍNH #09 NHÀ NGHỆ NHÂN ĐAN LÁT',
+          heroTitle1: 'Gùi Đan Lát',
+          heroTitle2: 'Đan Cả Đại Ngàn',
+          heroDesc: 'Từ những thanh tre, sợi mây giữa rừng Lạc Dương, bàn tay tài hoa của nghệ nhân Cơ Ho tại thôn Liêng Bông đã đan nên chiếc Gùi cõng mùa màng, hạt cà phê chín đỏ cùng bao vật dụng rổ, nia, đó, oi lưu truyền qua nhiều thế hệ.',
+          heroCtaMap: 'Bản Đồ Trạm 2 & Đo Khoảng Cách',
+          heroCtaVideo: 'Xem Video & 10 Ảnh Đan Gùi',
+          stopsInStation: '4 Điểm thuộc Trạm 2:',
+          mapEyebrow: 'BẢN ĐỒ RIÊNG TRẠM 2 • ĐIỂM CHÍNH #09 & CỤM LIÊNG BÔNG',
+          mapTitle: 'Bản Đồ 4 Điểm Trạm 2 & Tính Thời Gian Di Chuyển',
+          mapDesc: 'Mặc định đang chọn Điểm chính #09 (Nhà nghệ nhân đan lát). Chạm vào điểm bất kỳ để đo khoảng cách từ chỗ bạn đứng và thời gian đi sang các điểm còn lại.',
+          btnGetGps: 'Bấm định vị chỗ tôi đang đứng',
+          gpsActiveLabel: 'Đã bật GPS vị trí của bạn',
+          layerSat: 'Vệ tinh rõ nhà',
+          layerRoad: 'Bản đồ đường',
+          fit4Stops: 'Thu gọn 4 điểm Trạm 2',
+          legendWalkPath: 'Lộ trình nối 4 điểm Trạm 2',
+          legendMeasure: 'Đường đo khoảng cách A ↔ B',
+          p2pEyebrow: 'ĐO KHOẢNG CÁCH GIỮA CÁC ĐIỂM TRONG TRẠM',
+          p2pHint: 'Chạm vào điểm bất kỳ dưới đây để vẽ đường nối & xem thời gian đi bộ / xe máy trên bản đồ:',
+          fromYouTitle: 'TỪ CHỖ BẠN ĐANG ĐỨNG TỚI ĐIỂM NÀY',
+          fromRefTitle: 'TỪ LỐI VÀO THÔN LIÊNG BÔNG (QL27C) TỚI ĐIỂM NÀY',
+          tapGpsPrompt: 'Bấm "Định vị chỗ tôi đang đứng" ở trên để đo chính xác từ GPS điện thoại của bạn.',
+          walkLabel: 'Đi bộ',
+          bikeLabel: 'Xe máy',
+          carLabel: 'Ô tô',
+          copyGps: 'Sao chép tọa độ',
+          copiedGps: 'Đã sao chép tọa độ GPS!',
+          dirToHere: 'Chỉ đường Google Maps tới điểm này',
+          mediaEyebrow: 'TƯ LIỆU THỰC TẾ TẠI TRẠM 2',
+          mediaTitle: 'Video Thuyết Trình Đan Gùi & Bộ Sưu Tập Mây Tre',
+          videoTag: 'VIDEO THUYẾT MINH THỰC TẾ',
+          videoTitle: 'Hai Học Sinh Cơ Ho Thuyết Trình Nghề Đan Gùi Mây Tre Truyền Thống',
+          videoDesc: 'Khám phá câu chuyện chọn tre già, chuốt sợi mây rừng và kỹ thuật đan các loại Gùi đặc trưng của đồng bào Cơ Ho Lạc Dương qua phần thuyết trình sinh động của hai em học sinh bản địa.',
+          videoLocLabel: 'Điểm chính ghi hình:',
+          btnPlayNow: 'Phát Video Thuyết Trình',
+          photoGallerySub: 'Bộ sưu tập 10 hình ảnh nghề đan lát & nông cụ Cơ Ho',
+          catAll: 'Tất cả (10)',
+          catArtisans: 'Nghệ nhân & Truyền nghề (2)',
+          catGui: 'Các loại Gùi Cơ Ho (3)',
+          catTools: 'Rổ, Nia, Đó, Oi & Mây tre (5)',
+          itinEyebrow: 'LỊCH TRÌNH GỢI Ý CHO DU KHÁCH',
+          itinTitle: 'Hành Trình Khám Phá Trạm 2: Từ Chiếc Gùi Tre Đến Đồi Cà Phê',
+          itinDesc: 'Điểm chính #09 nằm ngay đầu thôn Liêng Bông (sát cạnh Homestay Đạ Blah #03), kết nối liền mạch tới Nhà dệt thổ cẩm (#10) và Vườn cà phê Arabica 2 ha (#21) nơi chiếc Gùi đồng hành mùa thu hái:',
+          openAll4Gmaps: 'Mở Lộ Trình Cả 4 Điểm Trên Google Maps',
+          sumWalkDist: 'Tổng quãng đường nối 4 điểm',
+          sumTotalTime: 'Thời gian trải nghiệm trọn vẹn',
+          sumMainStop: 'Trọng tâm trải nghiệm đan gùi',
+          moreStationsTitle: 'Khám phá liên tuyến Trạm 1 (Gùi Thổ Cẩm) hoặc Bản đồ tổng 26 điểm Lạc Dương',
+          moreStationsSub: 'Chuyển nhanh sang chuyên trang Trạm 1 hoặc mở bản đồ toàn tuyến Quốc lộ 27C (Đà Lạt – Nha Trang).',
+          goTram1Btn: 'Xem Trạm 1: Gùi Thổ Cẩm',
+          backFullMapBtn: 'Bản Đồ Tổng 26 Điểm →',
+          dockMap: 'Bản đồ & Đo',
+          dockMedia: 'Video & Ảnh',
+          dockPlan: 'Lịch trình',
+          locatingMsg: 'Đang lấy tọa độ GPS chỗ bạn đang đứng...',
+          locatedMsg: 'Đã đo khoảng cách từ vị trí hiện tại của bạn!',
+          locateErrMsg: 'Chưa bật quyền GPS trên trình duyệt — đang hiển thị mốc từ lối vào thôn Liêng Bông.'
+        },
+        en: {
+          stationTitle: 'GUI BASKETRY',
+          stationSub: 'Main Stop #09 • Lieng Bong Cluster (#09 • #03 • #10 • #21)',
+          navMap: 'Mini-Map & Distance',
+          navMedia: 'Video & Photos',
+          navItinerary: 'Suggested Itinerary',
+          btnLocateShort: 'Locate Me',
+          heroBadge: 'STATION 02 • MAIN STOP #09 TRADITIONAL BAMBOO WEAVING HOUSE',
+          heroTitle1: 'Gui Basketry',
+          heroTitle2: 'Weaving the Whole Forest',
+          heroDesc: 'From wild forest rattan and seasoned bamboo in Lac Duong, K\'Ho master artisans in Lieng Bong village weave iconic Gui harvest baskets alongside traditional trays and river traps passed down through generations.',
+          heroCtaMap: 'Station 2 Map & Distance Calculator',
+          heroCtaVideo: 'Watch Video & 10 Craft Photos',
+          stopsInStation: '4 Stops in Station 2:',
+          mapEyebrow: 'DEDICATED STATION 2 MINI-MAP • MAIN STOP #09 & CLUSTER',
+          mapTitle: '4-Stop Cluster Map & Travel Time Calculator',
+          mapDesc: 'Main Stop #09 (Bamboo Weaving House) is selected by default. Tap any stop to check distance from your live position and transit time to neighboring stops.',
+          btnGetGps: 'Calculate from my live GPS location',
+          gpsActiveLabel: 'Live GPS Active',
+          layerSat: 'Satellite Hybrid',
+          layerRoad: 'Street Map',
+          fit4Stops: 'Fit all 4 stops',
+          legendWalkPath: 'Recommended 4-stop trail',
+          legendMeasure: 'Selected A ↔ B measurement',
+          p2pEyebrow: 'POINT-TO-POINT DISTANCE & TIME',
+          p2pHint: 'Tap any destination below to draw a measurement line & travel time on the map:',
+          fromYouTitle: 'FROM YOUR LIVE GPS POSITION TO THIS STOP',
+          fromRefTitle: 'FROM LIENG BONG ENTRANCE (QL27C) TO THIS STOP',
+          tapGpsPrompt: 'Tap "Calculate from my live GPS location" above for exact distance from your phone.',
+          walkLabel: 'Walk',
+          bikeLabel: 'Motorbike',
+          carLabel: 'Car',
+          copyGps: 'Copy GPS',
+          copiedGps: 'GPS coordinates copied!',
+          dirToHere: 'Google Maps Directions to this stop',
+          mediaEyebrow: 'AUTHENTIC FIELD MEDIA',
+          mediaTitle: 'Gui Basketry Presentation Video & Rattan Collection',
+          videoTag: 'FIELD PRESENTATION VIDEO',
+          videoTitle: 'Two K\'Ho Students Presenting Traditional Gui Bamboo Basketry',
+          videoDesc: 'Learn how elder weavers select forest bamboo, season rattan straps, and craft specialized Gui baskets for highland life in Lac Duong.',
+          videoLocLabel: 'Main stop filmed:',
+          btnPlayNow: 'Play Presentation Video',
+          photoGallerySub: '10 authentic photos of K\'Ho basketry & woven implements',
+          catAll: 'All (10)',
+          catArtisans: 'Artisans & Elders (2)',
+          catGui: 'K\'Ho Gui Baskets (3)',
+          catTools: 'Trays, Traps & Rattan (5)',
+          itinEyebrow: 'RECOMMENDED STATION TRAIL',
+          itinTitle: 'Station 2 Trail: From Woven Gui Baskets to Arabica Hills',
+          itinDesc: 'Main Stop #09 sits right near the Lieng Bong entrance next to Da Blah Homestay (#03), connecting smoothly to Brocade Weaving (#10) and the 2-ha Arabica Garden (#21):',
+          openAll4Gmaps: 'Open Full 4-Stop Route in Google Maps',
+          sumWalkDist: 'Total trail connecting 4 stops',
+          sumTotalTime: 'Recommended total experience',
+          sumMainStop: 'Centerpiece basketry house',
+          moreStationsTitle: 'Continue to Station 1 (Gui Brocade) or Master 26-Stop Map',
+          moreStationsSub: 'Jump to Station 1 or explore all 26 coordinates along National Highway 27C.',
+          goTram1Btn: 'Station 1: Gui Brocade',
+          backFullMapBtn: 'Full 26-Stop Map →',
+          dockMap: 'Map & Dist',
+          dockMedia: 'Video & Photos',
+          dockPlan: 'Itinerary',
+          locatingMsg: 'Acquiring your live GPS coordinates...',
+          locatedMsg: 'Updated distances from your live position!',
+          locateErrMsg: 'GPS permission off — showing distance from Lieng Bong highway entrance.'
+        }
+      };
+
+      const LIENG_BONG_GATE_REF = { lat: 12.10195, lng: 108.55210 };
+
+      const state = {
+        lang: 'vi',
+        selectedCode: '09', // Default focus on #09 Nhà nghệ nhân đan lát (Điểm chính Trạm 2)!
+        compareCode: '10',  // Default measurement line #09 <-> #10 on map
+        userPos: null,
+        mapLayer: 'sat',
+        photoCat: 'all',
+        lightboxIdx: 0
+      };
+
+      let map = null, layers = {}, markers = {}, trailLine = null, measureLine = null, measureBadge = null, userMarker = null, toastTimer = null;
+
+      // =========================================================================
+      // 4. DISTANCE & TRAVEL TIME ENGINE
+      // =========================================================================
+      function t(k) { return (I18N[state.lang] && I18N[state.lang][k]) || k; }
+      function getStop(code) { return STOPS.find((s) => s.code === code); }
+      function getName(s) { return state.lang === 'vi' ? s.nameVi : s.nameEn; }
+
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        const R = 6371000;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function estimateRoadMeters(lat1, lng1, lat2, lng2) {
+        return Math.round(haversineMeters(lat1, lng1, lat2, lng2) * 1.24);
+      }
+
+      function formatDistance(meters) {
+        if (meters < 1000) return Math.max(15, Math.round(meters / 5) * 5) + ' m';
+        return (meters / 1000).toFixed(meters < 10000 ? 2 : 1) + ' km';
+      }
+
+      function formatMinutes(meters, speedKmh) {
+        const mins = (meters / 1000) / speedKmh * 60;
+        if (mins < 1) return state.lang === 'vi' ? '~1 phút' : '~1 min';
+        if (mins < 60) return '~' + Math.ceil(mins) + (state.lang === 'vi' ? ' phút' : ' mins');
+        const h = Math.floor(mins / 60);
+        const m = Math.round(mins % 60);
+        return h + 'h ' + (m > 0 ? m + 'p' : '');
+      }
+
+      function getTravelEstimates(meters) {
+        return {
+          distText: formatDistance(meters),
+          walk: formatMinutes(meters, 4.5),
+          bike: formatMinutes(meters, 30),
+          car:  formatMinutes(meters, 35)
+        };
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        document.getElementById('toastMsg').textContent = msg;
+        box.classList.remove('translate-y-20', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 2700);
+      }
+
+      function copyGps(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(t('copiedGps')));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          showToast(t('copiedGps'));
+        }
+      }
+
+      // =========================================================================
+      // 5. FOCUSED TRẠM 2 LEAFLET MINI-MAP & A <-> B MEASUREMENT LINE
+      // =========================================================================
+      function initMap() {
+        map = L.map('stationMap', {
+          center: [12.1012, 108.5534],
+          zoom: 17,
+          zoomControl: false
+        });
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        layers.sat = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          maxZoom: 20, attribution: '&copy; Google Satellite Hybrid'
+        });
+        layers.road = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          maxZoom: 20, attribution: '&copy; Google Maps'
+        });
+
+        layers.sat.addTo(map);
+
+        const orderedLatLngs = VISIT_SEQUENCE.map((c) => {
+          const s = getStop(c);
+          return [s.lat, s.lng];
+        });
+        trailLine = L.polyline(orderedLatLngs, {
+          color: '#fbbf24',
+          weight: 3.5,
+          opacity: 0.78,
+          dashArray: '7, 8'
+        }).addTo(map);
+
+        renderMapMarkers();
+        fitStationBounds();
+      }
+
+      function fitStationBounds() {
+        if (!map) return;
+        const pts = STOPS.map((s) => [s.lat, s.lng]);
+        if (state.userPos && haversineMeters(state.userPos.lat, state.userPos.lng, 12.1012, 108.5534) < 5000) {
+          pts.push([state.userPos.lat, state.userPos.lng]);
+        }
+        map.fitBounds(L.latLngBounds(pts), { padding: [50, 50], maxZoom: 18 });
+      }
+
+      function switchLayer(mode) {
+        state.mapLayer = mode;
+        if (mode === 'sat') {
+          if (map.hasLayer(layers.road)) map.removeLayer(layers.road);
+          layers.sat.addTo(map);
+        } else {
+          if (map.hasLayer(layers.sat)) map.removeLayer(layers.sat);
+          layers.road.addTo(map);
+        }
+        document.getElementById('btnSatLayer').className = mode === 'sat'
+          ? 'cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-[#070e09]'
+          : 'cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-200 hover:text-white';
+        document.getElementById('btnRoadLayer').className = mode === 'road'
+          ? 'cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-[#070e09]'
+          : 'cursor-pointer px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-200 hover:text-white';
+      }
+
+      function renderMapMarkers() {
+        if (!map) return;
+        Object.values(markers).forEach((m) => map.removeLayer(m));
+        markers = {};
+
+        STOPS.forEach((s) => {
+          const isSel = s.code === state.selectedCode;
+          const isTarget = s.code === state.compareCode && s.code !== state.selectedCode;
+          const cls = 'station-pin' + (s.isMain ? ' is-main' : '') + (isSel ? ' is-selected' : '') + (isTarget ? ' station-pin-target' : '');
+          const icon = L.divIcon({
+            className: 'station-pin-wrap',
+            html: '<div class="' + cls + '" style="background-color:' + s.color + ';">#' + s.code + '</div>',
+            iconSize: [38, 38],
+            iconAnchor: [19, 19]
+          });
+          const m = L.marker([s.lat, s.lng], { icon: icon, zIndexOffset: isSel ? 850 : (s.isMain ? 500 : 200) });
+          m.bindTooltip((s.isMain ? '★ ' : '') + '#' + s.code + ' • ' + getName(s), {
+            direction: 'top',
+            offset: [0, -18],
+            className: 'station-tooltip'
+          });
+          m.on('click', () => {
+            if (s.code !== state.selectedCode) {
+              state.compareCode = state.selectedCode;
+              state.selectedCode = s.code;
+            }
+            updateStationMapUI(false);
+          });
+          m.addTo(map);
+          markers[s.code] = m;
+        });
+
+        drawMeasurementLine();
+      }
+
+      function drawMeasurementLine() {
+        if (!map) return;
+        if (measureLine) { map.removeLayer(measureLine); measureLine = null; }
+        if (measureBadge) { map.removeLayer(measureBadge); measureBadge = null; }
+
+        const fromStop = getStop(state.selectedCode);
+        const toStop = getStop(state.compareCode);
+        if (!fromStop || !toStop || fromStop.code === toStop.code) return;
+
+        measureLine = L.polyline([[fromStop.lat, fromStop.lng], [toStop.lat, toStop.lng]], {
+          color: '#38bdf8',
+          weight: 4,
+          opacity: 0.95
+        }).addTo(map);
+
+        const meters = estimateRoadMeters(fromStop.lat, fromStop.lng, toStop.lat, toStop.lng);
+        const est = getTravelEstimates(meters);
+        const midLat = (fromStop.lat + toStop.lat) / 2;
+        const midLng = (fromStop.lng + toStop.lng) / 2;
+
+        const badgeIcon = L.divIcon({
+          className: 'dist-map-badge-wrap',
+          html: '<div class="dist-map-badge"><span>#' + fromStop.code + ' ↔ #' + toStop.code + ':</span><span class="text-white">' + est.distText + '</span><span class="text-sky-300">(' + t('walkLabel') + ' ' + est.walk + ')</span></div>',
+          iconSize: [0, 0]
+        });
+        measureBadge = L.marker([midLat, midLng], { icon: badgeIcon, interactive: false, zIndexOffset: 950 }).addTo(map);
+      }
+
+      function locateUser() {
+        if (!navigator.geolocation) {
+          showToast(t('locateErrMsg'));
+          return;
+        }
+        showToast(t('locatingMsg'));
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            state.userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            if (userMarker && map) map.removeLayer(userMarker);
+            if (map) {
+              const uIcon = L.divIcon({
+                className: 'station-pin-wrap',
+                html: '<div class="user-gps-dot"></div>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+              });
+              userMarker = L.marker([state.userPos.lat, state.userPos.lng], { icon: uIcon, zIndexOffset: 1000 })
+                .bindTooltip(state.lang === 'vi' ? 'Vị trí bạn đang đứng' : 'Your current position', { direction: 'top', className: 'station-tooltip' })
+                .addTo(map);
+            }
+            document.getElementById('gpsBtnLabel').textContent = t('gpsActiveLabel');
+            showToast(t('locatedMsg'));
+            updateStationMapUI(false);
+            fitStationBounds();
+          },
+          () => {
+            showToast(t('locateErrMsg'));
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      }
+
+      // =========================================================================
+      // 6. RENDER STOP SELECTOR, DISTANCE FROM USER & POINT-TO-POINT MATRIX
+      // =========================================================================
+      function updateStationMapUI(panToSelected) {
+        const sel = getStop(state.selectedCode);
+        if (!sel) return;
+
+        if (!state.compareCode || state.compareCode === sel.code) {
+          const fallback = STOPS.find((s) => s.code !== sel.code);
+          if (fallback) state.compareCode = fallback.code;
+        }
+
+        // 1. 4 Stop Selector Cards (#09 Main First!)
+        document.getElementById('stopSelectorGrid').innerHTML = STOPS.map((s) => {
+          const active = s.code === sel.code;
+          const role = state.lang === 'vi' ? s.roleVi : s.roleEn;
+          return (
+            '<button type="button" data-select-stop="' + s.code + '" class="cursor-pointer text-left rounded-2xl p-3 border transition-all flex items-center gap-3 ' +
+              (active ? 'bg-white/15 border-amber-400 shadow-[0_0_24px_rgba(245,158,11,0.25)]' : 'spatial-card hover:border-white/25 opacity-80 hover:opacity-100') + '">' +
+              '<span class="font-mono-tech w-10 h-10 rounded-xl text-white text-xs font-extrabold flex items-center justify-center shrink-0 shadow" style="background-color:' + s.color + ';">#' + s.code + '</span>' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="text-[10px] font-extrabold ' + (s.isMain ? 'text-amber-300' : 'text-slate-300') + ' truncate">' + role + '</div>' +
+                '<div class="text-xs sm:text-[13px] font-extrabold text-white truncate mt-0.5">' + getName(s) + '</div>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-select-stop]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const code = btn.getAttribute('data-select-stop');
+            if (code !== state.selectedCode) {
+              state.compareCode = state.selectedCode;
+              state.selectedCode = code;
+            }
+            updateStationMapUI(true);
+          });
+        });
+
+        // 2. Selected Stop & Distance from User
+        const origin = state.userPos || LIENG_BONG_GATE_REF;
+        const metersFromOrigin = estimateRoadMeters(origin.lat, origin.lng, sel.lat, sel.lng);
+        const estOrigin = getTravelEstimates(metersFromOrigin);
+        const gpsStr = sel.lat + ', ' + sel.lng;
+        const dirUrl = state.userPos
+          ? 'https://www.google.com/maps/dir/?api=1&origin=' + state.userPos.lat + ',' + state.userPos.lng + '&destination=' + sel.lat + ',' + sel.lng
+          : 'https://www.google.com/maps/dir/?api=1&destination=' + sel.lat + ',' + sel.lng;
+
+        document.getElementById('selectedStopPanel').innerHTML =
+          '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="font-mono-tech px-2.5 py-1 rounded-lg text-xs font-extrabold text-white shrink-0" style="background-color:' + sel.color + ';">#' + sel.code + '</span>' +
+              '<h3 class="font-serif-luxe text-lg sm:text-xl font-bold text-white truncate">' + getName(sel) + '</h3>' +
+            '</div>' +
+            (sel.isMain ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400 text-amber-300 text-[10px] font-extrabold">★ ĐIỂM CHÍNH</span>' : '') +
+          '</div>' +
+          '<p class="text-xs text-slate-300 leading-relaxed">' + (state.lang === 'vi' ? sel.descVi : sel.descEn) + '</p>' +
+
+          '<div class="rounded-2xl p-3.5 bg-sky-500/10 border border-sky-400/30 space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">' + (state.userPos ? t('fromYouTitle') : t('fromRefTitle')) + '</span>' +
+              '<span class="font-mono-tech text-base font-extrabold text-white">' + estOrigin.distText + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-2 text-center">' +
+              '<div class="rounded-xl bg-black/35 py-2 px-1.5 border border-white/10"><div class="text-[10px] text-slate-400">' + t('walkLabel') + '</div><div class="font-mono-tech text-xs font-bold text-emerald-300 mt-0.5">' + estOrigin.walk + '</div></div>' +
+              '<div class="rounded-xl bg-black/35 py-2 px-1.5 border border-white/10"><div class="text-[10px] text-slate-400">' + t('bikeLabel') + '</div><div class="font-mono-tech text-xs font-bold text-amber-300 mt-0.5">' + estOrigin.bike + '</div></div>' +
+              '<div class="rounded-xl bg-black/35 py-2 px-1.5 border border-white/10"><div class="text-[10px] text-slate-400">' + t('carLabel') + '</div><div class="font-mono-tech text-xs font-bold text-white mt-0.5">' + estOrigin.car + '</div></div>' +
+            '</div>' +
+            (!state.userPos ? '<div class="text-[10px] text-sky-200/80 italic">' + t('tapGpsPrompt') + '</div>' : '') +
+          '</div>' +
+
+          '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-black/40 border border-white/10">' +
+            '<div class="font-mono-tech text-xs font-bold text-amber-300 truncate">GPS: ' + gpsStr + '</div>' +
+            '<button type="button" id="btnCopySelectedGps" class="cursor-pointer shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-white">' + t('copyGps') + '</button>' +
+          '</div>' +
+          '<a href="' + dirUrl + '" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-emerald-400 text-[#070e09] font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition-all">' +
+            '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>' +
+            '<span>' + t('dirToHere') + ' (#' + sel.code + ')</span>' +
+          '</a>';
+
+        document.getElementById('btnCopySelectedGps').addEventListener('click', () => copyGps(gpsStr));
+
+        // 3. Point-to-Point Matrix
+        document.getElementById('p2pHeaderTitle').textContent = state.lang === 'vi'
+          ? 'Từ Điểm #' + sel.code + ' đi sang 3 điểm còn lại:'
+          : 'From Stop #' + sel.code + ' to the other 3 stops:';
+
+        const others = STOPS.filter((s) => s.code !== sel.code);
+        document.getElementById('p2pMatrixList').innerHTML = others.map((other) => {
+          const m = estimateRoadMeters(sel.lat, sel.lng, other.lat, other.lng);
+          const est = getTravelEstimates(m);
+          const isComparing = other.code === state.compareCode;
+          return (
+            '<button type="button" data-compare-stop="' + other.code + '" class="cursor-pointer w-full text-left p-3 rounded-2xl border transition-all flex items-center justify-between gap-2 ' +
+              (isComparing ? 'bg-sky-500/15 border-sky-400 shadow-md' : 'bg-white/5 border-white/10 hover:bg-white/10') + '">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<span class="font-mono-tech w-7 h-7 rounded-lg text-white text-[11px] font-extrabold flex items-center justify-center shrink-0" style="background-color:' + other.color + ';">#' + other.code + '</span>' +
+                '<div class="min-w-0">' +
+                  '<div class="text-xs font-extrabold text-white truncate">' + (other.isMain ? '★ ' : '') + getName(other) + '</div>' +
+                  '<div class="text-[10px] text-slate-300 mt-0.5">' + t('walkLabel') + ': <strong class="text-emerald-300">' + est.walk + '</strong> • ' + t('bikeLabel') + ': <strong class="text-amber-300">' + est.bike + '</strong></div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="font-mono-tech text-xs font-extrabold text-sky-300 shrink-0">' + est.distText + '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        document.querySelectorAll('[data-compare-stop]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.compareCode = btn.getAttribute('data-compare-stop');
+            updateStationMapUI(false);
+            const a = getStop(state.selectedCode), b = getStop(state.compareCode);
+            if (map && a && b) {
+              map.fitBounds(L.latLngBounds([[a.lat, a.lng], [b.lat, b.lng]]), { padding: [70, 70], maxZoom: 18 });
+            }
+          });
+        });
+
+        renderMapMarkers();
+        if (panToSelected && map) {
+          map.panTo([sel.lat, sel.lng], { animate: true, duration: 0.5 });
+        }
+      }
+
+      // =========================================================================
+      // 7. PHOTO GALLERY & FULLSCREEN SWIPEABLE LIGHTBOX
+      // =========================================================================
+      function getFilteredPhotos() {
+        return state.photoCat === 'all' ? PHOTOS : PHOTOS.filter((p) => p.cat === state.photoCat);
+      }
+
+      function renderPhotoGallery() {
+        const cats = [
+          { key: 'all', label: t('catAll') },
+          { key: 'artisans', label: t('catArtisans') },
+          { key: 'gui', label: t('catGui') },
+          { key: 'tools', label: t('catTools') }
+        ];
+        const tabWrap = document.getElementById('photoFilterTabs');
+        tabWrap.innerHTML = cats.map((c) => {
+          const act = state.photoCat === c.key;
+          return '<button type="button" data-pcat="' + c.key + '" class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-all ' +
+            (act ? 'bg-amber-400 text-[#070e09] border-amber-400' : 'bg-white/5 text-slate-300 border-white/10 hover:text-white') + '">' + c.label + '</button>';
+        }).join('');
+
+        tabWrap.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.photoCat = b.getAttribute('data-pcat');
+            renderPhotoGallery();
+          });
+        });
+
+        const list = getFilteredPhotos();
+        const grid = document.getElementById('photoGalleryGrid');
+        grid.innerHTML = list.map((p, idx) => {
+          const cap = state.lang === 'vi' ? p.vi : p.en;
+          const spanCls = (idx === 0 && state.photoCat === 'all') ? 'col-span-2 row-span-2' : '';
+          const hCls = (idx === 0 && state.photoCat === 'all') ? 'h-64 sm:h-full min-h-[260px]' : 'h-48 sm:h-56';
+          return (
+            '<figure data-photo-idx="' + idx + '" class="' + spanCls + ' ' + hCls + ' group cursor-pointer relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-xl">' +
+              '<img src="' + p.src + '" alt="' + cap + '" loading="lazy" decoding="async" class="img-zoom w-full h-full object-cover object-[center_28%]" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>' +
+              '<span class="font-mono-tech absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/70 text-amber-300 text-[10px] font-bold border border-white/15">' + p.stop + '</span>' +
+              '<figcaption class="absolute bottom-0 inset-x-0 p-3 text-[11px] sm:text-xs font-semibold text-white leading-snug line-clamp-2">' + cap + '</figcaption>' +
+            '</figure>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-photo-idx]').forEach((card) => {
+          card.addEventListener('click', () => openLightbox(Number(card.getAttribute('data-photo-idx'))));
+        });
+      }
+
+      function openLightbox(idx) {
+        const list = getFilteredPhotos();
+        if (!list.length) return;
+        state.lightboxIdx = (idx + list.length) % list.length;
+        const item = list[state.lightboxIdx];
+        document.getElementById('lightboxImg').src = item.src;
+        document.getElementById('lightboxCaption').textContent = state.lang === 'vi' ? item.vi : item.en;
+        document.getElementById('lightboxStopTag').textContent = (state.lang === 'vi' ? 'Tọa độ ghi nhận: ' : 'Location: ') + item.stop + ' • Trạm 2 Gùi Đan Lát';
+        document.getElementById('lightboxCounter').textContent = (state.lightboxIdx + 1) + ' / ' + list.length;
+        document.getElementById('lightboxModal').classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightboxModal').classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 8. RECOMMENDED 4-STEP STATION 2 ITINERARY (#09 HIGHLIGHTED AS MAIN)
+      // =========================================================================
+      function renderItinerary() {
+        const ordered = VISIT_SEQUENCE.map(getStop);
+
+        const dest = ordered[ordered.length - 1];
+        const wps = ordered.slice(0, -1).map((s) => s.lat + ',' + s.lng).join('|');
+        document.getElementById('btnFullStationGmaps').href =
+          'https://www.google.com/maps/dir/?api=1&destination=' + dest.lat + ',' + dest.lng + '&waypoints=' + encodeURIComponent(wps) + '&travelmode=walking';
+
+        const timeline = document.getElementById('itineraryTimeline');
+        timeline.innerHTML = ordered.map((s, idx) => {
+          const next = ordered[idx + 1];
+          let connectorHtml = '';
+          if (next) {
+            const m = estimateRoadMeters(s.lat, s.lng, next.lat, next.lng);
+            const est = getTravelEstimates(m);
+            connectorHtml =
+              '<div class="ml-6 sm:ml-8 my-1.5 pl-5 border-l-2 border-dashed border-amber-400/45 py-1.5 text-[11px] font-bold text-amber-300 flex items-center gap-2">' +
+                '<span>↓ ' + (state.lang === 'vi' ? 'Di chuyển sang Chặng ' + (idx + 2) : 'Transit to Step ' + (idx + 2)) + ':</span>' +
+                '<span class="font-mono-tech text-white">' + est.distText + '</span>' +
+                '<span class="text-emerald-300">(' + t('walkLabel') + ' ' + est.walk + ' / ' + t('bikeLabel') + ' ' + est.bike + ')</span>' +
+              '</div>';
+          }
+
+          return (
+            '<div>' +
+              '<div class="spatial-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 border ' + (s.isMain ? 'border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.18)]' : 'border-white/10') + '">' +
+                '<img src="' + s.thumb + '" alt="' + getName(s) + '" loading="lazy" class="w-full sm:w-28 h-40 sm:h-24 rounded-2xl object-cover shrink-0 border border-white/15" />' +
+                '<div class="flex-1 min-w-0 space-y-1.5">' +
+                  '<div class="flex items-center gap-2 flex-wrap">' +
+                    '<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-amber-300 font-mono-tech text-[10px] font-extrabold">' + (state.lang === 'vi' ? 'CHẶNG ' : 'STEP ') + (idx + 1) + '</span>' +
+                    '<span class="font-mono-tech px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white" style="background-color:' + s.color + ';">#' + s.code + '</span>' +
+                    (s.isMain ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-[#070e09] text-[10px] font-extrabold">★ ĐIỂM CHÍNH TRẠM 2</span>' : '') +
+                    '<span class="text-[11px] font-semibold text-emerald-300">⏱ ' + (state.lang === 'vi' ? s.stayVi : s.stayEn) + '</span>' +
+                  '</div>' +
+                  '<h3 class="font-serif-luxe text-lg sm:text-xl font-bold text-white">' + getName(s) + '</h3>' +
+                  '<p class="text-xs text-slate-300 leading-relaxed">' + (state.lang === 'vi' ? s.descVi : s.descEn) + '</p>' +
+                  '<div class="font-mono-tech text-[11px] text-slate-400">GPS: ' + s.lat + ', ' + s.lng + '</div>' +
+                '</div>' +
+                '<div class="flex sm:flex-col gap-2 w-full sm:w-auto shrink-0">' +
+                  '<button type="button" data-itin-focus="' + s.code + '" class="cursor-pointer flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">' + (state.lang === 'vi' ? 'Xem trên bản đồ' : 'View on Map') + '</button>' +
+                  '<a href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-amber-400 text-[#070e09] text-xs font-extrabold text-center">' + (state.lang === 'vi' ? 'Chỉ đường' : 'Directions') + '</a>' +
+                '</div>' +
+              '</div>' +
+              connectorHtml +
+            '</div>'
+          );
+        }).join('');
+
+        timeline.querySelectorAll('[data-itin-focus]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedCode = btn.getAttribute('data-itin-focus');
+            updateStationMapUI(true);
+            document.getElementById('sec-map').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. LANGUAGE & EVENT BINDINGS
+      // =========================================================================
+      function applyLanguage() {
+        document.documentElement.lang = state.lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+        });
+        document.getElementById('btnLangVi').className = state.lang === 'vi'
+          ? 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-[#070e09]'
+          : 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-white';
+        document.getElementById('btnLangEn').className = state.lang === 'en'
+          ? 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold bg-white text-[#070e09]'
+          : 'cursor-pointer px-2 py-1 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-white';
+
+        if (state.userPos) document.getElementById('gpsBtnLabel').textContent = t('gpsActiveLabel');
+        updateStationMapUI(false);
+        renderPhotoGallery();
+        renderItinerary();
+      }
+
+      function bindEvents() {
+        document.getElementById('btnLangVi').addEventListener('click', () => { state.lang = 'vi'; applyLanguage(); });
+        document.getElementById('btnLangEn').addEventListener('click', () => { state.lang = 'en'; applyLanguage(); });
+
+        document.getElementById('btnHeaderLocate').addEventListener('click', () => {
+          document.getElementById('sec-map').scrollIntoView({ behavior: 'smooth' });
+          locateUser();
+        });
+        document.getElementById('btnMapLocate').addEventListener('click', locateUser);
+
+        document.getElementById('btnSatLayer').addEventListener('click', () => switchLayer('sat'));
+        document.getElementById('btnRoadLayer').addEventListener('click', () => switchLayer('road'));
+        document.getElementById('btnFitStation').addEventListener('click', fitStationBounds);
+
+        document.querySelectorAll('[data-focus-stop]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedCode = btn.getAttribute('data-focus-stop');
+            updateStationMapUI(true);
+            document.getElementById('sec-map').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        const video = document.getElementById('stationVideo');
+        document.getElementById('btnPlayVideo').addEventListener('click', () => {
+          if (video.paused) {
+            video.play();
+            document.getElementById('btnPlayVideoText').textContent = state.lang === 'vi' ? 'Đang phát video...' : 'Playing video...';
+          } else {
+            video.pause();
+            document.getElementById('btnPlayVideoText').textContent = t('btnPlayNow');
+          }
+        });
+
+        document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
+        document.getElementById('btnPrevPhoto').addEventListener('click', () => openLightbox(state.lightboxIdx - 1));
+        document.getElementById('btnNextPhoto').addEventListener('click', () => openLightbox(state.lightboxIdx + 1));
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (document.getElementById('lightboxModal').classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') openLightbox(state.lightboxIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(state.lightboxIdx + 1);
+        });
+
+        let touchStartX = 0;
+        const lb = document.getElementById('lightboxModal');
+        lb.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) openLightbox(dx < 0 ? state.lightboxIdx + 1 : state.lightboxIdx - 1);
+        }, { passive: true });
+
+        const params = new URLSearchParams(window.location.search);
+        const p = (params.get('point') || params.get('stop') || '').padStart(2, '0');
+        if (STOPS.some((s) => s.code === p)) {
+          state.selectedCode = p;
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        initMap();
+        applyLanguage();
+      });
+    })();
+  </script>
+</body>
+</html>

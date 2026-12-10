@@ -331,6 +331,52 @@
     .pb-dock-clearance {
       padding-bottom: calc(96px + var(--safe-bottom));
     }
+
+    /* GÙI SEASON & GÙI TOUR Luxury Enhancements */
+    .tour-stage-bg {
+      background:
+        radial-gradient(ellipse 85% 45% at 50% 0%, rgba(229, 184, 105, 0.14), transparent 70%),
+        radial-gradient(ellipse 65% 45% at 85% 100%, rgba(16, 185, 129, 0.12), transparent 70%),
+        linear-gradient(180deg, rgba(10, 29, 22, 0.92) 0%, rgba(4, 13, 10, 0.98) 100%);
+      border: 1px solid rgba(229, 184, 105, 0.28);
+      box-shadow:
+        inset 0 1px 0 0 rgba(229, 184, 105, 0.35),
+        0 28px 64px -20px rgba(0, 0, 0, 0.75);
+    }
+    .tour-peak-glow {
+      border-color: rgba(229, 184, 105, 0.7) !important;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 240, 194, 0.45),
+        0 0 0 1px rgba(229, 184, 105, 0.22),
+        0 22px 48px -16px rgba(229, 184, 105, 0.32);
+    }
+    .tour-card-base {
+      background: linear-gradient(170deg, rgba(13, 35, 27, 0.92) 0%, rgba(5, 15, 11, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+        0 18px 40px -16px rgba(0, 0, 0, 0.72);
+    }
+    @keyframes goldShimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .btn-gold-shimmer {
+      background: linear-gradient(110deg, #e5b869 0%, #fde68a 35%, #6ee7b7 65%, #e5b869 100%);
+      background-size: 220% 100%;
+      animation: goldShimmer 5.5s linear infinite;
+    }
+    .season-matrix-cell {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .season-col-active {
+      background: rgba(229, 184, 105, 0.14);
+      border-left: 1px solid rgba(229, 184, 105, 0.35);
+      border-right: 1px solid rgba(229, 184, 105, 0.35);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-gold-shimmer { animation: none !important; }
+    }
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-full overflow-hidden bg-[#040d0a] text-slate-50 select-none sm:select-auto">
@@ -381,19 +427,24 @@
 
     <!-- Center: Desktop Spatial Navigation -->
     <nav class="hidden md:flex items-center bg-black/35 p-1 rounded-2xl border border-white/10 shrink-0" aria-label="Main navigation">
-      <button type="button" data-nav="discover" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] shadow-md">
+      <button type="button" data-nav="discover" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] shadow-md">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         <span data-i18n="navDiscover">Khám phá</span>
       </button>
-      <button type="button" data-nav="map" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
+      <button id="btnNavToursDesktop" type="button" class="cursor-pointer flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all text-[#e5b869] hover:bg-[#e5b869]/15">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span data-i18n="navTours">6 Gùi Tour</span>
+        <span class="px-1.5 py-0.5 rounded-full bg-[#e5b869] text-[#040d0a] text-[9px] font-black leading-none">HOT</span>
+      </button>
+      <button type="button" data-nav="map" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
         <span data-i18n="navMap">Bản đồ GPS</span>
       </button>
-      <button type="button" data-nav="schematic" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
+      <button type="button" data-nav="schematic" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
         <span data-i18n="navSchematic">Tuyến đèo QL27C</span>
       </button>
-      <button type="button" data-nav="passport" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
+      <button type="button" data-nav="passport" class="nav-tab-desktop cursor-pointer flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all text-slate-300 hover:text-white">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg>
         <span data-i18n="navPassport">Hộ chiếu</span>
         <span id="passportBadgeDesktop" class="font-mono-tech px-1.5 py-0.5 rounded-full bg-[#e5b869]/20 text-[#e5b869] text-[10px] font-bold">0/26</span>
@@ -452,11 +503,17 @@
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="heroTelemetryCoords" class="font-mono-tech text-[10px] sm:text-[11px] tracking-tight">12.06020°N • 108.50157°E • 1.680m</span>
             </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full spatial-glass text-[11px] font-semibold text-[#e5b869]">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              <span>15°C – 22°C</span>
-              <span class="opacity-40">|</span>
-              <span data-i18n="heroClimate">Khí hậu cao nguyên sương mù</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnHeroSeasonPill" type="button" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e5b869]/20 hover:bg-[#e5b869]/30 border border-[#e5b869]/45 text-[11px] font-bold text-[#e5b869] transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span id="heroSeasonPillText">GÙI SEASON • T12</span>
+              </button>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full spatial-glass text-[11px] font-semibold text-[#e5b869]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                <span>15°C – 22°C</span>
+                <span class="opacity-40">|</span>
+                <span data-i18n="heroClimate">Khí hậu cao nguyên sương mù</span>
+              </div>
             </div>
           </div>
         </div>
@@ -479,11 +536,15 @@
 
             <!-- Primary Action Buttons -->
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <button id="btnHeroExploreMap" type="button" class="cursor-pointer flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#e5b869] via-amber-300 to-emerald-300 text-[#040d0a] font-extrabold text-xs sm:text-sm shadow-[0_10px_30px_rgba(229,184,105,0.32)] hover:brightness-105 active:scale-[0.98] transition-all min-h-[48px]">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-                <span data-i18n="heroBtnMap">Mở Bản Đồ Dẫn Đường</span>
+              <button id="btnHeroExploreTours" type="button" class="cursor-pointer flex-1 sm:flex-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#e5b869] via-amber-300 to-emerald-300 text-[#040d0a] font-extrabold text-xs sm:text-sm shadow-[0_10px_30px_rgba(229,184,105,0.32)] hover:brightness-105 active:scale-[0.98] transition-all min-h-[48px]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                <span data-i18n="heroBtnTours">Khám Phá 6 GÙI TOUR</span>
               </button>
-              <button id="btnHeroNearest" type="button" class="cursor-pointer flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl spatial-glass hover:bg-white/15 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[48px]">
+              <button id="btnHeroExploreMap" type="button" class="cursor-pointer flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl spatial-glass hover:bg-white/15 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[48px]">
+                <svg class="w-4 h-4 text-[#e5b869]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                <span data-i18n="heroBtnMap">Mở Bản Đồ GPS</span>
+              </button>
+              <button id="btnHeroNearest" type="button" class="cursor-pointer w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl spatial-glass hover:bg-white/15 text-slate-200 font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[48px]">
                 <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                 <span data-i18n="heroBtnNearest">Điểm gần tôi nhất</span>
               </button>
@@ -497,6 +558,18 @@
             <div id="heroThumbs" class="grid grid-cols-5 gap-2"></div>
           </div>
         </div>
+
+        <!-- Above-the-Fold Quick 6 GÙI TOUR Ribbon -->
+        <div class="max-w-6xl w-full mx-auto relative z-10 pt-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#e5b869]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#e5b869] animate-pulse"></span>
+              <span data-i18n="heroTourStripLabel">CHỌN NHANH 6 GÙI TOUR NỔI BẬT</span>
+            </span>
+            <button id="btnHeroViewAllTours" type="button" class="cursor-pointer text-[11px] font-bold text-emerald-300 hover:text-[#e5b869] transition-colors" data-i18n="heroTourStripAll">Xem tất cả ↓</button>
+          </div>
+          <div id="heroTourQuickStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
       </section>
 
       <!-- K'Ho Geometric Cultural Divider -->
@@ -506,6 +579,88 @@
 
       <!-- 2. EDITORIAL DISCOVER BODY -->
       <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-dock-clearance space-y-14 relative z-10">
+
+        <!-- =============================================================== -->
+        <!-- VIP FLAGSHIP STAGE: GÙI SEASON & 6 GÙI TOUR (FRONT & CENTER)    -->
+        <!-- =============================================================== -->
+        <section id="sectionGuiSeason" class="reveal tour-stage-bg rounded-[32px] p-4 sm:p-7 lg:p-8 space-y-7 relative overflow-hidden">
+          <!-- Stage Header -->
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e5b869] text-[#040d0a] text-[10px] font-black uppercase tracking-[0.16em] shadow">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span data-i18n="seasonEyebrow">GÙI SEASON & GÙI TOUR • COHO CONNECT 4.0</span>
+                </span>
+                <span id="tourActiveMonthBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[11px] font-bold text-emerald-300">Đang gợi ý theo: Tháng 12</span>
+              </div>
+              <h2 class="font-serif-luxe text-3xl sm:text-5xl font-bold text-white leading-[1.08] tracking-tight">
+                <span data-i18n="tourTitle">Sáu Hành Trình Thông Minh</span>
+                <span class="italic text-gold-gradient block sm:inline" data-i18n="tourTitleAccent"> Đại Ngàn Lạc Dương</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed" data-i18n="seasonSub">Đến đúng nơi – Đúng mùa – Chọn đúng trải nghiệm. Chọn tháng bạn dự kiến đến Lạc Dương để hệ thống làm nổi bật ngay những tour đẹp nhất mùa đó.</p>
+            </div>
+            <button id="btnToggleSeasonMatrix" type="button" class="cursor-pointer self-start lg:self-end shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#e5b869] text-[#e5b869] hover:text-[#040d0a] border border-[#e5b869]/40 text-xs font-extrabold transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="toggleMatrixLabel" data-i18n="matrixShowBtn">Xem Ma trận 12 tháng</span>
+            </button>
+          </div>
+
+          <!-- Compact Interactive Month Picker ("Bạn đến Lạc Dương tháng mấy?") -->
+          <div class="rounded-2xl bg-black/45 border border-white/10 p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-white flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#e5b869]"></span>
+                <span data-i18n="seasonTitle">Bạn Đến Lạc Dương Tháng Mấy?</span>
+              </span>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-400">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span><span data-i18n="legendBlossom">T12–T2: Mai Anh Đào</span></span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span data-i18n="legendForest">T3–T5: Bidoup</span></span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span><span data-i18n="legendPersimmon">T8–T10: Mùa Hồng</span></span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#e5b869]"></span><span data-i18n="legendCoffee">T11–T12: Arabica</span></span>
+              </div>
+            </div>
+            <div id="seasonMonthPills" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5" role="tablist" aria-label="Chọn tháng trải nghiệm"></div>
+            <div id="seasonRecommendationBox" class="pt-1"></div>
+          </div>
+
+          <!-- Collapsible 12-Month GÙI SEASON Matrix -->
+          <div id="seasonMatrixWrap" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+              <span class="font-bold text-white" data-i18n="matrixHeading">Ma trận lịch trải nghiệm 12 tháng (Dương lịch)</span>
+              <div class="flex items-center gap-3 text-[10px]">
+                <span class="inline-flex items-center gap-1 text-[#e5b869] font-bold"><span>★</span> <span data-i18n="matrixPeak">Mùa cao điểm đẹp nhất</span></span>
+                <span class="inline-flex items-center gap-1 text-emerald-300 font-semibold"><span>●</span> <span data-i18n="matrixYearRound">Quanh năm / Đặt lịch</span></span>
+              </div>
+            </div>
+            <div class="overflow-x-auto custom-scroll rounded-2xl border border-white/10 bg-black/50">
+              <table id="seasonMatrixTable" class="w-full min-w-[740px] text-left border-collapse"></table>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/20 text-slate-200">
+                <div class="font-bold text-emerald-300 mb-0.5" data-i18n="noteYearRoundTitle">Đặc sản quanh năm</div>
+                <p class="text-slate-300 leading-relaxed" data-i18n="noteYearRoundBody">Nấm hương (Trại nấm Ông Năm #15) và dâu tây công nghệ cao (Vườn dâu Chốn dâu nhỏ #23) phục vụ tham quan, thu hái quanh năm.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#e5b869]/10 border border-[#e5b869]/25 text-slate-200">
+                <div class="font-bold text-[#e5b869] mb-0.5" data-i18n="noteSeasonalTitle">Đặc sản theo mùa</div>
+                <p class="text-slate-300 leading-relaxed" data-i18n="noteSeasonalBody">Cuối T12–T2 là mùa hoa mai anh đào; T8–T10 rộ mùa hồng; T11–T12 giao thoa cuối vụ hồng và mùa thu hoạch cà phê Arabica.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-slate-200">
+                <div class="font-bold text-slate-100 mb-0.5" data-i18n="noteOpsTitle">Lưu ý vận hành</div>
+                <p class="text-slate-300 leading-relaxed" data-i18n="noteOpsBody">Các hoạt động văn hóa cùng nghệ nhân và tuyến đi bộ rừng VQG Bidoup – Núi Bà cần xác nhận lịch phục vụ & thời tiết thực tế trước khi khởi hành.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tour Quick Filter Tabs + 2-Column Wide Cinematic Showcase -->
+          <div id="sectionGuiTour" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#e5b869]" data-i18n="tourEyebrow">HỆ THỐNG 6 GÙI TOUR CHUYÊN BIỆT</div>
+              <div id="tourFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+            </div>
+            <div id="guiTourGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+          </div>
+        </section>
 
         <!-- ARCHITECTURAL TELEMETRY METRICS -->
         <section class="reveal grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -540,18 +695,6 @@
             </div>
           </div>
           <div id="discoverCatGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
-        </section>
-
-        <!-- CURATED LUXURY ITINERARIES (1-TAP APPLY) -->
-        <section id="sectionItineraries" class="reveal space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400" data-i18n="itinEyebrow">HÀNH TRÌNH ĐƯỢC TUYỂN CHỌN</div>
-              <h2 class="font-serif-luxe text-2xl sm:text-4xl font-bold text-white mt-1" data-i18n="itinTitle">Lịch Trình Mẫu Một Chạm</h2>
-            </div>
-            <p class="text-xs text-slate-400 max-w-sm" data-i18n="itinSub">Chọn lịch trình yêu thích để tự động kết nối các điểm dừng trên bản đồ và mở dẫn đường Google Maps.</p>
-          </div>
-          <div id="itineraryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
         <!-- ASYMMETRIC BENTO GALLERY OF ALL 26 LOCATIONS -->
@@ -796,10 +939,15 @@
   </main>
 
   <!-- ==================== FLOATING SPATIAL PILL DOCK (MOBILE) ==================== -->
-  <nav class="md:hidden fixed left-1/2 -translate-x-1/2 mobile-dock-pos z-[650] w-[calc(100%-24px)] max-w-[400px] spatial-glass rounded-full p-1.5 flex items-center justify-between" aria-label="Mobile navigation">
+  <nav class="md:hidden fixed left-1/2 -translate-x-1/2 mobile-dock-pos z-[650] w-[calc(100%-20px)] max-w-[430px] spatial-glass rounded-full p-1.5 flex items-center justify-between" aria-label="Mobile navigation">
     <button type="button" data-nav="discover" class="nav-tab-mobile cursor-pointer flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all bg-gradient-to-r from-[#e5b869] to-emerald-400 text-[#040d0a] font-extrabold">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
       <span class="text-[10px] leading-none mt-0.5" data-i18n="navDiscoverShort">Khám phá</span>
+    </button>
+    <button id="btnNavToursMobile" type="button" class="cursor-pointer relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-[#e5b869] font-extrabold">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span class="text-[10px] leading-none mt-0.5" data-i18n="navToursShort">6 Tour</span>
+      <span class="absolute top-0.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#e5b869] animate-pulse"></span>
     </button>
     <button type="button" data-nav="map" class="nav-tab-mobile cursor-pointer flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
@@ -812,7 +960,7 @@
     <button type="button" data-nav="passport" class="nav-tab-mobile cursor-pointer relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/></svg>
       <span class="text-[10px] leading-none mt-0.5" data-i18n="navPassportShort">Hộ chiếu</span>
-      <span id="passportBadgeMobile" class="font-mono-tech absolute top-0.5 right-3 px-1 rounded-full bg-[#e5b869] text-[#040d0a] text-[9px] font-extrabold">0</span>
+      <span id="passportBadgeMobile" class="font-mono-tech absolute top-0.5 right-2 px-1 rounded-full bg-[#e5b869] text-[#040d0a] text-[9px] font-extrabold">0</span>
     </button>
   </nav>
 
@@ -867,6 +1015,16 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div id="modalBody" class="overflow-y-auto custom-scroll" style="padding-bottom: calc(1rem + var(--safe-bottom));"></div>
+    </div>
+  </div>
+
+  <!-- ==================== GÙI TOUR DETAIL MODAL ==================== -->
+  <div id="tourModalOverlay" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-[1120] flex items-end md:items-center justify-center md:p-4">
+    <div id="tourModalSheet" class="bg-[#06140f] rounded-t-3xl md:rounded-3xl max-w-2xl w-full max-h-[92dvh] shadow-2xl border border-[#e5b869]/30 overflow-hidden flex flex-col relative">
+      <button id="btnCloseTourModal" type="button" aria-label="Close tour details" class="cursor-pointer absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-full spatial-glass flex items-center justify-center text-white hover:bg-white/20">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div id="tourModalBody" class="overflow-y-auto custom-scroll" style="padding-bottom: calc(1.25rem + var(--safe-bottom));"></div>
     </div>
   </div>
 
@@ -963,42 +1121,356 @@
       // 5 Interactive Hero Story Reels
       const HERO_STORIES = ['02', '06', '07', '08', '26'];
 
-      const ITINERARIES = [
+      // =========================================================================
+      // 2B. GÙI SEASON (12-MONTH MATRIX) & 6 GÙI TOUR (COHO CONNECT 4.0)
+      // =========================================================================
+      const SEASON_MATRIX = [
         {
-          id: 'cloud-coffee', accent: '#eb7340',
-          img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=950&q=78',
-          titleVi: 'Bình Minh Săn Mây & Cà Phê OCOP', titleEn: 'Sunrise Cloud Hunting & OCOP Coffee',
-          durVi: 'Nửa ngày • Khởi hành sớm', durEn: 'Half Day • Dawn Departure',
-          descVi: 'Đón biển mây bồng bềnh trên đỉnh đồi Đạ Sar, thưởng thức hai dòng cà phê OCOP 3 sao bản địa và ghé xưởng rang vùng cao.',
-          descEn: 'Witness sea of clouds in Da Sar, savor two OCOP 3-star specialty coffees, and tour a mountain roastery.',
-          stops: ['02', '01', '24', '14']
+          id: 'blossom', tourId: 'tour-03',
+          vi: 'Hoa Mai Anh Đào (Tour 03)', en: 'Cherry Blossoms (Tour 03)',
+          peak: [1, 2, 12], active: []
         },
         {
-          id: 'wonder-heritage', accent: '#10b981',
-          img: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=950&q=78',
-          titleVi: 'Chinh Phục Rừng Già & Cây Di Sản Nghìn Năm', titleEn: 'Primeval Forest & Millennium Heritage Trees',
-          durVi: '1 ngày trọn vẹn • Sinh thái', durEn: 'Full Day • Eco Expedition',
-          descVi: 'Đi xuyên Khu dự trữ sinh quyển thế giới Bidoup – Núi Bà, thác Thiên Thai và chiêm ngưỡng cây cổ thụ 800 – 1.300 năm tuổi.',
-          descEn: 'Journey into Bidoup – Nui Ba Biosphere Reserve, Thien Thai Falls, and 800 to 1,300-year-old ancient trees.',
-          stops: ['08', '06', '07', '25', '26']
+          id: 'persimmon', tourId: 'tour-02',
+          vi: 'Mùa Hồng Lạc Dương (Tour 02)', en: 'Lac Duong Persimmon Season (Tour 02)',
+          peak: [8, 9, 10], active: [11, 12]
         },
         {
-          id: 'kho-culture', accent: '#e5b869',
+          id: 'arabica', tourId: 'tour-02',
+          vi: 'Mùa Cà Phê Arabica (Tour 02)', en: 'Arabica Coffee Harvest (Tour 02)',
+          peak: [11, 12], active: []
+        },
+        {
+          id: 'farm', tourId: 'tour-02',
+          vi: 'Nấm Hương & Dâu Tây (Tour 02)', en: 'Shiitake & Strawberries (Tour 02)',
+          peak: [], active: [1,2,3,4,5,6,7,8,9,10,11,12]
+        },
+        {
+          id: 'culture', tourId: 'tour-01',
+          vi: 'Văn Hóa Cơ Ho & Làng Nghề (Tour 01)', en: 'K\'Ho Culture & Craft Villages (Tour 01)',
+          peak: [], active: [1,2,3,4,5,6,7,8,9,10,11,12]
+        },
+        {
+          id: 'forest', tourId: 'tour-04',
+          vi: 'Rừng Bidoup & ZooDoo (Tour 04, 05)', en: 'Bidoup Forest & ZooDoo (Tour 04, 05)',
+          peak: [3, 4, 5], active: [1,2,6,7,8,9,10,11,12]
+        }
+      ];
+
+      function getSeasonFrame(month) {
+        if (month === 1 || month === 2) {
+          return {
+            key: 'jan-feb',
+            badgeColor: '#f43f5e',
+            rangeVi: 'Tháng 1 – Tháng 2 • Mùa Hoa Mai Anh Đào',
+            rangeEn: 'Jan – Feb • Cherry Blossom Season',
+            headlineVi: 'Rực rỡ sắc hồng mai anh đào & săn mây bình minh',
+            headlineEn: 'Peak cherry blossoms & sunrise cloud hunting',
+            itemsVi: [
+              { tourId: 'tour-03', tag: 'Mùa hoa chính', text: 'Ngắm hoa mai anh đào rộ & săn mây (GÙI TOUR 03)' },
+              { tourId: 'tour-02', tag: 'Quanh năm', text: 'Hái dâu tây & trải nghiệm trại nấm hương (GÙI TOUR 02)' },
+              { tourId: 'tour-01', tag: 'Đặt lịch', text: 'Khám phá văn hóa Cơ Ho (GÙI TOUR 01) & Tham quan ZooDoo (GÙI TOUR 05)' }
+            ],
+            itemsEn: [
+              { tourId: 'tour-03', tag: 'Peak Blossom', text: 'Cherry blossom avenues & sunrise clouds (GUI TOUR 03)' },
+              { tourId: 'tour-02', tag: 'Year-round', text: 'Fresh strawberry picking & shiitake farm (GUI TOUR 02)' },
+              { tourId: 'tour-01', tag: 'By booking', text: 'Indigenous K\'Ho crafts (GUI TOUR 01) & ZooDoo (GUI TOUR 05)' }
+            ]
+          };
+        }
+        if (month >= 3 && month <= 7) {
+          return {
+            key: 'mar-jul',
+            badgeColor: '#10b981',
+            rangeVi: 'Tháng 3 – Tháng 7 • Mùa Rừng Xanh & Nông Trại',
+            rangeEn: 'Mar – Jul • Primeval Forest & Eco-Farms',
+            headlineVi: 'Mùa khô lý tưởng trekking rừng già Bidoup & trải nghiệm nông sản sạch',
+            headlineEn: 'Ideal dry season for Bidoup trekking & year-round organic farms',
+            itemsVi: [
+              { tourId: 'tour-02', tag: 'Quanh năm', text: 'Trải nghiệm trại nấm hương & hái dâu tây tại vườn (GÙI TOUR 02)' },
+              { tourId: 'tour-04', tag: month <= 5 ? 'Đẹp nhất T3–T5' : 'Tùy thời tiết', text: 'Trekking rừng nguyên sinh Bidoup & Thác Thiên Thai (GÙI TOUR 04)' },
+              { tourId: 'tour-01', tag: 'Đặt lịch', text: 'Khám phá văn hóa Cơ Ho (GÙI TOUR 01) & Tham quan ZooDoo (GÙI TOUR 05)' }
+            ],
+            itemsEn: [
+              { tourId: 'tour-02', tag: 'Year-round', text: 'Shiitake mushroom farm & strawberry picking (GUI TOUR 02)' },
+              { tourId: 'tour-04', tag: month <= 5 ? 'Best Mar–May' : 'Weather-based', text: 'Bidoup primeval forest & Thien Thai Waterfall trekking (GUI TOUR 04)' },
+              { tourId: 'tour-01', tag: 'By booking', text: 'Indigenous K\'Ho crafts (GUI TOUR 01) & ZooDoo (GUI TOUR 05)' }
+            ]
+          };
+        }
+        if (month >= 8 && month <= 10) {
+          return {
+            key: 'aug-oct',
+            badgeColor: '#f59e0b',
+            rangeVi: 'Tháng 8 – Tháng 10 • Mùa Thu Cao Nguyên & Mùa Hồng',
+            rangeEn: 'Aug – Oct • Highland Autumn & Persimmon Season',
+            headlineVi: 'Rộ mùa hồng Lạc Dương, làm hồng treo gió truyền thống',
+            headlineEn: 'Peak persimmon orchards & traditional wind-dried persimmons',
+            itemsVi: [
+              { tourId: 'tour-02', tag: 'Mùa hồng rộ', text: 'Hái hồng, làm hồng treo gió, kết hợp nấm hương & dâu tây (GÙI TOUR 02)' },
+              { tourId: 'tour-01', tag: 'Quanh năm', text: 'Khám phá văn hóa Cơ Ho (GÙI TOUR 01) & Tham quan ZooDoo (GÙI TOUR 05)' },
+              { tourId: 'tour-06', tag: '2N1Đ Thông minh', text: 'Hành trình tổng hợp 2N1Đ theo mùa hồng (GÙI TOUR 06)' }
+            ],
+            itemsEn: [
+              { tourId: 'tour-02', tag: 'Peak Persimmon', text: 'Persimmon picking, wind-drying, plus shiitake & berries (GUI TOUR 02)' },
+              { tourId: 'tour-01', tag: 'Year-round', text: 'Indigenous K\'Ho crafts (GUI TOUR 01) & ZooDoo (GUI TOUR 05)' },
+              { tourId: 'tour-06', tag: 'Smart 2D1N', text: 'All-in-one 2D1N Persimmon Season Expedition (GUI TOUR 06)' }
+            ]
+          };
+        }
+        return {
+          key: 'nov-dec',
+          badgeColor: '#e5b869',
+          rangeVi: 'Tháng 11 – Tháng 12 • Hai Mùa Quả Chín & Giao Mùa Hoa',
+          rangeEn: 'Nov – Dec • Twin Harvests & Early Blossoms',
+          headlineVi: 'Thu hoạch cà phê Arabica chín đỏ, hồng cuối vụ & mai anh đào chớm nở',
+          headlineEn: 'Red Arabica coffee harvest, late persimmons & early cherry blossoms',
+          itemsVi: [
+            { tourId: 'tour-02', tag: 'Hai mùa quả chín', text: 'Thu hoạch cà phê Arabica & hồng cuối vụ, kết hợp nấm & dâu tây (GÙI TOUR 02)' },
+            { tourId: 'tour-03', tag: 'Cuối Tháng 12', text: 'Cuối Tháng 12: Mai anh đào chớm nở tại Đạ Chais – Long Lanh (GÙI TOUR 03)' },
+            { tourId: 'tour-06', tag: '2N1Đ Cuối năm', text: 'Hành trình tổng hợp 2N1Đ mùa thu hoạch cuối năm (GÙI TOUR 06)' }
+          ],
+          itemsEn: [
+            { tourId: 'tour-02', tag: 'Twin Harvests', text: 'Arabica coffee & late persimmon harvest with farms (GUI TOUR 02)' },
+            { tourId: 'tour-03', tag: 'Late Dec', text: 'Late Dec: Early cherry blossoms in Da Chais – Long Lanh (GUI TOUR 03)' },
+            { tourId: 'tour-06', tag: 'Smart 2D1N', text: 'All-in-one 2D1N Year-End Harvest Expedition (GUI TOUR 06)' }
+          ]
+        };
+      }
+
+      const GUI_TOURS = [
+        {
+          id: 'tour-01', code: 'TOUR 01', accent: '#e5b869',
           img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=950&q=78',
-          titleVi: 'Di Sản Văn Hóa K\'Ho & Làng Nghề Liêng Bông', titleEn: 'Indigenous K\'Ho Craft & Cultural Trail',
-          durVi: '3 – 4 giờ • Trải nghiệm bản địa', durEn: '3 – 4 Hours • Cultural Immersion',
-          descVi: 'Trò chuyện cùng nghệ nhân đan gùi, dệt thổ cẩm khung cửi gỗ, dạo đồi Arabica 2 ha và thăm làng văn hóa Đưng K Si.',
-          descEn: 'Meet K\'Ho basket & handloom brocade artisans, walk a 2-ha Arabica estate, and visit Dung K Si village.',
-          stops: ['03', '09', '10', '21', '13']
+          titleVi: 'Chạm vào bản sắc', titleEn: 'Touch the Indigenous Identity',
+          timingVi: 'Quanh năm (Đặt lịch trước với nghệ nhân)', timingEn: 'Year-round (Advance artisan booking)',
+          durationVi: 'Nửa ngày – 1 ngày', durationEn: 'Half – Full Day',
+          peakMonths: [], yearRound: true,
+          summaryVi: 'Trải nghiệm dệt thổ cẩm khung cửi gỗ, đan gùi truyền thống, nghe cồng chiêng, khèn bầu và tìm hiểu văn hóa mẫu hệ Cơ Ho.',
+          summaryEn: 'Experience handloom brocade weaving, traditional Gui basketry, gong & gourd-pipe music, and K\'Ho matrilineal heritage.',
+          highlightsVi: [
+            'Gặp gỡ nghệ nhân dệt thổ cẩm (#10) & nghệ nhân đan gùi (#09) tại thôn Liêng Bông.',
+            'Khám phá không gian văn hóa cộng đồng Làng Đưng K Si (#13) với cồng chiêng và khèn bầu.',
+            'Nghỉ chân, thưởng thức ẩm thực bản địa và nghe chuyện văn hóa mẫu hệ tại Homestay Đạ Blah (#03).'
+          ],
+          highlightsEn: [
+            'Meet K\'Ho handloom brocade (#10) and bamboo basketry (#09) artisans in Lieng Bong.',
+            'Explore Dung K Si Ethnic Cultural Village (#13) with gong performances and traditional music.',
+            'Experience K\'Ho hospitality and matrilineal heritage at Da Blah Community Homestay (#03).'
+          ],
+          opsNoteVi: 'Cần xác nhận lịch phục vụ với nghệ nhân trước khi khởi hành để chuẩn bị khung cửi & nguyên liệu trải nghiệm.',
+          opsNoteEn: 'Please confirm artisan availability in advance to prepare handlooms and weaving materials.',
+          stops: ['10', '09', '13', '03']
         },
         {
-          id: 'family-food', accent: '#38bdf8',
-          img: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=950&q=78',
-          titleVi: 'Ẩm Thực Cá Tầm Suối Lạnh & Nông Trại Xanh', titleEn: 'Cold-Water Sturgeon & Eco-Farm Retreat',
-          durVi: '1 ngày thư giãn • Gia đình', durEn: 'Full Day • Family & Leisure',
-          descVi: 'Hái dâu tây tại vườn, ghé trại nấm sạch, dạo vườn thú ZooDoo giữa rừng thông và thưởng thức cá tầm tươi sống.',
-          descEn: 'Pick fresh strawberries, visit organic mushroom farms, explore ZooDoo pine zoo, and dine on cold-water sturgeon.',
-          stops: ['15', '11', '22', '18', '23', '20']
+          id: 'tour-02', code: 'TOUR 02', accent: '#f59e0b', adaptive: true,
+          img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Theo dấu mùa thu hoạch', titleEn: 'Follow the Harvest Seasons',
+          timingVi: 'Quanh năm (Nấm & Dâu tây) • T8–T12 (Hồng & Cà phê)', timingEn: 'Year-round (Farms) • Aug–Dec (Persimmon & Coffee)',
+          durationVi: '1 ngày • 3 phiên bản mùa vụ', durationEn: 'Full Day • 3 Seasonal Editions',
+          peakMonths: [8, 9, 10, 11, 12], yearRound: true,
+          summaryVi: 'Tự động biến đổi theo 3 giai đoạn mùa vụ thực tế: Nấm hương & dâu tây quanh năm, rộ mùa hồng T8–T10, và hai mùa quả chín T11–T12.',
+          summaryEn: 'Automatically adapts across 3 harvest editions: year-round mushrooms & strawberries, Aug–Oct persimmons, and Nov–Dec Arabica coffee.',
+          opsNoteVi: 'Nấm hương (#15) và dâu tây công nghệ cao (#23) mở cửa thu hái quanh năm; mùa hồng & cà phê chín phụ thuộc thời tiết thực tế.',
+          opsNoteEn: 'Shiitake farm (#15) and strawberry farm (#23) operate year-round; persimmon & coffee harvests depend on seasonal weather.',
+          phases: [
+            {
+              id: 't1-t7', months: [1, 2, 3, 4, 5, 6, 7],
+              labelVi: 'T1 – T7', labelEn: 'Jan – Jul',
+              themeVi: 'Khám phá nghề trồng nấm & dâu tây quanh năm',
+              themeEn: 'Year-Round Mushroom & Strawberry Discovery',
+              stops: ['15', '23', '22', '24'],
+              bulletsVi: [
+                'Tham quan Trại nấm hương Ông Năm (#15): tìm hiểu quy trình cấy phôi, chăm sóc và thu hái nấm hương.',
+                'Trải nghiệm hái dâu tây tươi tại Vườn dâu Chốn dâu nhỏ (#23) và tham quan Dalat Newfarm – Đông trùng hạ thảo (#22).',
+                'Thưởng thức cà phê Arabica rang xay OCOP 3 sao tại Bon Ram R’hang Ja Coffee (#24).'
+              ],
+              bulletsEn: [
+                'Tour Ong Nam Shiitake Farm (#15): learn inoculation, cultivation, and harvest fresh shiitake.',
+                'Pick fresh strawberries at Chon Dau Nho (#23) and visit Dalat Newfarm Cordyceps (#22).',
+                'Savor OCOP 3-star roasted Arabica at Bon Ram R\'hang Ja Coffee (#24).'
+              ]
+            },
+            {
+              id: 't8-t10', months: [8, 9, 10],
+              labelVi: 'T8 – T10', labelEn: 'Aug – Oct',
+              themeVi: 'Hẹn nhau mùa hồng (Kết hợp nấm & dâu tây)',
+              themeEn: 'Persimmon Harvest Edition (With Farms)',
+              stops: ['04', '15', '23', '24'],
+              bulletsVi: [
+                'Dạo vườn hồng sai trĩu quả tại Homestay Vườn Hồng 3 (#04) và khu vực Đạ Nhim.',
+                'Trải nghiệm hái hồng, tìm hiểu kỹ thuật ủ hồng giòn và chế biến hồng treo gió truyền thống.',
+                'Kết hợp tham quan Trại nấm hương Ông Năm (#15), Vườn dâu Chốn dâu nhỏ (#23) & thưởng thức cà phê (#24).'
+              ],
+              bulletsEn: [
+                'Stroll persimmon orchards at Vuon Hong Homestay (#04) and Da Nhim valley.',
+                'Pick ripe persimmons and learn crisp-curing & traditional wind-drying crafts.',
+                'Combine with Ong Nam Shiitake Farm (#15), Chon Dau Nho Strawberries (#23) & K\'Ho coffee (#24).'
+              ]
+            },
+            {
+              id: 't11-t12', months: [11, 12],
+              labelVi: 'T11 – T12', labelEn: 'Nov – Dec',
+              themeVi: 'Hai mùa quả chín (Hồng cuối vụ & Cà phê Arabica)',
+              themeEn: 'Twin Harvests (Late Persimmon & Arabica Coffee)',
+              stops: ['21', '14', '24', '04', '15', '23'],
+              bulletsVi: [
+                'Thu hoạch cà phê Arabica chín đỏ tại Vườn cà phê Arabica 2 ha (#21) và xưởng Chappi Mountains Coffee Factory (#14).',
+                'Tìm hiểu chuỗi chế biến từ nông trại đến tách cà phê tại Bon Ram R’hang Ja Coffee (#24).',
+                'Kết hợp trải nghiệm hồng cuối vụ (#04), nấm hương (#15) và dâu tây (#23).'
+              ],
+              bulletsEn: [
+                'Harvest ripe red Arabica cherries at the 2-ha plantation (#21) and tour Chappi Mountains Roastery (#14).',
+                'Explore farm-to-cup processing at Bon Ram R\'hang Ja Coffee (#24).',
+                'Combine late-season persimmons (#04), shiitake (#15), and strawberries (#23).'
+              ]
+            }
+          ],
+          stops: ['24', '21', '04', '15', '23', '22']
+        },
+        {
+          id: 'tour-03', code: 'TOUR 03', accent: '#f43f5e',
+          img: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Hẹn nhau giữa mùa hoa', titleEn: 'Meet Amidst Blossom Season',
+          timingVi: 'Cuối Tháng 12 – Tháng 2 (Cập nhật thực tế trên GÙI MAP)', timingEn: 'Late Dec – Feb (Live bloom updates on GUI MAP)',
+          durationVi: 'Nửa ngày – 1 ngày • Săn mây sớm', durationEn: 'Half – Full Day • Dawn Start',
+          peakMonths: [12, 1, 2], yearRound: false,
+          summaryVi: 'Săn biển mây sáng sớm trên đỉnh đồi Đạ Sar, thưởng thức cà phê OCOP 3 sao và check-in cung đường hoa mai anh đào rực rỡ.',
+          summaryEn: 'Chase sunrise clouds over Da Sar hilltop, sip OCOP 3-star farm coffee, and stroll vibrant cherry blossom avenues.',
+          highlightsVi: [
+            'Đón bình minh săn mây tại Mây Trên Đỉnh Đồi (#02) và thưởng thức cà phê đặc sản Yu M\'nang Coffee (#01).',
+            'Check-in Đường hoa anh đào Lạc Dương (#08) và Đồi mai anh đào Đạ Chais – Long Lanh (#12).',
+            'Kết hợp nghỉ dưỡng, thưởng trà cao nguyên tại Homestay Đạ Blah (#03).'
+          ],
+          highlightsEn: [
+            'Catch sunrise clouds at May Tren Dinh Doi (#02) and savor OCOP coffee at Yu M\'nang (#01).',
+            'Photograph Lac Duong Cherry Blossom Road (#08) and Long Lanh Blossom Hill (#12).',
+            'Unwind amidst misty hills at Da Blah Community Homestay (#03).'
+          ],
+          opsNoteVi: 'Độ nở hoa mai anh đào thay đổi theo nền nhiệt cuối năm; kiểm tra cập nhật thực tế trên GÙI MAP trước khi khởi hành.',
+          opsNoteEn: 'Blossom bloom timing varies with winter temperatures; check live status before departing.',
+          stops: ['02', '01', '03', '08', '12']
+        },
+        {
+          id: 'tour-04', code: 'TOUR 04', accent: '#10b981',
+          img: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Đại ngàn vẫy gọi', titleEn: 'The Primeval Forest Calls',
+          timingVi: 'Quanh năm (Đẹp nhất T3–T5 • Tùy thời tiết)', timingEn: 'Year-round (Best Mar–May • Weather permitting)',
+          durationVi: '1 ngày trọn vẹn • Trekking sinh thái', durationEn: 'Full Day • Eco Trekking',
+          peakMonths: [3, 4, 5], yearRound: true,
+          summaryVi: 'Trekking sinh thái rừng nguyên sinh VQG Bidoup – Núi Bà, chinh phục Thác Thiên Thai, chiêm ngưỡng cây di sản nghìn năm & nhận huy hiệu Người bảo vệ rừng.',
+          summaryEn: 'Eco-trek through Bidoup – Nui Ba Biosphere Reserve, Thien Thai Falls, and millennium-old heritage trees to earn the Forest Guardian badge.',
+          highlightsVi: [
+            'Khám phá Khu dự trữ sinh quyển thế giới VQG Bidoup – Núi Bà (#06) và Thác Thiên Thai (#07).',
+            'Chiêm ngưỡng Cây thông hai lá dẹt di sản 800 năm (#25) và Cây pơ mu cổ thụ 1.300 năm (#26).',
+            'Tham gia cam kết du lịch xanh không rác nhựa & nhận huy hiệu Người bảo vệ rừng.'
+          ],
+          highlightsEn: [
+            'Explore UNESCO Bidoup – Nui Ba National Park (#06) and pristine Thien Thai Waterfall (#07).',
+            'Marvel at the 800-year Flat-Needle Pine (#25) and 1,300-year Ancient Po Mu Tree (#26).',
+            'Join the zero-plastic forest pledge and earn the Forest Guardian badge.'
+          ],
+          opsNoteVi: 'Tuyến đi bộ rừng VQG Bidoup – Núi Bà cần xác nhận điều kiện thời tiết & đăng ký hướng dẫn viên kiểm lâm trước khi đi.',
+          opsNoteEn: 'Forest trails require weather confirmation and ranger/guide registration prior to departure.',
+          stops: ['06', '07', '25', '26']
+        },
+        {
+          id: 'tour-05', code: 'TOUR 05', accent: '#38bdf8',
+          img: 'https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Kết bạn cùng muông loài', titleEn: 'Befriend the Highland Wildlife',
+          timingVi: 'Quanh năm (Theo lịch mở cửa cơ sở)', timingEn: 'Year-round (Per venue opening hours)',
+          durationVi: 'Nửa ngày • Gia đình & Trẻ nhỏ', durationEn: 'Half Day • Family Friendly',
+          peakMonths: [3, 4, 5], yearRound: true,
+          summaryVi: 'Quan sát, tương tác thân thiện và nhận diện Alpaca, Kangaroo, Cừu bông, Hươu sao tại ZooDoo kết hợp ẩm thực cá tầm & hái dâu tây.',
+          summaryEn: 'Meet and interact with Alpacas, Kangaroos, Fluffy Sheep, and Sika Deer at ZooDoo pine zoo, paired with sturgeon dining & strawberry picking.',
+          highlightsVi: [
+            'Tương tác gần gũi với Alpaca, Kangaroo, Cừu bông và Hươu sao giữa rừng thông tại Vườn thú ZooDoo (#11).',
+            'Thưởng thức đặc sản cá tầm suối lạnh, gà đồi cơm lam tại Quán Ánh Dương CS2 (#18).',
+            'Hái dâu tây tươi ngay sát cạnh tại Vườn dâu Chốn dâu nhỏ (#23).'
+          ],
+          highlightsEn: [
+            'Interact closely with Alpacas, Kangaroos, Sheep, and Deer under the pines at ZooDoo (#11).',
+            'Dine on fresh cold-water sturgeon and bamboo rice at Anh Duong CS2 (#18).',
+            'Pick fresh strawberries right next door at Chon Dau Nho Farm (#23).'
+          ],
+          opsNoteVi: 'Nên đặt khung giờ tham quan ZooDoo trước vào dịp cuối tuần và lễ Tết để đảm bảo suất tương tác cùng thú.',
+          opsNoteEn: 'Book ZooDoo time slots ahead on weekends and holidays to guarantee animal interaction sessions.',
+          stops: ['11', '18', '23']
+        },
+        {
+          id: 'tour-06', code: 'TOUR 06', accent: '#a855f7', adaptive: true,
+          img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=950&q=78',
+          titleVi: 'Gùi cả đại ngàn (2N1Đ)', titleEn: 'Carry the Entire Highlands (2D1N)',
+          timingVi: 'Quanh năm (Tự động điều chỉnh theo mùa)', timingEn: 'Year-round (Auto-adapts to your travel month)',
+          durationVi: '2 Ngày 1 Đêm • Ghép thông minh', durationEn: '2 Days 1 Night • Smart Modular',
+          peakMonths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], yearRound: true,
+          summaryVi: 'Hành trình ghép thông minh 2N1Đ kết hợp lõi Văn hóa (Tour 01) + Rừng đại ngàn (Tour 04) + Mô-đun mùa vụ thực tế của tháng bạn đi.',
+          summaryEn: 'Smart 2D1N flagship itinerary combining Cultural Core (Tour 01) + Primeval Forest (Tour 04) + live seasonal module for your travel month.',
+          opsNoteVi: 'Lịch trình tự động thay đổi mô-đun ngày 2 theo tháng bạn chọn ở GÙI SEASON phía trên. Có thể tùy biến lưu trú tại Đạ Blah (#03) hoặc Vườn Hồng (#04).',
+          opsNoteEn: 'Day 2 module automatically adapts to the month selected in GUI SEASON above. Stay options include Da Blah (#03) or Vuon Hong (#04).',
+          phases: [
+            {
+              id: 'm-flower', months: [1, 2],
+              labelVi: 'T12 – T2: Hoa', labelEn: 'Dec – Feb: Blossoms',
+              themeVi: 'Lõi Văn hóa + Rừng Bidoup + Mô-đun Mùa Hoa Mai Anh Đào',
+              themeEn: 'Culture Core + Bidoup Forest + Cherry Blossom Module',
+              stops: ['03', '09', '10', '06', '08', '12'],
+              bulletsVi: [
+                'Ngày 1: Trải nghiệm nghệ nhân đan gùi (#09), dệt thổ cẩm (#10), lưu trú & giao lưu cồng chiêng tại Homestay Đạ Blah (#03).',
+                'Ngày 2: Trekking nhẹ VQG Bidoup (#06), kết hợp check-in Đường hoa anh đào (#08) và Đồi mai anh đào Long Lanh (#12).'
+              ],
+              bulletsEn: [
+                'Day 1: K\'Ho basketry (#09), brocade weaving (#10), overnight & gong culture at Da Blah Homestay (#03).',
+                'Day 2: Bidoup forest trail (#06) plus Cherry Blossom Road (#08) and Long Lanh Blossom Hill (#12).'
+              ]
+            },
+            {
+              id: 'm-farm', months: [3, 4, 5, 6, 7],
+              labelVi: 'T3 – T7: Nấm & Dâu', labelEn: 'Mar – Jul: Farms',
+              themeVi: 'Lõi Văn hóa + Rừng Bidoup + Mô-đun Nấm Hương & Dâu Tây',
+              themeEn: 'Culture Core + Bidoup Forest + Mushroom & Berry Module',
+              stops: ['03', '09', '10', '06', '07', '15', '23'],
+              bulletsVi: [
+                'Ngày 1: Trải nghiệm làng nghề Liêng Bông (#09, #10), hái nấm hương Ông Năm (#15) & nghỉ đêm Homestay Đạ Blah (#03).',
+                'Ngày 2: Trekking VQG Bidoup (#06) – Thác Thiên Thai (#07) và hái dâu tây tươi tại Vườn dâu Chốn dâu nhỏ (#23).'
+              ],
+              bulletsEn: [
+                'Day 1: Lieng Bong crafts (#09, #10), Ong Nam Shiitake Farm (#15) & overnight at Da Blah Homestay (#03).',
+                'Day 2: Bidoup National Park (#06) – Thien Thai Waterfall (#07) & fresh strawberry picking (#23).'
+              ]
+            },
+            {
+              id: 'm-persimmon', months: [8, 9, 10],
+              labelVi: 'T8 – T10: Mùa Hồng', labelEn: 'Aug – Oct: Persimmons',
+              themeVi: 'Lõi Văn hóa + Rừng Bidoup + Mô-đun Mùa Hồng Lạc Dương',
+              themeEn: 'Culture Core + Bidoup Forest + Persimmon Harvest Module',
+              stops: ['03', '09', '10', '06', '04', '15', '23'],
+              bulletsVi: [
+                'Ngày 1: Làng nghề Cơ Ho (#09, #10), hái hồng & học làm hồng treo gió tại Homestay Vườn Hồng (#04), nghỉ đêm bản địa (#03).',
+                'Ngày 2: Sinh thái rừng VQG Bidoup (#06), kết hợp Trại nấm Ông Năm (#15) và Vườn dâu Chốn dâu nhỏ (#23).'
+              ],
+              bulletsEn: [
+                'Day 1: K\'Ho crafts (#09, #10), persimmon picking & wind-drying at Vuon Hong (#04), overnight at Da Blah (#03).',
+                'Day 2: Bidoup eco-forest (#06) combined with Ong Nam Shiitake Farm (#15) & Chon Dau Nho Strawberries (#23).'
+              ]
+            },
+            {
+              id: 'm-coffee', months: [11, 12],
+              labelVi: 'T11 – T12: Cà phê & Hồng', labelEn: 'Nov – Dec: Coffee & Persimmon',
+              themeVi: 'Lõi Văn hóa + Rừng Bidoup + Mô-đun Cà Phê Arabica & Hồng Cuối Vụ',
+              themeEn: 'Culture Core + Bidoup Forest + Arabica Coffee & Late Persimmon Module',
+              stops: ['03', '09', '10', '06', '21', '14', '24', '04'],
+              bulletsVi: [
+                'Ngày 1: Làng nghề Cơ Ho (#09, #10), thu hoạch cà phê Arabica 2 ha (#21), thưởng thức cà phê OCOP (#24) & nghỉ đêm (#03).',
+                'Ngày 2: Rừng nguyên sinh Bidoup (#06), thăm xưởng rang Chappi Mountains (#14) và trải nghiệm hồng cuối vụ (#04).'
+              ],
+              bulletsEn: [
+                'Day 1: K\'Ho crafts (#09, #10), 2-ha Arabica harvest (#21), OCOP coffee tasting (#24) & overnight (#03).',
+                'Day 2: Bidoup forest (#06), Chappi Mountains Coffee Factory (#14) & late-season persimmons (#04).'
+              ]
+            }
+          ],
+          stops: ['03', '09', '10', '06', '21', '14', '24']
         }
       ];
 
@@ -1010,6 +1482,7 @@
           brandTitle: 'GÙI MAP LẠC DƯƠNG',
           brandSub: 'Lạc Dương, Lâm Đồng • Cung đường di sản QL27C',
           navDiscover: 'Khám phá', navDiscoverShort: 'Khám phá',
+          navTours: '6 Gùi Tour', navToursShort: '6 Tour',
           navMap: 'Bản đồ GPS', navMapShort: 'Bản đồ',
           navSchematic: 'Tuyến đèo QL27C', navSchematicShort: 'Tuyến đèo',
           navPassport: 'Hộ chiếu', navPassportShort: 'Hộ chiếu',
@@ -1019,8 +1492,45 @@
           heroTitleLine1: 'Chạm Vào Kỳ Quan',
           heroTitleLine2: 'Đại Ngàn Lạc Dương',
           heroDesc: 'Khám phá 26 tọa độ GPS chuẩn xác xuyên rừng nguyên sinh Bidoup – Núi Bà, bản làng văn hóa K\'Ho và những đồi cà phê đặc sản OCOP 3 sao giữa tầng mây.',
-          heroBtnMap: 'Mở Bản Đồ Dẫn Đường',
+          heroBtnTours: 'Khám Phá 6 GÙI TOUR',
+          heroBtnMap: 'Mở Bản Đồ GPS',
           heroBtnNearest: 'Điểm gần tôi nhất',
+          heroTourStripLabel: 'CHỌN NHANH 6 GÙI TOUR NỔI BẬT',
+          heroTourStripAll: 'Xem tất cả ↓',
+          tourTitleAccent: ' Đại Ngàn Lạc Dương',
+          tourFilterAll: 'Tất cả 6 Tour',
+          tourFilterPeak: '★ Đẹp nhất tháng',
+          tourFilterYear: '● Quanh năm',
+          seasonEyebrow: 'GÙI SEASON • COHO CONNECT 4.0',
+          seasonTitle: 'Bạn Đến Lạc Dương Tháng Mấy?',
+          seasonSub: 'Đến đúng nơi – Đúng mùa – Chọn đúng trải nghiệm. Chọn tháng dự kiến để hệ thống tự động lọc hành trình theo mùa hoa mai anh đào, mùa hồng, cà phê Arabica và đặc sản quanh năm.',
+          matrixShowBtn: 'Xem Ma trận 12 tháng',
+          matrixHideBtn: 'Ẩn Ma trận 12 tháng',
+          matrixHeading: 'Ma trận lịch trải nghiệm 12 tháng (Dương lịch)',
+          matrixPeak: 'Mùa cao điểm đẹp nhất',
+          matrixYearRound: 'Quanh năm / Đặt lịch',
+          legendBlossom: 'T12–T2: Mai Anh Đào',
+          legendForest: 'T3–T5: Mùa khô Bidoup',
+          legendPersimmon: 'T8–T10: Mùa Hồng',
+          legendCoffee: 'T11–T12: Cà phê Arabica & Hồng',
+          noteYearRoundTitle: 'Đặc sản quanh năm',
+          noteYearRoundBody: 'Nấm hương (Trại nấm Ông Năm #15) và dâu tây công nghệ cao (Vườn dâu Chốn dâu nhỏ #23) phục vụ tham quan, thu hái quanh năm.',
+          noteSeasonalTitle: 'Đặc sản theo mùa',
+          noteSeasonalBody: 'Cuối T12–T2 là mùa hoa mai anh đào; T8–T10 rộ mùa hồng; T11–T12 giao thoa cuối vụ hồng và mùa thu hoạch cà phê Arabica.',
+          noteOpsTitle: 'Lưu ý vận hành',
+          noteOpsBody: 'Các hoạt động văn hóa cùng nghệ nhân và tuyến đi bộ rừng VQG Bidoup – Núi Bà cần xác nhận lịch phục vụ & thời tiết thực tế trước khi khởi hành.',
+          tourEyebrow: 'HỆ THỐNG 6 GÙI TOUR CHUYÊN BIỆT',
+          tourTitle: 'Sáu Hành Trình Thông Minh Đại Ngàn',
+          tourDetailBtn: 'Chi tiết Tour',
+          tourLoadMapBtn: 'Nạp lên Bản đồ',
+          tourPeakBadge: '★ Đẹp nhất tháng',
+          tourYearBadge: '● Mở cửa quanh năm',
+          tourOffSeasonBadge: 'Theo mùa vụ',
+          tourAutoBadge: '✦ Tự động theo mùa',
+          tourStopsLabel: 'Điểm dừng GÙI MAP',
+          tourHighlightsLabel: 'Trải nghiệm trọng tâm',
+          tourOpsLabel: 'Lưu ý vận hành',
+          tourLaunchGmaps: 'Mở Google Maps toàn tuyến',
           stat1Title: 'Tọa độ GPS 7 số lẻ', stat1Sub: 'Định vị chính xác tới từng điểm',
           stat2Title: 'Đỉnh Bidoup – Núi Bà', stat2Sub: 'Khu dự trữ sinh quyển thế giới',
           stat3Title: 'Năm tuổi Cây Di Sản', stat3Sub: 'Pơ mu & Thông hai lá dẹt cổ thụ',
@@ -1073,6 +1583,7 @@
           brandTitle: 'GUI MAP LAC DUONG',
           brandSub: 'Lac Duong, Lam Dong • QL27C Heritage Corridor',
           navDiscover: 'Discover', navDiscoverShort: 'Discover',
+          navTours: '6 Gui Tours', navToursShort: '6 Tours',
           navMap: 'GPS Map', navMapShort: 'Map',
           navSchematic: 'QL27C Pass', navSchematicShort: 'Pass',
           navPassport: 'Passport', navPassportShort: 'Passport',
@@ -1082,8 +1593,45 @@
           heroTitleLine1: 'Touch the Living Wonders',
           heroTitleLine2: 'of Lac Duong Highlands',
           heroDesc: 'Navigate 26 precision GPS coordinates across Bidoup – Nui Ba Biosphere Reserve, indigenous K\'Ho craft villages, and OCOP 3-star cloud-kissed coffee estates.',
-          heroBtnMap: 'Open Navigation Map',
+          heroBtnTours: 'Explore 6 GUI TOURS',
+          heroBtnMap: 'Open GPS Map',
           heroBtnNearest: 'Nearest to Me',
+          heroTourStripLabel: 'QUICK-PICK 6 FEATURED GUI TOURS',
+          heroTourStripAll: 'View all ↓',
+          tourTitleAccent: ' Across Lac Duong',
+          tourFilterAll: 'All 6 Tours',
+          tourFilterPeak: '★ Peak in M',
+          tourFilterYear: '● Year-Round',
+          seasonEyebrow: 'GUI SEASON • COHO CONNECT 4.0',
+          seasonTitle: 'Which Month Are You Visiting?',
+          seasonSub: 'Right place – Right season – Right local experience. Pick your travel month to automatically match cherry blossoms, persimmons, Arabica coffee, and year-round farms.',
+          matrixShowBtn: 'View 12-Month Matrix',
+          matrixHideBtn: 'Hide 12-Month Matrix',
+          matrixHeading: '12-Month Experience Calendar Matrix',
+          matrixPeak: 'Peak season highlight',
+          matrixYearRound: 'Year-round / By booking',
+          legendBlossom: 'Dec–Feb: Cherry Blossoms',
+          legendForest: 'Mar–May: Bidoup Dry Season',
+          legendPersimmon: 'Aug–Oct: Persimmon Harvest',
+          legendCoffee: 'Nov–Dec: Arabica & Persimmons',
+          noteYearRoundTitle: 'Year-Round Specialties',
+          noteYearRoundBody: 'Shiitake mushrooms (Ong Nam Farm #15) and high-tech strawberries (Chon Dau Nho #23) welcome visitors for harvesting year-round.',
+          noteSeasonalTitle: 'Seasonal Highlights',
+          noteSeasonalBody: 'Late Dec–Feb brings cherry blossoms; Aug–Oct is peak persimmon season; Nov–Dec blends late persimmons with Arabica coffee harvest.',
+          noteOpsTitle: 'Operational Note',
+          noteOpsBody: 'Cultural workshops with K\'Ho artisans and Bidoup – Nui Ba forest trails require advance schedule and weather confirmation.',
+          tourEyebrow: '6 SPECIALIZED GUI TOURS',
+          tourTitle: 'Six Smart Highland Journeys',
+          tourDetailBtn: 'Tour Details',
+          tourLoadMapBtn: 'Load on Map',
+          tourPeakBadge: '★ Peak in M',
+          tourYearBadge: '● Open Year-Round',
+          tourOffSeasonBadge: 'Seasonal',
+          tourAutoBadge: '✦ Auto-Adapts',
+          tourStopsLabel: 'GUI MAP Waypoints',
+          tourHighlightsLabel: 'Signature Experiences',
+          tourOpsLabel: 'Operational Guidance',
+          tourLaunchGmaps: 'Open Multi-Stop Google Maps',
           stat1Title: '7-Decimal GPS Precision', stat1Sub: 'Verified field coordinates',
           stat2Title: 'Bidoup – Nui Ba Peak', stat2Sub: 'UNESCO World Biosphere Reserve',
           stat3Title: 'Years of Heritage Trees', stat3Sub: 'Ancient Po Mu & Flat-Needle Pine',
@@ -1159,7 +1707,12 @@
         favoriteCodes: loadStorage('guimap_favs', []),
         activeLayer: 'road',
         userPos: null,
-        speakingCode: null
+        speakingCode: null,
+        selectedMonth: new Date().getMonth() + 1,
+        showSeasonMatrix: false,
+        tourFilter: 'all',
+        tourPhaseOverrides: {},
+        activeTourModalId: null
       };
 
       let map = null, tileLayers = {}, markersMap = {}, routePolyline = null, userMarker = null;
@@ -1447,8 +2000,488 @@
         document.querySelectorAll('#viewDiscover .reveal').forEach((el) => revealObserver.observe(el));
       }
 
+      // =========================================================================
+      // 8B. GÙI SEASON & 6 GÙI TOUR RENDERING + INTERACTIVE TOUR MODAL
+      // =========================================================================
+      function getActiveTourPhase(tour) {
+        if (!tour.phases || !tour.phases.length) return null;
+        const ovId = state.tourPhaseOverrides[tour.id];
+        if (ovId) {
+          const found = tour.phases.find((p) => p.id === ovId);
+          if (found) return found;
+        }
+        return tour.phases.find((p) => p.months.includes(state.selectedMonth)) || tour.phases[0];
+      }
+
+      function getTourStops(tour) {
+        const phase = getActiveTourPhase(tour);
+        return phase ? phase.stops : tour.stops;
+      }
+
+      function applyTourToMap(tourId) {
+        const tour = GUI_TOURS.find((x) => x.id === tourId);
+        if (!tour) return;
+        const stops = getTourStops(tour);
+        state.routeCodes = [...stops];
+        saveStorage('guimap_route', state.routeCodes);
+        renderRouteDrawer();
+        closeTourModal();
+        showToast(t('appliedItinToast'));
+        switchView('map');
+        drawRoutePolyline();
+        if (map && stops.length) {
+          const pts = stops.map((c) => LOCATIONS.find((l) => l.code === c)).filter(Boolean).map((l) => [l.lat, l.lng]);
+          if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [55, 55], maxZoom: 14 });
+        }
+      }
+
+      function selectSeasonMonth(m) {
+        state.selectedMonth = m;
+        state.tourPhaseOverrides = {};
+        renderGuiSeason();
+        renderGuiTours();
+        if (state.activeTourModalId) openTourModal(state.activeTourModalId);
+      }
+
+      function renderGuiSeason() {
+        const m = state.selectedMonth;
+        const monthShort = state.lang === 'vi' ? ('T' + m) : ('M' + m);
+        const monthFull = state.lang === 'vi' ? ('Tháng ' + m) : ('Month ' + m);
+
+        const heroPill = document.getElementById('heroSeasonPillText');
+        if (heroPill) heroPill.textContent = (state.lang === 'vi' ? 'GÙI SEASON • ' : 'GUI SEASON • ') + monthShort;
+
+        const tourMonthBadge = document.getElementById('tourActiveMonthBadge');
+        if (tourMonthBadge) {
+          tourMonthBadge.textContent = (state.lang === 'vi' ? 'Đang gợi ý theo: ' : 'Matched for: ') + monthFull;
+        }
+
+        const toggleLbl = document.getElementById('toggleMatrixLabel');
+        if (toggleLbl) toggleLbl.textContent = state.showSeasonMatrix ? t('matrixHideBtn') : t('matrixShowBtn');
+        const matrixWrap = document.getElementById('seasonMatrixWrap');
+        if (matrixWrap) matrixWrap.classList.toggle('hidden', !state.showSeasonMatrix);
+
+        // 12 Month Pills
+        const pillsWrap = document.getElementById('seasonMonthPills');
+        if (pillsWrap) {
+          pillsWrap.innerHTML = Array.from({ length: 12 }, (_, idx) => {
+            const num = idx + 1;
+            const act = num === m;
+            let dotColor = 'bg-slate-500/60';
+            if (num === 12 || num <= 2) dotColor = 'bg-rose-400';
+            else if (num >= 3 && num <= 5) dotColor = 'bg-emerald-400';
+            else if (num >= 8 && num <= 10) dotColor = 'bg-amber-400';
+            else if (num === 11) dotColor = 'bg-[#e5b869]';
+            const lbl = state.lang === 'vi' ? ('T' + num) : ('M' + num);
+            return (
+              '<button type="button" role="tab" aria-selected="' + (act ? 'true' : 'false') + '" data-season-month="' + num + '" class="cursor-pointer relative py-2.5 px-2 rounded-xl text-xs font-extrabold transition-all flex flex-col items-center justify-center gap-1 border ' + (act ? 'bg-gradient-to-br from-[#e5b869] to-emerald-400 text-[#040d0a] border-transparent shadow-lg scale-[1.03]' : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/10 hover:text-white') + '">' +
+                '<span class="font-mono-tech">' + lbl + '</span>' +
+                '<span class="w-1.5 h-1.5 rounded-full ' + (act ? 'bg-[#040d0a]' : dotColor) + '"></span>' +
+              '</button>'
+            );
+          }).join('');
+
+          pillsWrap.querySelectorAll('[data-season-month]').forEach((btn) => {
+            btn.addEventListener('click', () => selectSeasonMonth(Number(btn.getAttribute('data-season-month'))));
+          });
+        }
+
+        // Smart Recommendation Box
+        const frame = getSeasonFrame(m);
+        const recBox = document.getElementById('seasonRecommendationBox');
+        if (recBox) {
+          const items = state.lang === 'vi' ? frame.itemsVi : frame.itemsEn;
+          recBox.innerHTML =
+            '<div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-white/10">' +
+              '<div class="space-y-1">' +
+                '<div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider" style="color:' + frame.badgeColor + ';">' +
+                  '<span class="w-2 h-2 rounded-full" style="background-color:' + frame.badgeColor + ';"></span>' +
+                  '<span>' + (state.lang === 'vi' ? frame.rangeVi : frame.rangeEn) + '</span>' +
+                '</div>' +
+                '<h3 class="font-serif-luxe text-lg sm:text-xl font-bold text-white">' + (state.lang === 'vi' ? frame.headlineVi : frame.headlineEn) + '</h3>' +
+              '</div>' +
+              '<span class="font-mono-tech self-start md:self-center px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-[#e5b869]">' + monthFull.toUpperCase() + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">' +
+              items.map((it) =>
+                '<button type="button" data-open-tour="' + it.tourId + '" class="cursor-pointer group text-left p-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#e5b869]/45 transition-all flex flex-col justify-between gap-2">' +
+                  '<div class="flex items-center justify-between gap-2">' +
+                    '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#e5b869]/15 text-[#e5b869] border border-[#e5b869]/30">' + it.tag + '</span>' +
+                    '<span class="text-xs text-[#e5b869] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">→</span>' +
+                  '</div>' +
+                  '<p class="text-xs text-slate-200 leading-relaxed font-medium">' + it.text + '</p>' +
+                '</button>'
+              ).join('') +
+            '</div>';
+
+          recBox.querySelectorAll('[data-open-tour]').forEach((btn) => {
+            btn.addEventListener('click', () => openTourModal(btn.getAttribute('data-open-tour')));
+          });
+        }
+
+        // 12-Month Matrix Table
+        const tbl = document.getElementById('seasonMatrixTable');
+        if (tbl && state.showSeasonMatrix) {
+          const headCols = Array.from({ length: 12 }, (_, idx) => {
+            const num = idx + 1;
+            const act = num === m;
+            return '<th class="p-2 text-center font-mono-tech text-[11px] font-extrabold ' + (act ? 'season-col-active text-[#e5b869]' : 'text-slate-400') + '"><button type="button" data-matrix-month="' + num + '" class="cursor-pointer w-full py-1 rounded hover:text-white">' + (state.lang === 'vi' ? 'T' : 'M') + num + '</button></th>';
+          }).join('');
+
+          const rows = SEASON_MATRIX.map((row) => {
+            const cells = Array.from({ length: 12 }, (_, idx) => {
+              const num = idx + 1;
+              const isPeak = row.peak.includes(num);
+              const isAct = row.active.includes(num);
+              const colAct = num === m;
+              let sym = '<span class="text-slate-700">·</span>';
+              if (isPeak) sym = '<span class="text-[#e5b869] text-sm" title="' + t('matrixPeak') + '">★</span>';
+              else if (isAct) sym = '<span class="text-emerald-400/80 text-xs" title="' + t('matrixYearRound') + '">●</span>';
+              return '<td class="season-matrix-cell p-2 text-center border-t border-white/10 ' + (colAct ? 'season-col-active' : '') + '">' + sym + '</td>';
+            }).join('');
+
+            return (
+              '<tr class="hover:bg-white/[0.03] transition-colors">' +
+                '<td class="p-2.5 pl-3.5 border-t border-white/10 text-xs font-bold text-white whitespace-nowrap">' +
+                  '<button type="button" data-matrix-tour="' + row.tourId + '" class="cursor-pointer hover:text-[#e5b869] transition-colors text-left">' + (state.lang === 'vi' ? row.vi : row.en) + '</button>' +
+                '</td>' +
+                cells +
+              '</tr>'
+            );
+          }).join('');
+
+          tbl.innerHTML =
+            '<thead><tr class="bg-white/[0.04]"><th class="p-2.5 pl-3.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-300">' + (state.lang === 'vi' ? 'Chủ đề trải nghiệm' : 'Experience Theme') + '</th>' + headCols + '</tr></thead>' +
+            '<tbody>' + rows + '</tbody>';
+
+          tbl.querySelectorAll('[data-matrix-month]').forEach((b) => {
+            b.addEventListener('click', () => selectSeasonMonth(Number(b.getAttribute('data-matrix-month'))));
+          });
+          tbl.querySelectorAll('[data-matrix-tour]').forEach((b) => {
+            b.addEventListener('click', () => openTourModal(b.getAttribute('data-matrix-tour')));
+          });
+        }
+      }
+
+      function jumpToTours() {
+        switchView('discover');
+        setTimeout(() => {
+          const el = document.getElementById('sectionGuiSeason');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+
+      function renderHeroTourQuickStrip() {
+        const strip = document.getElementById('heroTourQuickStrip');
+        if (!strip) return;
+        const m = state.selectedMonth;
+        strip.innerHTML = GUI_TOURS.map((tour) => {
+          const title = state.lang === 'vi' ? tour.titleVi : tour.titleEn;
+          const isPeak = tour.peakMonths && tour.peakMonths.includes(m) && tour.id !== 'tour-06';
+          const isAuto = tour.id === 'tour-06';
+          return (
+            '<button type="button" data-hero-tour="' + tour.id + '" class="cursor-pointer shrink-0 group inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-2xl spatial-glass transition-all hover:scale-[1.02] ' + (isPeak ? 'border-[#e5b869]/70 bg-[#e5b869]/15' : 'hover:border-[#e5b869]/45') + '">' +
+              '<span class="font-mono-tech px-2 py-0.5 rounded-xl text-[10px] font-black text-[#040d0a] shrink-0" style="background-color:' + tour.accent + ';">' + tour.code.replace('TOUR ', 'T') + '</span>' +
+              '<span class="text-[11px] font-bold text-white whitespace-nowrap">' + title + '</span>' +
+              (isPeak ? '<span class="text-[#e5b869] text-[10px] font-black">★</span>' : (isAuto ? '<span class="text-purple-300 text-[10px] font-black">2N1Đ</span>' : '')) +
+            '</button>'
+          );
+        }).join('');
+        strip.querySelectorAll('[data-hero-tour]').forEach((b) => {
+          b.addEventListener('click', () => openTourModal(b.getAttribute('data-hero-tour')));
+        });
+      }
+
+      function renderGuiTours() {
+        renderHeroTourQuickStrip();
+        const grid = document.getElementById('guiTourGrid');
+        if (!grid) return;
+        const m = state.selectedMonth;
+
+        // Render Tour Filter Pills
+        const filterWrap = document.getElementById('tourFilterPills');
+        if (filterWrap) {
+          const filters = [
+            { id: 'all', label: t('tourFilterAll') },
+            { id: 'peak', label: t('tourFilterPeak') + (state.lang === 'vi' ? ' ' + m : m) },
+            { id: 'year', label: t('tourFilterYear') }
+          ];
+          filterWrap.innerHTML = filters.map((f) => {
+            const act = state.tourFilter === f.id;
+            return '<button type="button" data-tour-filter="' + f.id + '" class="cursor-pointer shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold border transition-all ' + (act ? 'bg-[#e5b869] text-[#040d0a] border-[#e5b869] shadow' : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10 hover:text-white') + '">' + f.label + '</button>';
+          }).join('');
+          filterWrap.querySelectorAll('[data-tour-filter]').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.tourFilter = b.getAttribute('data-tour-filter');
+              renderGuiTours();
+            });
+          });
+        }
+
+        const filteredTours = GUI_TOURS.filter((tour) => {
+          if (state.tourFilter === 'peak') return tour.peakMonths && tour.peakMonths.includes(m);
+          if (state.tourFilter === 'year') return tour.yearRound;
+          return true;
+        });
+
+        grid.innerHTML = filteredTours.map((tour) => {
+          const title = state.lang === 'vi' ? tour.titleVi : tour.titleEn;
+          const timing = state.lang === 'vi' ? tour.timingVi : tour.timingEn;
+          const dur = state.lang === 'vi' ? tour.durationVi : tour.durationEn;
+          const phase = getActiveTourPhase(tour);
+          const stops = getTourStops(tour);
+          const bullets = phase
+            ? (state.lang === 'vi' ? phase.bulletsVi : phase.bulletsEn)
+            : (state.lang === 'vi' ? tour.highlightsVi : tour.highlightsEn);
+          const isPeak = tour.peakMonths && tour.peakMonths.includes(m);
+          const isAuto = tour.id === 'tour-06';
+          const tourNum = tour.code.replace('TOUR ', '');
+
+          let statusBadge = '';
+          if (isAuto) {
+            statusBadge = '<span class="px-3 py-1 rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400 text-[#040d0a] text-[10px] font-black shadow-lg">' + t('tourAutoBadge') + '</span>';
+          } else if (isPeak) {
+            statusBadge = '<span class="px-3 py-1 rounded-full bg-[#e5b869] text-[#040d0a] text-[10px] font-black shadow-lg">' + t('tourPeakBadge') + (state.lang === 'vi' ? ' ' + m : m) + '</span>';
+          } else if (tour.yearRound) {
+            statusBadge = '<span class="px-3 py-1 rounded-full bg-emerald-400/20 backdrop-blur-md border border-emerald-400/45 text-emerald-200 text-[10px] font-extrabold">' + t('tourYearBadge') + '</span>';
+          } else {
+            statusBadge = '<span class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-slate-200 text-[10px] font-bold">' + t('tourOffSeasonBadge') + '</span>';
+          }
+
+          // Named clickable GPS stop chips (shows #code + short name so tourists instantly understand!)
+          const stopChips = stops.map((c) => {
+            const loc = LOCATIONS.find((l) => l.code === c);
+            if (!loc) return '';
+            const shortName = getName(loc).split('–')[0].split('(')[0].trim();
+            return (
+              '<button type="button" data-tour-stop="' + c + '" title="' + getName(loc) + '" class="cursor-pointer inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/12 hover:border-[#e5b869]/55 text-[10px] text-slate-100 font-semibold transition-all">' +
+                '<span class="font-mono-tech px-1.5 py-0.5 rounded-full text-[9px] font-black text-white" style="background-color:' + ZONES[loc.zone].color + ';">#' + c + '</span>' +
+                '<span class="truncate max-w-[130px]">' + shortName + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          const phaseBanner = phase
+            ? '<div class="p-3 rounded-2xl bg-black/45 border border-[#e5b869]/35 space-y-2">' +
+                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+                  '<span class="font-mono-tech text-[10px] font-extrabold text-[#e5b869] uppercase tracking-wider">' + (state.lang === 'vi' ? phase.labelVi : phase.labelEn) + '</span>' +
+                  '<div class="flex items-center gap-1 flex-wrap">' +
+                    tour.phases.map((p) =>
+                      '<button type="button" data-phase-tour="' + tour.id + '" data-phase-id="' + p.id + '" class="cursor-pointer px-2 py-0.5 rounded-lg text-[10px] font-extrabold transition-colors ' + (p.id === phase.id ? 'bg-[#e5b869] text-[#040d0a] shadow' : 'bg-white/10 text-slate-300 hover:bg-white/20') + '">' + (state.lang === 'vi' ? p.labelVi.split(':')[0] : p.labelEn.split(':')[0]) + '</button>'
+                    ).join('') +
+                  '</div>' +
+                '</div>' +
+                '<div class="text-xs font-extrabold text-white leading-snug">' + (state.lang === 'vi' ? phase.themeVi : phase.themeEn) + '</div>' +
+              '</div>'
+            : '';
+
+          return (
+            '<article class="group spotlight-card tour-card-base relative rounded-[28px] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 ' + ((isPeak || isAuto) ? 'tour-peak-glow' : '') + '">' +
+              '<!-- Top Color Accent Bar -->' +
+              '<div class="h-1.5 w-full shrink-0" style="background: linear-gradient(90deg, ' + tour.accent + ', #e5b869, #34d399);"></div>' +
+
+              '<!-- Vivid Top Photo Stage -->' +
+              '<div class="relative h-48 sm:h-52 overflow-hidden shrink-0">' +
+                '<img src="' + tour.img + '" alt="' + title + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+                '<div class="absolute inset-0 bg-gradient-to-t from-[#050f0b] via-[#050f0b]/35 to-black/25"></div>' +
+
+                '<!-- Subtle Editorial Watermark Number -->' +
+                '<div class="font-serif-luxe pointer-events-none select-none absolute -bottom-3 right-4 text-[74px] font-extrabold leading-none text-white/[0.11] tracking-tighter">' + tourNum + '</div>' +
+
+                '<!-- Floating Top Badges -->' +
+                '<div class="relative z-10 p-4 flex items-center justify-between gap-2 flex-wrap">' +
+                  '<span class="font-mono-tech px-3 py-1 rounded-full text-[11px] font-black text-[#040d0a] shadow-lg" style="background-color:' + tour.accent + ';">' + tour.code + '</span>' +
+                  statusBadge +
+                '</div>' +
+
+                '<!-- Bottom Photo Title Overlay -->' +
+                '<div class="absolute bottom-3 left-4 right-16 z-10">' +
+                  '<div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">' +
+                    '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' +
+                    '<span>' + dur + '</span>' +
+                  '</div>' +
+                  '<h3 class="font-serif-luxe text-2xl sm:text-[26px] font-bold text-white leading-tight drop-shadow">' + title + '</h3>' +
+                '</div>' +
+              '</div>' +
+
+              '<!-- Rich Lower Editorial Body -->' +
+              '<div class="p-4 sm:p-5 pt-3.5 space-y-3.5 flex-1 flex flex-col justify-between">' +
+                '<div class="space-y-3">' +
+                  '<div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#e5b869]">' +
+                    '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                    '<span>' + timing + '</span>' +
+                  '</div>' +
+
+                  phaseBanner +
+
+                  '<!-- Visible Highlight Bullets -->' +
+                  '<ul class="space-y-1.5">' +
+                    bullets.slice(0, 2).map((b) =>
+                      '<li class="flex items-start gap-2 text-xs text-slate-200 leading-relaxed">' +
+                        '<span class="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0" style="background-color:' + tour.accent + ';"></span>' +
+                        '<span class="line-clamp-2">' + b + '</span>' +
+                      '</li>'
+                    ).join('') +
+                  '</ul>' +
+
+                  '<!-- Named Clickable Waypoint Chips -->' +
+                  '<div class="flex items-center gap-1.5 flex-wrap pt-0.5">' + stopChips + '</div>' +
+                '</div>' +
+
+                '<!-- Prominent Action Bar -->' +
+                '<div class="flex items-center gap-2.5 pt-2 border-t border-white/10">' +
+                  '<button type="button" data-tour-apply="' + tour.id + '" class="cursor-pointer flex-[1.25] py-3 px-4 rounded-xl ' + ((isPeak || isAuto) ? 'btn-gold-shimmer' : 'bg-gradient-to-r from-[#e5b869] to-emerald-400') + ' text-[#040d0a] text-xs font-black flex items-center justify-center gap-1.5 shadow-[0_8px_24px_rgba(229,184,105,0.28)] hover:brightness-105 active:scale-[0.98] transition-all">' +
+                    SVG.nav + '<span>' + t('tourLoadMapBtn') + ' (' + stops.length + ')</span>' +
+                  '</button>' +
+                  '<button type="button" data-tour-detail="' + tour.id + '" class="cursor-pointer flex-1 py-3 px-3.5 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 hover:border-[#e5b869]/50 text-white text-xs font-extrabold transition-all active:scale-[0.98]">' + t('tourDetailBtn') + ' →</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-tour-detail]').forEach((btn) => {
+          btn.addEventListener('click', () => openTourModal(btn.getAttribute('data-tour-detail')));
+        });
+        grid.querySelectorAll('[data-tour-apply]').forEach((btn) => {
+          btn.addEventListener('click', () => applyTourToMap(btn.getAttribute('data-tour-apply')));
+        });
+        grid.querySelectorAll('[data-tour-stop]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLocationModal(btn.getAttribute('data-tour-stop'));
+          });
+        });
+        grid.querySelectorAll('[data-phase-tour]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.tourPhaseOverrides[btn.getAttribute('data-phase-tour')] = btn.getAttribute('data-phase-id');
+            renderGuiTours();
+          });
+        });
+      }
+
+      function openTourModal(tourId) {
+        const tour = GUI_TOURS.find((x) => x.id === tourId);
+        if (!tour) return;
+        state.activeTourModalId = tourId;
+        const phase = getActiveTourPhase(tour);
+        const stops = getTourStops(tour);
+        const orderedStops = stops.map((c) => LOCATIONS.find((l) => l.code === c)).filter(Boolean);
+        const bullets = phase
+          ? (state.lang === 'vi' ? phase.bulletsVi : phase.bulletsEn)
+          : (state.lang === 'vi' ? tour.highlightsVi : tour.highlightsEn);
+
+        // Multi-stop Google Maps URL
+        let gmapsUrl = '#';
+        if (orderedStops.length) {
+          const sorted = [...orderedStops].sort((a, b) => a.lng - b.lng);
+          const last = sorted[sorted.length - 1];
+          gmapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + last.lat.toFixed(7) + ',' + last.lng.toFixed(7);
+          if (sorted.length > 1) {
+            gmapsUrl += '&waypoints=' + encodeURIComponent(sorted.slice(0, -1).map((l) => l.lat.toFixed(7) + ',' + l.lng.toFixed(7)).join('|'));
+          }
+        }
+
+        const phaseTabsHtml = tour.phases
+          ? '<div class="space-y-2">' +
+              '<div class="text-[10px] font-extrabold uppercase tracking-widest text-[#e5b869]">' + (state.lang === 'vi' ? 'Chọn phiên bản mùa vụ' : 'Select Seasonal Edition') + '</div>' +
+              '<div class="flex flex-wrap gap-1.5">' +
+                tour.phases.map((p) =>
+                  '<button type="button" data-modal-phase="' + p.id + '" class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ' + (p.id === phase.id ? 'bg-[#e5b869] text-[#040d0a] border-[#e5b869]' : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10') + '">' + (state.lang === 'vi' ? p.labelVi : p.labelEn) + '</button>'
+                ).join('') +
+              '</div>' +
+              '<div class="text-xs font-bold text-white pt-0.5">' + (state.lang === 'vi' ? phase.themeVi : phase.themeEn) + '</div>' +
+            '</div>'
+          : '';
+
+        const body = document.getElementById('tourModalBody');
+        body.innerHTML =
+          '<div class="relative h-56 sm:h-64 overflow-hidden">' +
+            '<img src="' + tour.img + '" alt="' + (state.lang === 'vi' ? tour.titleVi : tour.titleEn) + '" decoding="async" class="ken-burns-gpu absolute inset-0 w-full h-full object-cover" />' +
+            '<div class="absolute inset-0 bg-gradient-to-t from-[#06140f] via-[#06140f]/55 to-black/30"></div>' +
+            '<div class="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between">' +
+              '<div class="flex items-center gap-2 pr-10">' +
+                '<span class="font-mono-tech px-3 py-1 rounded-full text-xs font-extrabold text-[#040d0a]" style="background-color:' + tour.accent + ';">' + tour.code + '</span>' +
+                '<span class="px-3 py-1 rounded-full spatial-glass text-[11px] font-bold text-emerald-300">' + (state.lang === 'vi' ? tour.durationVi : tour.durationEn) + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<h2 class="font-serif-luxe text-2xl sm:text-3xl font-bold text-white leading-tight">' + (state.lang === 'vi' ? tour.titleVi : tour.titleEn) + '</h2>' +
+                '<p class="text-xs text-[#e5b869] font-semibold mt-1">' + (state.lang === 'vi' ? tour.timingVi : tour.timingEn) + '</p>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="p-5 sm:p-6 space-y-5">' +
+            phaseTabsHtml +
+
+            '<div class="space-y-2.5">' +
+              '<div class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">' + t('tourHighlightsLabel') + '</div>' +
+              '<ul class="space-y-2">' +
+                bullets.map((b) =>
+                  '<li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-200 leading-relaxed">' +
+                    '<span class="w-1.5 h-1.5 rounded-full bg-[#e5b869] mt-1.5 shrink-0"></span><span>' + b + '</span>' +
+                  '</li>'
+                ).join('') +
+              '</ul>' +
+            '</div>' +
+
+            '<div class="space-y-2.5">' +
+              '<div class="text-[10px] font-extrabold uppercase tracking-widest text-[#e5b869]">' + t('tourStopsLabel') + ' (' + orderedStops.length + ')</div>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
+                orderedStops.map((loc) => {
+                  const z = ZONES[loc.zone];
+                  return (
+                    '<button type="button" data-tour-modal-loc="' + loc.code + '" class="cursor-pointer group p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/10 border border-white/10 hover:border-[#e5b869]/40 flex items-center gap-2.5 text-left transition-all">' +
+                      '<img src="' + loc.img + '" alt="" loading="lazy" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-white/15" />' +
+                      '<div class="min-w-0 flex-1">' +
+                        '<div class="flex items-center gap-1.5"><span class="font-mono-tech px-1.5 py-0.5 rounded text-[9px] font-bold text-white" style="background-color:' + z.color + ';">#' + loc.code + '</span><span class="font-mono-tech text-[10px] text-[#e5b869]">' + loc.elev + '</span></div>' +
+                        '<div class="text-xs font-bold text-white truncate mt-0.5">' + getName(loc) + '</div>' +
+                      '</div>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>' +
+
+            '<div class="p-3.5 rounded-2xl bg-[#e5b869]/10 border border-[#e5b869]/25 text-xs text-slate-200 leading-relaxed">' +
+              '<span class="font-extrabold text-[#e5b869]">' + t('tourOpsLabel') + ': </span>' + (state.lang === 'vi' ? tour.opsNoteVi : tour.opsNoteEn) +
+            '</div>' +
+
+            '<div class="flex flex-col sm:flex-row gap-2.5 pt-1">' +
+              '<button type="button" id="btnTourModalApply" class="cursor-pointer flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#e5b869] via-amber-300 to-emerald-300 text-[#040d0a] text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg hover:brightness-105 transition-all">' +
+                SVG.nav + '<span>' + t('tourLoadMapBtn') + ' (' + orderedStops.length + ')</span>' +
+              '</button>' +
+              '<a href="' + gmapsUrl + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-4 rounded-xl spatial-glass hover:bg-white/15 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all">' +
+                '<span>' + t('tourLaunchGmaps') + ' ↗</span>' +
+              '</a>' +
+            '</div>' +
+          '</div>';
+
+        body.querySelectorAll('[data-modal-phase]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.tourPhaseOverrides[tour.id] = b.getAttribute('data-modal-phase');
+            renderGuiTours();
+            openTourModal(tour.id);
+          });
+        });
+        body.querySelectorAll('[data-tour-modal-loc]').forEach((b) => {
+          b.addEventListener('click', () => openLocationModal(b.getAttribute('data-tour-modal-loc')));
+        });
+        document.getElementById('btnTourModalApply').addEventListener('click', () => applyTourToMap(tour.id));
+        document.getElementById('tourModalOverlay').classList.remove('hidden');
+      }
+
+      function closeTourModal() {
+        state.activeTourModalId = null;
+        const ov = document.getElementById('tourModalOverlay');
+        if (ov) ov.classList.add('hidden');
+      }
+
       function renderDiscoverView() {
         renderHeroStoryUI();
+        renderGuiSeason();
+        renderGuiTours();
 
         // 4 Experience Pillars
         const catOrder = ['nature', 'food', 'culture', 'stay'];
@@ -1474,55 +2507,6 @@
           btn.addEventListener('click', () => {
             state.zone = 'all'; state.cat = btn.getAttribute('data-jump-cat');
             switchView('map'); updateAllMapViews(true);
-          });
-        });
-
-        // Curated Luxury Itineraries
-        document.getElementById('itineraryGrid').innerHTML = ITINERARIES.map((it) => {
-          const title = state.lang === 'vi' ? it.titleVi : it.titleEn;
-          const dur = state.lang === 'vi' ? it.durVi : it.durEn;
-          const desc = state.lang === 'vi' ? it.descVi : it.descEn;
-          const stopPills = it.stops.map((c) => {
-            const loc = LOCATIONS.find((l) => l.code === c);
-            return '<span class="font-mono-tech px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background-color:' + ZONES[loc.zone].color + ';">#' + c + '</span>';
-          }).join('<span class="text-white/40 text-[10px]">—</span>');
-
-          return (
-            '<div class="group spotlight-card relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[250px] flex flex-col justify-end">' +
-              '<img src="' + it.img + '" alt="' + title + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
-              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/80 to-[#040d0a]/25"></div>' +
-              '<div class="relative z-10 p-5 sm:p-6 space-y-3">' +
-                '<div class="flex items-center justify-between gap-2 flex-wrap">' +
-                  '<span class="px-2.5 py-1 rounded-full spatial-glass text-[10px] font-bold uppercase tracking-wider text-[#e5b869]">' + dur + '</span>' +
-                  '<div class="flex items-center gap-1 flex-wrap">' + stopPills + '</div>' +
-                '</div>' +
-                '<h3 class="font-serif-luxe text-xl sm:text-2xl font-bold text-white leading-snug">' + title + '</h3>' +
-                '<p class="text-xs text-slate-300 leading-relaxed">' + desc + '</p>' +
-                '<div class="pt-1">' +
-                  '<button type="button" data-apply-itin="' + it.id + '" class="cursor-pointer w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-[#e5b869] text-white hover:text-[#040d0a] border border-white/20 hover:border-[#e5b869] text-xs font-extrabold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">' +
-                    '<span>' + t('applyItin') + ' (' + it.stops.length + ')</span>' +
-                    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>' +
-                  '</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        document.querySelectorAll('[data-apply-itin]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const it = ITINERARIES.find((x) => x.id === btn.getAttribute('data-apply-itin'));
-            if (!it) return;
-            state.routeCodes = [...it.stops];
-            saveStorage('guimap_route', state.routeCodes);
-            renderRouteDrawer();
-            showToast(t('appliedItinToast'));
-            switchView('map');
-            drawRoutePolyline();
-            if (map && it.stops.length) {
-              const pts = it.stops.map((c) => LOCATIONS.find((l) => l.code === c)).filter(Boolean).map((l) => [l.lat, l.lng]);
-              if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [55, 55], maxZoom: 14 });
-            }
           });
         });
 
@@ -2351,6 +3335,17 @@
         document.getElementById('btnLangEn').addEventListener('click', () => { state.lang = 'en'; applyLanguage(); });
         document.getElementById('btnBrandHome').addEventListener('click', () => switchView('discover'));
         document.querySelectorAll('[data-nav]').forEach((btn) => btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav'))));
+        document.getElementById('btnNavToursDesktop').addEventListener('click', jumpToTours);
+        document.getElementById('btnNavToursMobile').addEventListener('click', jumpToTours);
+        document.getElementById('btnHeroViewAllTours').addEventListener('click', jumpToTours);
+        document.getElementById('btnHeroExploreTours').addEventListener('click', jumpToTours);
+        document.getElementById('btnHeroSeasonPill').addEventListener('click', jumpToTours);
+        document.getElementById('btnToggleSeasonMatrix').addEventListener('click', () => {
+          state.showSeasonMatrix = !state.showSeasonMatrix;
+          renderGuiSeason();
+        });
+        document.getElementById('btnCloseTourModal').addEventListener('click', closeTourModal);
+        document.getElementById('tourModalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeTourModal(); });
         document.getElementById('btnHeroExploreMap').addEventListener('click', () => switchView('map'));
         document.getElementById('btnHeroNearest').addEventListener('click', () => { switchView('map'); locateUser(true); });
 
@@ -2362,7 +3357,7 @@
 
         // Keyboard shortcuts (ESC & /)
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') { closeQuickSearch(); closeLocationModal(); closeRouteDrawer(); }
+          if (e.key === 'Escape') { closeQuickSearch(); closeLocationModal(); closeTourModal(); closeRouteDrawer(); }
           if ((e.key === '/' || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
             e.preventDefault();
             openQuickSearch();

@@ -450,8 +450,14 @@
       </button>
     </nav>
 
-    <!-- Right: Quick Search + Route + Language -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <!-- Right: 3D Web + Quick Search + Route + Language -->
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <!-- 3D Web Portal Button -->
+      <a href="https://coho-connect-lac-duong.hien68.chatgpt.site/" target="_blank" rel="noopener noreferrer" class="cursor-pointer flex items-center gap-1 px-2.5 sm:px-3 h-9 rounded-xl bg-gradient-to-r from-sky-500/20 via-teal-400/20 to-[#e5b869]/20 hover:from-[#e5b869] hover:to-emerald-400 border border-sky-300/40 hover:border-transparent text-sky-200 hover:text-[#040d0a] text-[11px] sm:text-xs font-extrabold transition-all shadow-sm" title="COHO CONNECT 3D Web">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span data-i18n="headerBtn3D">Web 3D</span>
+      </a>
+
       <!-- Quick Search Trigger -->
       <button id="btnOpenQuickSearch" type="button" aria-label="Search" class="cursor-pointer w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-200 transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -528,19 +534,33 @@
             </p>
 
             <!-- Compact Thumb-Friendly Action Row -->
-            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-1">
-              <button id="btnHeroExploreTours" type="button" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-6 py-3 rounded-xl sm:rounded-2xl btn-gold-shimmer text-[#040d0a] font-black text-xs sm:text-sm shadow-[0_8px_24px_rgba(229,184,105,0.3)] active:scale-[0.98] transition-all min-h-[44px]">
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                <span data-i18n="heroBtnTours">Chọn 6 GÙI TOUR</span>
-              </button>
-              <button id="btnHeroExploreMap" type="button" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-3 rounded-xl sm:rounded-2xl spatial-glass hover:bg-white/15 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[44px]">
-                <svg class="w-3.5 h-3.5 text-[#e5b869] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-                <span data-i18n="heroBtnMap">Bản Đồ 26 Điểm</span>
-              </button>
-              <button id="btnHeroNearest" type="button" class="hidden sm:inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-3 rounded-2xl spatial-glass hover:bg-white/15 text-slate-200 font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[44px]">
-                <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-                <span data-i18n="heroBtnNearest">Gần tôi</span>
-              </button>
+            <div class="space-y-2 pt-1">
+              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                <button id="btnHeroExploreTours" type="button" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-6 py-3 rounded-xl sm:rounded-2xl btn-gold-shimmer text-[#040d0a] font-black text-xs sm:text-sm shadow-[0_8px_24px_rgba(229,184,105,0.3)] active:scale-[0.98] transition-all min-h-[44px]">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span data-i18n="heroBtnTours">Chọn 6 GÙI TOUR</span>
+                </button>
+                <button id="btnHeroExploreMap" type="button" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-3 rounded-xl sm:rounded-2xl spatial-glass hover:bg-white/15 text-white font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[44px]">
+                  <svg class="w-3.5 h-3.5 text-[#e5b869] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                  <span data-i18n="heroBtnMap">Bản Đồ 26 Điểm</span>
+                </button>
+                <button id="btnHeroNearest" type="button" class="hidden sm:inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-3 rounded-2xl spatial-glass hover:bg-white/15 text-slate-200 font-bold text-xs sm:text-sm active:scale-[0.98] transition-all min-h-[44px]">
+                  <svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                  <span data-i18n="heroBtnNearest">Gần tôi</span>
+                </button>
+              </div>
+
+              <!-- Quick Jump to 8 Mini-Maps & 3D Web -->
+              <div class="grid grid-cols-2 sm:inline-flex items-center gap-2">
+                <button id="btnHeroEightMaps" type="button" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-emerald-300 font-extrabold text-[11px] sm:text-xs active:scale-[0.98] transition-all">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                  <span data-i18n="heroBtnEightMaps">8 Map Trạm Nhỏ</span>
+                </button>
+                <a href="https://coho-connect-lac-duong.hien68.chatgpt.site/" target="_blank" rel="noopener noreferrer" class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500/25 to-emerald-500/25 hover:from-sky-400 hover:to-emerald-400 border border-sky-300/45 hover:border-transparent text-sky-200 hover:text-[#040d0a] font-extrabold text-[11px] sm:text-xs active:scale-[0.98] transition-all">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                  <span data-i18n="heroBtn3DWeb">Khám Phá Web 3D ↗</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -619,6 +639,47 @@
           </div>
         </section>
 
+        <!-- =============================================================== -->
+        <!-- 8 MINI-MAPS (8 TRẠM BẢN ĐỒ NHỎ) & 3D INTERACTIVE WEB PORTAL     -->
+        <!-- =============================================================== -->
+        <section id="sectionEightMaps" class="reveal spatial-card rounded-3xl sm:rounded-[32px] p-3.5 sm:p-6 border border-white/15 space-y-4 sm:space-y-5">
+          <!-- Featured 3D Web Launch Banner -->
+          <div class="relative rounded-2xl overflow-hidden border border-sky-300/35 bg-gradient-to-r from-[#071f24] via-[#09261f] to-[#1a1c0d] p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xl">
+            <div class="flex items-start sm:items-center gap-3 min-w-0">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-400 via-emerald-300 to-[#e5b869] p-[1.5px] shrink-0 shadow-[0_0_24px_rgba(56,189,248,0.35)]">
+                <div class="w-full h-full rounded-[14.5px] bg-[#040d0a] flex items-center justify-center text-sky-300">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+              </div>
+              <div class="min-w-0 space-y-0.5">
+                <div class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-sky-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                  <span data-i18n="web3DEyebrow">KHÔNG GIAN SỐ 3D • COHO CONNECT</span>
+                </div>
+                <h3 class="font-serif-luxe text-lg sm:text-2xl font-bold text-white leading-tight" data-i18n="web3DTitle">Trải Nghiệm Bản Đồ Web 3D Lạc Dương</h3>
+                <p class="text-[11px] sm:text-xs text-slate-300 leading-snug" data-i18n="web3DSub">Chuyển sang giao diện không gian 3D trực quan để khám phá đại ngàn Lạc Dương sống động.</p>
+              </div>
+            </div>
+            <a href="https://coho-connect-lac-duong.hien68.chatgpt.site/" target="_blank" rel="noopener noreferrer" class="cursor-pointer shrink-0 w-full sm:w-auto py-3 px-5 rounded-xl bg-gradient-to-r from-sky-300 via-emerald-300 to-[#e5b869] text-[#040d0a] text-xs font-black inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(56,189,248,0.28)] hover:brightness-105 active:scale-[0.98] transition-all">
+              <span data-i18n="web3DBtn">Chuyển Sang Web 3D</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- 8 Mini-Maps Header & Compact 2x4 Mobile Grid -->
+          <div class="space-y-3">
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#e5b869]" data-i18n="eightMapsEyebrow">HỆ THỐNG 8 BẢN ĐỒ NHỎ CHUYÊN ĐỀ</div>
+                <h2 class="font-serif-luxe text-xl sm:text-3xl font-bold text-white mt-0.5" data-i18n="eightMapsTitle">8 Trạm Map Nhỏ Thực Địa</h2>
+              </div>
+              <span class="font-mono-tech text-[10px] font-bold text-emerald-300 bg-emerald-400/10 border border-emerald-400/25 px-2.5 py-1 rounded-full shrink-0" data-i18n="eightMapsCount">08 TRẠM SỐ</span>
+            </div>
+
+            <div id="eightMiniMapsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
+          </div>
+        </section>
+
         <!-- COMPACT 2x2 TELEMETRY STATS -->
         <section class="reveal grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           <div class="spatial-card rounded-2xl p-3.5 sm:p-5">
@@ -636,11 +697,11 @@
             <div class="text-[11px] sm:text-xs font-bold text-white mt-0.5" data-i18n="stat3Title">Năm tuổi Cây Di Sản</div>
             <div class="text-[10px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="stat3Sub">Pơ mu &amp; Thông 2 lá dẹt</div>
           </div>
-          <div class="spatial-card rounded-2xl p-3.5 sm:p-5">
-            <div class="font-mono-tech text-xl sm:text-3xl font-bold text-rose-400">08</div>
-            <div class="text-[11px] sm:text-xs font-bold text-white mt-0.5" data-i18n="stat4Title">Trạm trải nghiệm số</div>
-            <div class="text-[10px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="stat4Sub">Hình ảnh &amp; video thực địa</div>
-          </div>
+          <button id="btnStatEightStations" type="button" class="cursor-pointer text-left spatial-card rounded-2xl p-3.5 sm:p-5 hover:border-[#e5b869]/50 transition-colors">
+            <div class="font-mono-tech text-xl sm:text-3xl font-bold text-rose-400">08 ↗</div>
+            <div class="text-[11px] sm:text-xs font-bold text-white mt-0.5" data-i18n="stat4Title">Map trạm nhỏ số hóa</div>
+            <div class="text-[10px] text-slate-400 mt-0.5 line-clamp-1" data-i18n="stat4Sub">Chạm để mở 8 map nhỏ</div>
+          </button>
         </section>
 
         <!-- 4 PHOTO-BACKED EXPERIENCE PILLARS (COMPACT 2x2) -->
@@ -1074,6 +1135,58 @@
       // 5 Interactive Hero Story Reels (100% Real Local Photos)
       const HERO_STORIES = ['07', '08', '10', '21', '06'];
 
+      // 8 Specialized Mini-Maps / Digital Experience Stations (tram-1..tram-8)
+      const MINI_MAPS = [
+        {
+          num: '01', url: './tram-1/', accent: '#e5b869',
+          img: './tram-1/media/01-khach-trai-nghiem-det-thu.jpg',
+          titleVi: 'Gùi Thổ Cẩm', titleEn: 'Brocade Map',
+          subVi: 'Dệt thổ cẩm Liêng Bông', subEn: 'Lieng Bong Handloom'
+        },
+        {
+          num: '02', url: './tram-2/', accent: '#d97706',
+          img: './tram-2/media/03-nghe-nhan-co-ho-dan-gui.jpg',
+          titleVi: 'Gùi Đan Lát', titleEn: 'Basketry Map',
+          subVi: 'Nghệ nhân đan gùi Cơ Ho', subEn: 'K\'Ho Gui Weaving'
+        },
+        {
+          num: '03', url: './tram-3/', accent: '#ef4444',
+          img: './tram-3/media/01-bieu-dien-cong-chieng-co-ho.jpg',
+          titleVi: 'Gùi Âm Thanh', titleEn: 'Soundscape Map',
+          subVi: 'Cồng chiêng & khèn bầu', subEn: 'Gongs & Gourd Pipes'
+        },
+        {
+          num: '04', url: './tram-4/', accent: '#f97316',
+          img: './tram-4/media/03-ben-bep-lua.jpg',
+          titleVi: 'Gùi Câu Chuyện', titleEn: 'Heritage Home Map',
+          subVi: 'Nếp nhà & mẫu hệ Cơ Ho', subEn: 'K\'Ho Home & Culture'
+        },
+        {
+          num: '05', url: './tram-5/', accent: '#f59e0b',
+          img: './tram-5/media/01-khach-trai-nghiem-hai-ca-phe.jpg',
+          titleVi: 'Gùi Mùa Vụ', titleEn: 'Harvest Map',
+          subVi: 'Hồng chín, Arabica & nấm', subEn: 'Persimmon & Arabica'
+        },
+        {
+          num: '06', url: './tram-6/', accent: '#f43f5e',
+          img: './tram-6/media/01-mai-anh-dao-lac-duong.jpg',
+          titleVi: 'Gùi Bình Yên', titleEn: 'Blossom Stay Map',
+          subVi: 'Mai anh đào & nghỉ dưỡng', subEn: 'Cherry Blossoms & Stays'
+        },
+        {
+          num: '07', url: './tram-7/', accent: '#10b981',
+          img: './tram-7/media/03-thac-thien-thai.jpg',
+          titleVi: 'Gùi Đại Ngàn', titleEn: 'Wilderness Map',
+          subVi: 'VQG Bidoup & cây di sản', subEn: 'Bidoup & Heritage Trees'
+        },
+        {
+          num: '08', url: './tram-8/', accent: '#38bdf8',
+          img: './tram-8/media/04-zoodoo-muong-thu.jpg',
+          titleVi: 'Gùi Muông Thú', titleEn: 'Wildlife Map',
+          subVi: 'Kết bạn thú rừng thông', subEn: 'ZooDoo Pine Wildlife'
+        }
+      ];
+
       // =========================================================================
       // 2B. GÙI SEASON (12-MONTH MATRIX) & 6 GÙI TOUR (COHO CONNECT 4.0)
       // =========================================================================
@@ -1493,6 +1606,17 @@
           navSchematic: 'Tuyến đèo QL27C', navSchematicShort: 'Tuyến đèo',
           navPassport: 'Hộ chiếu', navPassportShort: 'Hộ chiếu',
           routeBtn: 'Lộ trình',
+          headerBtn3D: 'Web 3D',
+          heroBtnEightMaps: '8 Map Trạm Nhỏ',
+          heroBtn3DWeb: 'Khám Phá Web 3D ↗',
+          web3DEyebrow: 'KHÔNG GIAN SỐ 3D • COHO CONNECT',
+          web3DTitle: 'Trải Nghiệm Bản Đồ Web 3D Lạc Dương',
+          web3DSub: 'Chuyển sang giao diện không gian 3D trực quan để khám phá đại ngàn Lạc Dương sống động.',
+          web3DBtn: 'Chuyển Sang Web 3D',
+          eightMapsEyebrow: 'HỆ THỐNG 8 BẢN ĐỒ NHỎ CHUYÊN ĐỀ',
+          eightMapsTitle: '8 Trạm Map Nhỏ Thực Địa',
+          eightMapsCount: '08 MAP NHỎ',
+          openMiniMapLabel: 'Mở Map',
           heroClimate: 'Khí hậu cao nguyên sương mù',
           heroEyebrow: 'CUNG ĐƯỜNG DI SẢN ĐÀ LẠT – NHA TRANG',
           heroTitleLine1: 'Chạm Vào Kỳ Quan',
@@ -1528,7 +1652,7 @@
           stat1Title: 'Tọa độ GPS 7 số lẻ', stat1Sub: 'Định vị chính xác tới từng điểm',
           stat2Title: 'Đỉnh Bidoup – Núi Bà', stat2Sub: 'Khu dự trữ sinh quyển thế giới',
           stat3Title: 'Năm tuổi Cây Di Sản', stat3Sub: 'Pơ mu & Thông hai lá dẹt cổ thụ',
-          stat4Title: 'Không gian văn hóa K\'Ho', stat4Sub: 'Đạ Sar • Đạ Nhim • Đạ Chais',
+          stat4Title: 'Map trạm nhỏ số hóa', stat4Sub: 'Chạm để mở 8 map nhỏ',
           catEyebrow: 'TRẢI NGHIỆM ĐẶC QUYỀN', catTitle: 'Bốn Sắc Thái Của Đại Ngàn',
           itinEyebrow: 'HÀNH TRÌNH ĐƯỢC TUYỂN CHỌN', itinTitle: 'Lịch Trình Mẫu Một Chạm',
           itinSub: 'Chọn lịch trình yêu thích để tự động kết nối các điểm dừng trên bản đồ và mở dẫn đường Google Maps.',
@@ -1582,6 +1706,17 @@
           navSchematic: 'QL27C Pass', navSchematicShort: 'Pass',
           navPassport: 'Passport', navPassportShort: 'Passport',
           routeBtn: 'My Route',
+          headerBtn3D: '3D Web',
+          heroBtnEightMaps: '8 Station Maps',
+          heroBtn3DWeb: 'Explore 3D Web ↗',
+          web3DEyebrow: '3D DIGITAL SPACE • COHO CONNECT',
+          web3DTitle: 'Interactive 3D Web of Lac Duong',
+          web3DSub: 'Switch to the interactive 3D spatial web experience to explore Lac Duong highlands.',
+          web3DBtn: 'Launch 3D Web',
+          eightMapsEyebrow: '8 THEMATIC STATION MINI-MAPS',
+          eightMapsTitle: '8 Field Experience Mini-Maps',
+          eightMapsCount: '08 MINI-MAPS',
+          openMiniMapLabel: 'Open',
           heroClimate: 'Misty Highland Microclimate',
           heroEyebrow: 'DA LAT – NHA TRANG HERITAGE PASS',
           heroTitleLine1: 'Touch the Living Wonders',
@@ -1617,7 +1752,7 @@
           stat1Title: '7-Decimal GPS Precision', stat1Sub: 'Verified field coordinates',
           stat2Title: 'Bidoup – Nui Ba Peak', stat2Sub: 'UNESCO World Biosphere Reserve',
           stat3Title: 'Years of Heritage Trees', stat3Sub: 'Ancient Po Mu & Flat-Needle Pine',
-          stat4Title: 'K\'Ho Cultural Zones', stat4Sub: 'Da Sar • Da Nhim • Da Chais',
+          stat4Title: 'Station Mini-Maps', stat4Sub: 'Tap to open 8 mini-maps',
           catEyebrow: 'SIGNATURE EXPERIENCES', catTitle: 'Four Expressions of the Highlands',
           itinEyebrow: 'CURATED EXPEDITIONS', itinTitle: 'One-Tap Signature Itineraries',
           itinSub: 'Select a curated route to automatically plot waypoints on the map and launch multi-stop Google Maps navigation.',
@@ -2446,10 +2581,43 @@
         if (ov) ov.classList.add('hidden');
       }
 
+      function jumpToEightMaps() {
+        switchView('discover');
+        setTimeout(() => {
+          const el = document.getElementById('sectionEightMaps');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+
+      function renderEightMiniMaps() {
+        const grid = document.getElementById('eightMiniMapsGrid');
+        if (!grid) return;
+        const prefix = state.lang === 'vi' ? 'TRẠM ' : 'MAP ';
+        grid.innerHTML = MINI_MAPS.map((m) => {
+          const title = state.lang === 'vi' ? m.titleVi : m.titleEn;
+          const sub = state.lang === 'vi' ? m.subVi : m.subEn;
+          return (
+            '<a href="' + m.url + '" class="group spotlight-card relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-white/15 hover:border-[#e5b869]/65 shadow-lg flex flex-col justify-between p-2.5 sm:p-3.5 active:scale-[0.98] transition-all">' +
+              '<img src="' + m.img + '" alt="' + title + '" loading="lazy" decoding="async" onerror="this.style.opacity=\'0\'" class="card-img-zoom absolute inset-0 w-full h-full object-cover" />' +
+              '<div class="absolute inset-0 bg-gradient-to-t from-[#040d0a] via-[#040d0a]/55 to-black/25"></div>' +
+              '<div class="relative z-10 flex items-center justify-between gap-1">' +
+                '<span class="font-mono-tech px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-black text-[#040d0a] shadow" style="background-color:' + m.accent + ';">' + prefix + m.num + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[9px] font-bold text-[#e5b869] group-hover:bg-[#e5b869] group-hover:text-[#040d0a] transition-colors">' + t('openMiniMapLabel') + ' ↗</span>' +
+              '</div>' +
+              '<div class="relative z-10 space-y-0.5">' +
+                '<h3 class="font-serif-luxe text-sm sm:text-lg font-bold text-white leading-tight truncate drop-shadow">' + title + '</h3>' +
+                '<p class="text-[10px] sm:text-[11px] text-slate-300 truncate">' + sub + '</p>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+      }
+
       function renderDiscoverView() {
         renderHeroStoryUI();
         renderGuiSeason();
         renderGuiTours();
+        renderEightMiniMaps();
 
         // 4 Compact Experience Pillars (h-28 on Mobile, h-40 on Desktop)
         const catOrder = ['nature', 'food', 'culture', 'stay'];
@@ -3323,6 +3491,8 @@
         document.getElementById('btnNavToursMobile').addEventListener('click', jumpToTours);
         document.getElementById('btnHeroExploreTours').addEventListener('click', jumpToTours);
         document.getElementById('btnHeroSeasonPill').addEventListener('click', jumpToTours);
+        document.getElementById('btnHeroEightMaps').addEventListener('click', jumpToEightMaps);
+        document.getElementById('btnStatEightStations').addEventListener('click', jumpToEightMaps);
         document.getElementById('btnToggleSeasonMatrix').addEventListener('click', () => {
           state.showSeasonMatrix = !state.showSeasonMatrix;
           renderGuiSeason();

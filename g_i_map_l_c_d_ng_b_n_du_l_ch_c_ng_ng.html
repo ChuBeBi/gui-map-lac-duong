@@ -330,6 +330,14 @@
     .pb-dock-clearance {
       padding-bottom: calc(96px + var(--safe-bottom));
     }
+    .floating-contact-pos {
+      bottom: calc(74px + var(--safe-bottom));
+    }
+    @media (min-width: 768px) {
+      .floating-contact-pos {
+        bottom: 22px;
+      }
+    }
 
     /* GÙI SEASON & GÙI TOUR Luxury Enhancements */
     .tour-stage-bg {
@@ -749,6 +757,34 @@
           <div id="travelTipsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5"></div>
         </section>
 
+        <!-- DIRECT CONTACT & TOUR BOOKING BANNER (ZALO / HOTLINE 0913 370 005) -->
+        <section id="sectionContactBooking" class="reveal tour-stage-bg rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-[#e5b869]/40 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#e5b869]/20 border border-[#e5b869]/45 text-[10px] font-black uppercase tracking-wider text-[#e5b869]">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span data-i18n="contactEyebrow">HỖ TRỢ TƯ VẤN &amp; CHỐT TOUR TRỰC TIẾP</span>
+              </div>
+              <h3 class="font-serif-luxe text-xl sm:text-2xl font-bold text-white" data-i18n="contactTitle">Cần Tư Vấn Lịch Trình Hoặc Đặt Lịch GÙI TOUR?</h3>
+              <p class="text-xs text-slate-300 leading-relaxed max-w-xl" data-i18n="contactSub">Liên hệ trực tiếp qua Zalo hoặc gọi điện để được tư vấn mùa hoa – mùa vụ thực tế, đặt lịch nghệ nhân Cơ Ho và chốt tour nhanh chóng.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+              <a href="https://zalo.me/0913370005" target="_blank" rel="noopener noreferrer" class="cursor-pointer py-3 px-4 rounded-xl bg-gradient-to-r from-[#0068ff] to-sky-400 text-white text-xs font-black inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_rgba(0,104,255,0.35)] hover:brightness-105 active:scale-[0.98] transition-all">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span data-i18n="contactZaloBtn">Chat Zalo: 0913 370 005</span>
+              </a>
+              <div class="flex items-center gap-2">
+                <a href="tel:0913370005" class="flex-1 sm:flex-none cursor-pointer py-3 px-4 rounded-xl btn-gold-shimmer text-[#040d0a] text-xs font-black inline-flex items-center justify-center gap-1.5 shadow active:scale-[0.98] transition-all">
+                  <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span data-i18n="contactCallBtn">Gọi Ngay</span>
+                </a>
+                <button id="btnCopyHotlineBanner" type="button" class="cursor-pointer py-3 px-3 rounded-xl spatial-glass hover:bg-white/15 text-slate-200 text-xs font-bold transition-colors" title="Copy 0913370005" data-i18n="copyPhoneShort">Sao chép</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </div>
 
@@ -1042,6 +1078,58 @@
     </div>
   </div>
 
+  <!-- ==================== FLOATING QUICK ZALO / TOUR CONSULTING PILL ==================== -->
+  <button id="btnFloatingContact" type="button" aria-label="Liên hệ Zalo & Tư vấn Tour" class="cursor-pointer fixed right-3 sm:right-5 floating-contact-pos z-[640] flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-full spatial-glass border-[#0068ff]/50 shadow-[0_10px_28px_rgba(0,104,255,0.35)] hover:scale-[1.03] active:scale-[0.97] transition-all">
+    <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#0068ff] to-sky-400 text-white flex items-center justify-center shrink-0 shadow">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </span>
+    <span class="text-left leading-tight">
+      <span class="block text-[9px] font-extrabold uppercase tracking-wider text-sky-300" data-i18n="fabSub">Zalo • Tư vấn</span>
+      <span class="block text-[11px] font-black text-white" data-i18n="fabTitle">Chốt Tour</span>
+    </span>
+  </button>
+
+  <!-- ==================== CONTACT & BOOK TOUR QUICK MODAL ==================== -->
+  <div id="contactModalOverlay" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-[1180] flex items-end md:items-center justify-center md:p-4">
+    <div class="bg-[#06140f] rounded-t-3xl md:rounded-3xl max-w-md w-full shadow-2xl border border-[#e5b869]/35 overflow-hidden relative p-5 sm:p-6 space-y-4" style="padding-bottom: calc(1.25rem + var(--safe-bottom));">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/35 text-[10px] font-extrabold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>COHO CONNECT 4.0 • HOTLINE &amp; ZALO</span>
+          </span>
+          <h3 class="font-serif-luxe text-xl sm:text-2xl font-bold text-white" id="contactModalHeading" data-i18n="contactModalTitle">Tư Vấn &amp; Chốt Lịch Trình Tour</h3>
+        </div>
+        <button id="btnCloseContactModal" type="button" aria-label="Close contact" class="cursor-pointer w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed" id="contactModalContext" data-i18n="contactModalDesc">Kết nối trực tiếp điều phối viên bản địa Lạc Dương để đặt lịch nghệ nhân Cơ Ho, kiểm tra mùa hoa – mùa vụ và chốt GÙI TOUR.</p>
+
+      <!-- Phone Number Display + Copy -->
+      <div class="p-3.5 rounded-2xl bg-black/45 border border-white/12 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="hotlineLabel">Số điện thoại &amp; Zalo chính thức</div>
+          <div class="font-mono-tech text-lg font-black text-[#e5b869] tracking-wide mt-0.5">0913 370 005</div>
+        </div>
+        <button id="btnCopyHotlineModal" type="button" class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors" data-i18n="copyPhoneShort">Sao chép</button>
+      </div>
+
+      <!-- Primary Contact Buttons -->
+      <div class="space-y-2.5 pt-1">
+        <a href="https://zalo.me/0913370005" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#0068ff] to-sky-400 text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-[0_10px_26px_rgba(0,104,255,0.35)] hover:brightness-105 active:scale-[0.98] transition-all">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span data-i18n="zaloChatFullBtn">Nhắn Zalo Chốt Tour Ngay</span>
+        </a>
+        <a href="tel:0913370005" class="w-full py-3.5 px-4 rounded-xl btn-gold-shimmer text-[#040d0a] text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-lg hover:brightness-105 active:scale-[0.98] transition-all">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-i18n="callFullBtn">Gọi Điện Tư Vấn: 0913 370 005</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastBox" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-6 z-[1300] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div id="toastMsg" class="px-4 py-2.5 rounded-2xl spatial-glass border-[#e5b869]/40 text-white text-xs font-bold shadow-2xl flex items-center gap-2 whitespace-nowrap"></div>
@@ -1066,7 +1154,9 @@
         heartOff:'<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
         nav:     '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>',
         plus:    '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-        check:   '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>'
+        check:   '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>',
+        chat:    '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        phone:   '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'
       };
 
       // =========================================================================
@@ -1649,6 +1739,22 @@
           tourStationsLabel: 'Khám phá chuyên trang Trạm số hóa',
           tourOpsLabel: 'Lưu ý',
           tourLaunchGmaps: 'Mở Google Maps',
+          tourBookZaloBtn: 'Chốt Tour • Zalo',
+          tourCallShortBtn: 'Gọi 0913.370.005',
+          contactEyebrow: 'HỖ TRỢ TƯ VẤN & CHỐT TOUR TRỰC TIẾP',
+          contactTitle: 'Cần Tư Vấn Lịch Trình Hoặc Đặt Lịch GÙI TOUR?',
+          contactSub: 'Liên hệ trực tiếp qua Zalo hoặc gọi điện để được tư vấn mùa hoa – mùa vụ thực tế, đặt lịch nghệ nhân Cơ Ho và chốt tour nhanh chóng.',
+          contactZaloBtn: 'Chat Zalo: 0913 370 005',
+          contactCallBtn: 'Gọi Ngay',
+          copyPhoneShort: 'Sao chép',
+          copiedPhoneToast: 'Đã sao chép SĐT / Zalo: 0913 370 005',
+          fabSub: 'Zalo • Tư vấn',
+          fabTitle: 'Chốt Tour',
+          contactModalTitle: 'Tư Vấn & Chốt Lịch Trình Tour',
+          contactModalDesc: 'Kết nối trực tiếp điều phối viên bản địa Lạc Dương để đặt lịch nghệ nhân Cơ Ho, kiểm tra mùa hoa – mùa vụ và chốt GÙI TOUR.',
+          hotlineLabel: 'Số điện thoại & Zalo chính thức',
+          zaloChatFullBtn: 'Nhắn Zalo Chốt Tour Ngay',
+          callFullBtn: 'Gọi Điện Tư Vấn: 0913 370 005',
           stat1Title: 'Tọa độ GPS 7 số lẻ', stat1Sub: 'Định vị chính xác tới từng điểm',
           stat2Title: 'Đỉnh Bidoup – Núi Bà', stat2Sub: 'Khu dự trữ sinh quyển thế giới',
           stat3Title: 'Năm tuổi Cây Di Sản', stat3Sub: 'Pơ mu & Thông hai lá dẹt cổ thụ',
@@ -1749,6 +1855,22 @@
           tourStationsLabel: 'Explore Digital Experience Stations',
           tourOpsLabel: 'Note',
           tourLaunchGmaps: 'Google Maps',
+          tourBookZaloBtn: 'Book via Zalo',
+          tourCallShortBtn: 'Call 0913.370.005',
+          contactEyebrow: 'DIRECT TOUR BOOKING & CONSULTATION',
+          contactTitle: 'Need Tour Advice or Artisan Booking?',
+          contactSub: 'Message via Zalo or call directly for live blossom/harvest updates, K\'Ho artisan scheduling, and fast GUI TOUR booking.',
+          contactZaloBtn: 'Zalo Chat: 0913 370 005',
+          contactCallBtn: 'Call Now',
+          copyPhoneShort: 'Copy',
+          copiedPhoneToast: 'Copied Phone / Zalo: 0913 370 005',
+          fabSub: 'Zalo • Advice',
+          fabTitle: 'Book Tour',
+          contactModalTitle: 'Tour Consultation & Booking',
+          contactModalDesc: 'Connect directly with our local Lac Duong coordinator to book K\'Ho artisan workshops, check seasonal blooms, and confirm your GUI TOUR.',
+          hotlineLabel: 'Official Phone & Zalo Hotline',
+          zaloChatFullBtn: 'Chat on Zalo to Book Tour',
+          callFullBtn: 'Call Hotline: 0913 370 005',
           stat1Title: '7-Decimal GPS Precision', stat1Sub: 'Verified field coordinates',
           stat2Title: 'Bidoup – Nui Ba Peak', stat2Sub: 'UNESCO World Biosphere Reserve',
           stat3Title: 'Years of Heritage Trees', stat3Sub: 'Ancient Po Mu & Flat-Needle Pine',
@@ -2389,11 +2511,21 @@
                   '<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">' + stopChips + '</div>' +
                 '</div>' +
 
-                '<div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">' +
-                  '<button type="button" data-tour-detail="' + tour.id + '" class="cursor-pointer py-2.5 px-3 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold transition-all active:scale-[0.98]">' + t('tourDetailBtn') + '</button>' +
-                  '<button type="button" data-tour-apply="' + tour.id + '" class="cursor-pointer py-2.5 px-3 rounded-xl ' + ((isPeak || isAuto) ? 'btn-gold-shimmer' : 'bg-gradient-to-r from-[#e5b869] to-emerald-400') + ' text-[#040d0a] text-xs font-black flex items-center justify-center gap-1.5 shadow active:scale-[0.98] transition-all">' +
-                    SVG.nav + '<span>' + t('tourLoadMapBtn') + ' (' + stops.length + ')</span>' +
-                  '</button>' +
+                '<div class="space-y-1.5 pt-2 border-t border-white/10">' +
+                  '<div class="grid grid-cols-2 gap-1.5">' +
+                    '<button type="button" data-tour-detail="' + tour.id + '" class="cursor-pointer py-2 px-2.5 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold transition-all active:scale-[0.98]">' + t('tourDetailBtn') + '</button>' +
+                    '<button type="button" data-tour-apply="' + tour.id + '" class="cursor-pointer py-2 px-2.5 rounded-xl ' + ((isPeak || isAuto) ? 'btn-gold-shimmer' : 'bg-gradient-to-r from-[#e5b869] to-emerald-400') + ' text-[#040d0a] text-xs font-black flex items-center justify-center gap-1 shadow active:scale-[0.98] transition-all">' +
+                      SVG.nav + '<span>' + t('tourLoadMapBtn') + ' (' + stops.length + ')</span>' +
+                    '</button>' +
+                  '</div>' +
+                  '<div class="flex items-center gap-1.5">' +
+                    '<a href="https://zalo.me/0913370005" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 rounded-xl bg-[#0068ff]/20 hover:bg-[#0068ff] border border-sky-400/40 text-sky-200 hover:text-white text-[11px] font-extrabold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]">' +
+                      SVG.chat + '<span>' + t('tourBookZaloBtn') + '</span>' +
+                    '</a>' +
+                    '<a href="tel:0913370005" class="shrink-0 py-2 px-3 rounded-xl bg-emerald-400/15 hover:bg-emerald-400 border border-emerald-400/35 text-emerald-200 hover:text-[#040d0a] text-[11px] font-extrabold inline-flex items-center justify-center gap-1 transition-all active:scale-[0.98]" title="0913 370 005">' +
+                      SVG.phone + '<span>0913.370.005</span>' +
+                    '</a>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -2402,7 +2534,7 @@
 
         grid.querySelectorAll('[data-tour-card]').forEach((card) => {
           card.addEventListener('click', (e) => {
-            if (e.target.closest('button')) return;
+            if (e.target.closest('button, a')) return;
             openTourModal(card.getAttribute('data-tour-card'));
           });
         });
@@ -2548,7 +2680,23 @@
               '<span class="font-extrabold text-[#e5b869]">' + t('tourOpsLabel') + ': </span>' + (state.lang === 'vi' ? tour.opsNoteVi : tour.opsNoteEn) +
             '</div>' +
 
-            '<div class="grid grid-cols-2 gap-2 pt-1">' +
+            '<!-- Direct Zalo & Phone Booking Block inside Tour Modal -->' +
+            '<div class="p-3.5 rounded-2xl bg-[#0068ff]/12 border border-sky-400/35 space-y-2.5">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-[11px] font-extrabold text-sky-200">' + t('contactModalTitle') + '</span>' +
+                '<span class="font-mono-tech text-xs font-black text-[#e5b869]">0913 370 005</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2">' +
+                '<a href="https://zalo.me/0913370005" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#0068ff] to-sky-400 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow transition-all active:scale-[0.98]">' +
+                  SVG.chat + '<span>' + t('tourBookZaloBtn') + '</span>' +
+                '</a>' +
+                '<a href="tel:0913370005" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]">' +
+                  SVG.phone + '<span>' + t('tourCallShortBtn') + '</span>' +
+                '</a>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="grid grid-cols-2 gap-2 pt-0.5">' +
               '<button type="button" id="btnTourModalApply" class="cursor-pointer py-3 px-3 rounded-xl btn-gold-shimmer text-[#040d0a] text-xs font-black flex items-center justify-center gap-1.5 shadow-lg transition-all">' +
                 SVG.nav + '<span>' + t('tourLoadMapBtn') + ' (' + orderedStops.length + ')</span>' +
               '</button>' +
@@ -2578,6 +2726,15 @@
       function closeTourModal() {
         state.activeTourModalId = null;
         const ov = document.getElementById('tourModalOverlay');
+        if (ov) ov.classList.add('hidden');
+      }
+
+      function openContactModal() {
+        const ov = document.getElementById('contactModalOverlay');
+        if (ov) ov.classList.remove('hidden');
+      }
+      function closeContactModal() {
+        const ov = document.getElementById('contactModalOverlay');
         if (ov) ov.classList.add('hidden');
       }
 
@@ -3437,6 +3594,9 @@
             : 'nav-tab-mobile cursor-pointer relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full transition-all text-slate-300 font-semibold';
         });
 
+        const fab = document.getElementById('btnFloatingContact');
+        if (fab) fab.classList.toggle('hidden', viewName === 'map');
+
         if (viewName === 'map') setTimeout(() => { if (map) map.invalidateSize(); }, 90);
         else if (viewName === 'schematic') renderSchematic();
         else if (viewName === 'passport') renderPassport();
@@ -3499,6 +3659,11 @@
         });
         document.getElementById('btnCloseTourModal').addEventListener('click', closeTourModal);
         document.getElementById('tourModalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeTourModal(); });
+        document.getElementById('btnFloatingContact').addEventListener('click', openContactModal);
+        document.getElementById('btnCloseContactModal').addEventListener('click', closeContactModal);
+        document.getElementById('contactModalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeContactModal(); });
+        document.getElementById('btnCopyHotlineBanner').addEventListener('click', () => copyTextToClipboard('0913370005', t('copiedPhoneToast')));
+        document.getElementById('btnCopyHotlineModal').addEventListener('click', () => copyTextToClipboard('0913370005', t('copiedPhoneToast')));
         document.getElementById('btnHeroExploreMap').addEventListener('click', () => switchView('map'));
         document.getElementById('btnHeroNearest').addEventListener('click', () => { switchView('map'); locateUser(true); });
 
@@ -3510,7 +3675,7 @@
 
         // Keyboard shortcuts (ESC & /)
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') { closeQuickSearch(); closeLocationModal(); closeTourModal(); closeRouteDrawer(); }
+          if (e.key === 'Escape') { closeQuickSearch(); closeLocationModal(); closeTourModal(); closeContactModal(); closeRouteDrawer(); }
           if ((e.key === '/' || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
             e.preventDefault();
             openQuickSearch();
